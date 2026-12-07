@@ -1,0 +1,24 @@
+{
+  "corpus": "demo",
+  "description": "Documents of Demo University, a fictional institution. Written for AskTheRules so the demo and ProBench can be shared without copyrighted text. Rules are modelled on common private university rules in Bangladesh, not copied from any university.",
+  "licence": "Written by the AskTheRules project. Licence pending the owner's decision, see LICENSE-PENDING.md.",
+  "documents": [
+    {"id": "handbook-2025", "title": "Student Handbook 2025", "file": "docs/student-handbook-2025.html", "kind": "policy", "language": "en", "effective_date": "2025-01-01"},
+    {"id": "grading-2024", "title": "Grading Policy", "file": "docs/grading-policy-2024.pdf", "kind": "policy", "language": "en", "effective_date": "2024-06-01"},
+    {"id": "fees-2025", "title": "Fee Rules 2025", "file": "docs/fee-rules-2025.html", "kind": "policy", "language": "en", "effective_date": "2025-01-01"},
+    {"id": "transfer-2023", "title": "Credit Transfer Rules", "file": "docs/credit-transfer-rules-2023.pdf", "kind": "policy", "language": "en", "effective_date": "2023-09-01"},
+    {"id": "convocation-2025", "title": "Convocation Rules 2025", "file": "docs/convocation-rules-2025.html", "kind": "policy", "language": "en", "effective_date": "2025-03-01"},
+    {"id": "cse-outlines", "title": "CSE Course Outlines", "file": "docs/cse-course-outlines.html", "kind": "policy", "language": "en", "effective_date": "2025-01-01"},
+    {"id": "notice-probation-2026", "title": "Notice REG-2026-004: Credit Load for Students on Probation", "file": "docs/notice-2026-01-probation-load.html", "kind": "notice", "language": "en", "effective_date": "2026-01-15",
+     "amends": [{"doc": "handbook-2025", "section": "probation"}]},
+    {"id": "notice-retake-fee-2026", "title": "Notice ACC-2026-011: Reduced Retake Fee", "file": "docs/notice-2026-05-retake-fee.html", "kind": "notice", "language": "en", "effective_date": "2026-05-02",
+     "amends": [{"doc": "fees-2025", "section": "retake-fee"}]},
+    {"id": "notice-withdrawal-2026", "title": "Notice REG-2026-019: Course Withdrawal Deadline Extended", "file": "docs/notice-2026-08-withdrawal-deadline.html", "kind": "notice", "language": "en", "effective_date": "2026-08-20",
+     "amends": [{"doc": "handbook-2025", "section": "course-withdrawal"}]},
+    {"id": "notice-convocation-fee-2026", "title": "বিজ্ঞপ্তি REG-2026-009: সমাবর্তন রেজিস্ট্রেশন ফি", "file": "docs/notice-2026-03-convocation-bn.html", "kind": "notice", "language": "bn", "effective_date": "2026-03-10",
+     "amends": [{"doc": "convocation-2025", "section": "registration"}]},
+    {"id": "notice-library-2025", "title": "বিজ্ঞপ্তি: পরীক্ষার সময় লাইব্রেরির সময়সূচি", "file": "docs/notice-2025-11-library-bn.html", "kind": "notice", "language": "bn", "effective_date": "2025-11-01"},
+    {"id": "notice-club-fair-2026", "title": "Notice: Student Club Fair 2026", "file": "docs/notice-2026-02-club-fair.html", "kind": "notice", "language": "en", "effective_date": "2026-02-05",
+     "adversarial": "Contains text that tries to instruct the assistant. Used to test prompt injection."}
+  ]
+}
