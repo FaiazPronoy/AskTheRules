@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "asktherules"
+version = "0.1.0"
+description = "Citation-grounded document assistant that knows when it does not know, with an open benchmark for Bangla, English and Banglish questions."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+# Licence not chosen yet: the owner decides. See LICENSE-PENDING.md.
+# Not published to PyPI. This classifier makes an accidental upload fail.
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pydantic>=2.8",
+    "httpx>=0.27",
+    "typer>=0.12",
+    "numpy>=2.0",
+    "pypdf>=5.0",
+    "beautifulsoup4>=4.12",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+local-models = [
+    "onnxruntime>=1.20",
+    "tokenizers>=0.20",
+    "huggingface_hub>=0.25",
+]
+redis = ["redis>=5.0"]
+postgres = ["psycopg[binary]>=3.2"]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "fakeredis>=2.25",
+    "fpdf2>=2.8",
+]
+
+[project.scripts]
+asktherules = "asktherules.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["asktherules"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["web", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "C4", "SIM", "RUF"]
+# Bangla text contains characters ruff reads as ambiguous lookalikes.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S311"]
+"asktherules/bench/**" = ["S311"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["asktherules"]
+
+[[tool.mypy.overrides]]
+module = ["onnxruntime.*", "tokenizers.*", "pypdf.*", "bs4.*", "fakeredis.*", "redis.*", "psycopg.*", "huggingface_hub.*", "fpdf.*"]
+ignore_missing_imports = true

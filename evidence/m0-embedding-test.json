@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "date": "2026-12-08T04:06:54+06:00",
+    "machine": "Windows 11, Intel64 Family 6 Model 126 Stepping 5, GenuineIntel, 8 logical CPUs",
+    "python": "3.12.4",
+    "commit": "uncommitted",
+    "seed": null,
+    "provider": "local",
+    "note": "30 queries, 10 per main language group, gold = one section; all corpus chunks are candidates"
+  },
+  "results": [
+    {
+      "embedder": "hashing",
+      "dim": 1024,
+      "load_seconds": 0.0,
+      "passages": 69,
+      "passage_encode_seconds": 0.06,
+      "query_ms_each": 0.2,
+      "process_rss_mb_before": 44.3,
+      "process_rss_mb_after": 45.9,
+      "overall": {
+        "n": 30.0,
+        "recall@1": 0.4,
+        "recall@5": 0.633,
+        "mrr": 0.507
+      },
+      "by_language": {
+        "banglish": {
+          "n": 10,
+          "recall@1": 0.4,
+          "recall@5": 0.7,
+          "mrr": 0.537
+        },
+        "bn": {
+          "n": 9,
+          "recall@1": 0.222,
+          "recall@5": 0.333,
+          "mrr": 0.302
+        },
+        "en": {
+          "n": 10,
+          "recall@1": 0.6,
+          "recall@5": 0.8,
+          "mrr": 0.679
+        },
+        "mixed": {
+          "n": 1,
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "mrr": 0.333
+        }
+      }
+    },
+    {
+      "embedder": "onnx:e5-small",
+      "dim": 384,
+      "load_seconds": 5.41,
+      "passages": 69,
+      "passage_encode_seconds": 2.19,
+      "query_ms_each": 3.6,
+      "process_rss_mb_before": 44.9,
+      "process_rss_mb_after": 575.5,
+      "overall": {
+        "n": 30.0,
+        "recall@1": 0.667,
+        "recall@5": 0.9,
+        "mrr": 0.78
+      },
+      "by_language": {
+        "banglish": {
+          "n": 10,
+          "recall@1": 0.7,
+          "recall@5": 0.9,
+          "mrr": 0.812
+        },
+        "bn": {
+          "n": 9,
+          "recall@1": 0.556,
+          "recall@5": 0.889,
+          "mrr": 0.687
+        },
+        "en": {
+          "n": 10,
+          "recall@1": 0.8,
+          "recall@5": 1.0,
+          "mrr": 0.9
+        },
+        "mixed": {
+          "n": 1,
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.1
+        }
+      }
+    },
+    {
+      "embedder": "onnx:minilm-l12",
+      "dim": 384,
+      "load_seconds": 5.16,
+      "passages": 69,
+      "passage_encode_seconds": 1.98,
+      "query_ms_each": 3.0,
+      "process_rss_mb_before": 575.5,
+      "process_rss_mb_after": 1058.0,
+      "overall": {
+        "n": 30.0,
+        "recall@1": 0.467,
+        "recall@5": 0.7,
+        "mrr": 0.559
+      },
+      "by_language": {
+        "banglish": {
+          "n": 10,
+          "recall@1": 0.4,
+          "recall@5": 0.7,
+          "mrr": 0.532
+        },
+        "bn": {
+          "n": 9,
+          "recall@1": 0.222,
+          "recall@5": 0.667,
+          "mrr": 0.372
+        },
+        "en": {
+          "n": 10,
+          "recall@1": 0.8,
+          "recall@5": 0.8,
+          "mrr": 0.807
+        },
+        "mixed": {
+          "n": 1,
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.031
+        }
+      }
+    }
+  ]
+}

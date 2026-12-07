@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "date": "2026-12-08T04:06:30+06:00",
+    "machine": "Windows 11, Intel64 Family 6 Model 126 Stepping 5, GenuineIntel, 8 logical CPUs",
+    "python": "3.12.4",
+    "commit": "uncommitted",
+    "seed": null,
+    "provider": "local",
+    "note": "30 queries, 10 per main language group, gold = one section; all corpus chunks are candidates"
+  },
+  "results": [
+    {
+      "embedder": "onnx:bge-m3",
+      "dim": 1024,
+      "load_seconds": 42.75,
+      "passages": 69,
+      "passage_encode_seconds": 16.9,
+      "query_ms_each": 28.9,
+      "process_rss_mb_before": 44.7,
+      "process_rss_mb_after": 1136.1,
+      "overall": {
+        "n": 30.0,
+        "recall@1": 0.8,
+        "recall@5": 0.967,
+        "mrr": 0.861
+      },
+      "by_language": {
+        "banglish": {
+          "n": 10,
+          "recall@1": 0.7,
+          "recall@5": 0.9,
+          "mrr": 0.782
+        },
+        "bn": {
+          "n": 9,
+          "recall@1": 0.889,
+          "recall@5": 1.0,
+          "mrr": 0.944
+        },
+        "en": {
+          "n": 10,
+          "recall@1": 0.9,
+          "recall@5": 1.0,
+          "mrr": 0.925
+        },
+        "mixed": {
+          "n": 1,
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "mrr": 0.25
+        }
+      }
+    }
+  ]
+}
