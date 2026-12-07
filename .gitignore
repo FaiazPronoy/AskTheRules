@@ -1,0 +1,43 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+build/
+dist/
+
+# Node
+node_modules/
+web/dist/
+*.tsbuildinfo
+
+# Secrets and keys: never commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Runtime data, fetched documents and model files
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.log
+
+# Local tool settings
+CLAUDE.md
+.claude/
+.playwright-mcp/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
