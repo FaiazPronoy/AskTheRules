@@ -19,7 +19,7 @@ _INVISIBLE = dict.fromkeys(map(ord, "​‌‍⁠﻿­"), None)
 
 # Unicode dash characters become a plain hyphen. Built from code points so this
 # source file contains no long dash characters itself.
-_DASHES = {cp: "-" for cp in (0x2010, 0x2011, 0x2012, 0x2013, 0x2014, 0x2015, 0x2212)}
+_DASHES = dict.fromkeys((8208, 8209, 8210, 8211, 8212, 8213, 8722), "-")
 
 _COURSE_CODE = re.compile(r"\b([A-Za-z]{3})\s*[-_ ]?\s*(\d{3})([A-Za-z]?)\b")
 
@@ -70,8 +70,25 @@ _TOKEN = re.compile(r"[ঀ-৿]+|[a-z]+[0-9]*[a-z]?|[0-9]+(?:\.[0-9]+)?")
 # two letters remains.
 _BN_SUFFIXES = sorted(
     [
-        "গুলোর", "গুলো", "গুলি", "দেরকে", "দের", "টির", "টার", "টাকে", "টা", "টি",
-        "য়ের", "েরা", "ের", "তে", "কে", "ে", "র", "য়", "ও",
+        "গুলোর",
+        "গুলো",
+        "গুলি",
+        "দেরকে",
+        "দের",
+        "টির",
+        "টার",
+        "টাকে",
+        "টা",
+        "টি",
+        "য়ের",
+        "েরা",
+        "ের",
+        "তে",
+        "কে",
+        "ে",
+        "র",
+        "য়",
+        "ও",
     ],
     key=len,
     reverse=True,
@@ -110,32 +127,238 @@ def index_tokens(text: str) -> list[str]:
     return out
 
 
+_IRREGULAR = {
+    "retaken": "retake",
+    "taken": "take",
+    "withdrawn": "withdraw",
+    "paid": "pay",
+    "written": "write",
+    "given": "give",
+    "chosen": "choose",
+    "held": "hold",
+}
+
+
 def _en_stem(token: str) -> str:
-    """A very small English stemmer: plural and common verb endings."""
-    if not token.isascii() or not token.isalpha() or len(token) <= 4:
+    """A very small English stemmer: plural and verb endings, then a final silent e,
+    so retake, retaking and retaken meet at "retak"."""
+    if not token.isascii() or not token.isalpha():
+        return token
+    token = _IRREGULAR.get(token, token)
+    if len(token) <= 4:
         return token
     for suffix, repl in (("ies", "y"), ("ing", ""), ("ed", ""), ("es", ""), ("s", "")):
         if token.endswith(suffix) and len(token) - len(suffix) >= 4:
-            if suffix == "s" and token.endswith("ss"):
-                return token
-            return token[: -len(suffix)] + repl
+            if suffix == "s" and token.endswith(("ss", "us", "is")):
+                break
+            token = token[: -len(suffix)] + repl
+            break
+    if len(token) > 4 and token.endswith("e"):
+        token = token[:-1]
     return token
 
 
 STOPWORDS = frozenset(
-    """
-a an the of to in on at for from by with and or is are was were be been being it its this that
-these those do does did can could may might must shall should will would what which who whom
-how when where why if then than there their them they i me my we our you your he she his her
-as about into over under not no yes any all each every some such so also only just more most
-much many very per up out
-ki koto kototuku hoy hobe hoi kore korle korte kori korbo ache ase nai nei na e er te ta ti ra
-amar ami amra tumi apni ke keno kemne kivabe kibhabe kokhon kobe jodi tahole ba ar o theke porjonto
-dite nite pari parbo parbe parben lage lagbe jabe jay gele pore holo hoyeche thake thakbe
-শিক্ষার্থী কি কী কত কতো কতটুকু হয় হবে হলে করে করলে করতে আছে নেই না এর এ ও এবং বা যদি তাহলে আমি আমার
-আমরা কে কেন কিভাবে কীভাবে কখন কবে থেকে পর্যন্ত দিতে নিতে পারি পারবো পারব পারবে লাগে লাগবে যায় গেলে
-পরে হলো হয়েছে থাকে থাকবে জন্য সাথে
-""".split()
+    [
+        "a",
+        "an",
+        "the",
+        "of",
+        "to",
+        "in",
+        "on",
+        "at",
+        "for",
+        "from",
+        "by",
+        "with",
+        "and",
+        "or",
+        "is",
+        "are",
+        "was",
+        "were",
+        "be",
+        "been",
+        "being",
+        "it",
+        "its",
+        "this",
+        "that",
+        "these",
+        "those",
+        "do",
+        "does",
+        "did",
+        "can",
+        "could",
+        "may",
+        "might",
+        "must",
+        "shall",
+        "should",
+        "will",
+        "would",
+        "what",
+        "which",
+        "who",
+        "whom",
+        "how",
+        "when",
+        "where",
+        "why",
+        "if",
+        "then",
+        "than",
+        "there",
+        "their",
+        "them",
+        "they",
+        "i",
+        "me",
+        "my",
+        "we",
+        "our",
+        "you",
+        "your",
+        "he",
+        "she",
+        "his",
+        "her",
+        "as",
+        "about",
+        "into",
+        "over",
+        "under",
+        "not",
+        "no",
+        "yes",
+        "any",
+        "all",
+        "each",
+        "every",
+        "some",
+        "such",
+        "so",
+        "also",
+        "only",
+        "just",
+        "more",
+        "most",
+        "much",
+        "many",
+        "very",
+        "per",
+        "up",
+        "out",
+        "ki",
+        "koto",
+        "kototuku",
+        "hoy",
+        "hobe",
+        "hoi",
+        "kore",
+        "korle",
+        "korte",
+        "kori",
+        "korbo",
+        "ache",
+        "ase",
+        "nai",
+        "nei",
+        "na",
+        "e",
+        "er",
+        "te",
+        "ta",
+        "ti",
+        "ra",
+        "amar",
+        "ami",
+        "amra",
+        "tumi",
+        "apni",
+        "ke",
+        "keno",
+        "kemne",
+        "kivabe",
+        "kibhabe",
+        "kokhon",
+        "kobe",
+        "jodi",
+        "tahole",
+        "ba",
+        "ar",
+        "o",
+        "theke",
+        "porjonto",
+        "dite",
+        "nite",
+        "pari",
+        "parbo",
+        "parbe",
+        "parben",
+        "lage",
+        "lagbe",
+        "jabe",
+        "jay",
+        "gele",
+        "pore",
+        "holo",
+        "hoyeche",
+        "thake",
+        "thakbe",
+        "শিক্ষার্থী",
+        "কি",
+        "কী",
+        "কত",
+        "কতো",
+        "কতটুকু",
+        "হয়",
+        "হবে",
+        "হলে",
+        "করে",
+        "করলে",
+        "করতে",
+        "আছে",
+        "নেই",
+        "না",
+        "এর",
+        "এ",
+        "ও",
+        "এবং",
+        "বা",
+        "যদি",
+        "তাহলে",
+        "আমি",
+        "আমার",
+        "আমরা",
+        "কে",
+        "কেন",
+        "কিভাবে",
+        "কীভাবে",
+        "কখন",
+        "কবে",
+        "থেকে",
+        "পর্যন্ত",
+        "দিতে",
+        "নিতে",
+        "পারি",
+        "পারবো",
+        "পারব",
+        "পারবে",
+        "লাগে",
+        "লাগবে",
+        "যায়",
+        "গেলে",
+        "পরে",
+        "হলো",
+        "হয়েছে",
+        "থাকে",
+        "থাকবে",
+        "জন্য",
+        "সাথে",
+    ]
 )
 
 _FOLDED_STOPWORDS = frozenset(fold(strip_bn_suffix(w)) for w in STOPWORDS if not w.isascii())

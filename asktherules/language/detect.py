@@ -11,13 +11,97 @@ _LATIN_WORD = re.compile(r"[A-Za-z]+")
 
 # Words that are common in romanized Bangla and rare in English.
 BANGLISH_MARKERS = frozenset(
-    """
-ki koto kototuku hoy hobe hoi kore korle korte kori korbo ache ase nai nei na er te ta ti ra
-amar ami amra tumi apni keno kemne kivabe kibhabe kokhon kobe jodi tahole ar theke porjonto
-dite nite pari parbo parbe parben lage lagbe jabe jay gele pore porle holo hoyeche thake thakbe
-taka koyta koyti ekta duita tin char kon konta kothay shob sob abar age agher ager baad bad
-dorkar dite hoile hole thakle chai chaile pabo pabe dibe dey deya neya nibo naki tai to
-""".split()
+    [
+        "ki",
+        "koto",
+        "kototuku",
+        "hoy",
+        "hobe",
+        "hoi",
+        "kore",
+        "korle",
+        "korte",
+        "kori",
+        "korbo",
+        "ache",
+        "ase",
+        "nai",
+        "nei",
+        "na",
+        "er",
+        "te",
+        "ta",
+        "ti",
+        "ra",
+        "amar",
+        "ami",
+        "amra",
+        "tumi",
+        "apni",
+        "keno",
+        "kemne",
+        "kivabe",
+        "kibhabe",
+        "kokhon",
+        "kobe",
+        "jodi",
+        "tahole",
+        "ar",
+        "theke",
+        "porjonto",
+        "dite",
+        "nite",
+        "pari",
+        "parbo",
+        "parbe",
+        "parben",
+        "lage",
+        "lagbe",
+        "jabe",
+        "jay",
+        "gele",
+        "pore",
+        "porle",
+        "holo",
+        "hoyeche",
+        "thake",
+        "thakbe",
+        "taka",
+        "koyta",
+        "koyti",
+        "ekta",
+        "duita",
+        "tin",
+        "char",
+        "kon",
+        "konta",
+        "kothay",
+        "shob",
+        "sob",
+        "abar",
+        "age",
+        "agher",
+        "ager",
+        "baad",
+        "bad",
+        "dorkar",
+        "dite",
+        "hoile",
+        "hole",
+        "thakle",
+        "chai",
+        "chaile",
+        "pabo",
+        "pabe",
+        "dibe",
+        "dey",
+        "deya",
+        "neya",
+        "nibo",
+        "naki",
+        "tai",
+        "to",
+    ]
 )
 
 
@@ -27,7 +111,8 @@ def detect_language(text: str) -> Language:
     markers = sum(1 for w in latin_words if w.lower() in BANGLISH_MARKERS)
     # Course codes and grade letters are not evidence of English.
     english_words = [
-        w for w in latin_words
+        w
+        for w in latin_words
         if w.lower() not in BANGLISH_MARKERS and len(w) > 1 and not w.isupper()
     ]
     if bn_chars:

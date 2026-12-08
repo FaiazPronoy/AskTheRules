@@ -51,8 +51,11 @@ def parse_html(html: str) -> tuple[str, list[Block]]:
         bad.decompose()
     h1 = soup.find("h1")
     title_tag = soup.find("title")
-    title = normalize_text(h1.get_text(" ")) if h1 else (
-        normalize_text(title_tag.get_text(" ")) if title_tag else "Untitled")
+    title = (
+        normalize_text(h1.get_text(" "))
+        if h1
+        else (normalize_text(title_tag.get_text(" ")) if title_tag else "Untitled")
+    )
     body = soup.body or soup
     blocks: list[Block] = []
     section_id, section_title = "intro", "Introduction"

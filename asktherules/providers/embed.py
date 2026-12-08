@@ -81,19 +81,31 @@ class OnnxModelSpec:
 
 ONNX_MODELS: dict[str, OnnxModelSpec] = {
     "e5-small": OnnxModelSpec(
-        "Xenova/multilingual-e5-small", "onnx/model_quantized.onnx", "query: ", "passage: ",
-        "mean", "MIT (intfloat/multilingual-e5-small)"),
+        "Xenova/multilingual-e5-small",
+        "onnx/model_quantized.onnx",
+        "query: ",
+        "passage: ",
+        "mean",
+        "MIT (intfloat/multilingual-e5-small)",
+    ),
     "minilm-l12": OnnxModelSpec(
-        "Xenova/paraphrase-multilingual-MiniLM-L12-v2", "onnx/model_quantized.onnx", "", "",
-        "mean", "Apache-2.0 (sentence-transformers)"),
+        "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+        "onnx/model_quantized.onnx",
+        "",
+        "",
+        "mean",
+        "Apache-2.0 (sentence-transformers)",
+    ),
     "bge-m3": OnnxModelSpec(
-        "Xenova/bge-m3", "onnx/model_quantized.onnx", "", "", "cls", "MIT (BAAI/bge-m3)", 512),
+        "Xenova/bge-m3", "onnx/model_quantized.onnx", "", "", "cls", "MIT (BAAI/bge-m3)", 512
+    ),
 }
 
 
 def model_cache_dir() -> str:
-    return os.environ.get("HF_HOME") or str(Path("D:/DevCache/hf") if Path("D:/").exists()
-                                            else Path.home() / ".cache" / "huggingface")
+    return os.environ.get("HF_HOME") or str(
+        Path("D:/DevCache/hf") if Path("D:/").exists() else Path.home() / ".cache" / "huggingface"
+    )
 
 
 def download_model_files(repo: str, files: list[str]) -> list[str]:
@@ -115,7 +127,8 @@ class OnnxEmbedder:
         self.spec = ONNX_MODELS[key]
         self.name = f"onnx:{key}"
         model_path, tok_path = download_model_files(
-            self.spec.repo, [self.spec.onnx_file, "tokenizer.json"])
+            self.spec.repo, [self.spec.onnx_file, "tokenizer.json"]
+        )
         self.tokenizer = Tokenizer.from_file(tok_path)
         self.tokenizer.enable_truncation(self.spec.max_tokens)
         self.tokenizer.enable_padding()

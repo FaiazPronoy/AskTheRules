@@ -17,12 +17,22 @@ EVIDENCE_DIR = ROOT / "evidence"
 def git_commit() -> str:
     try:
         out = subprocess.run(
-            ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True,
-            check=False, timeout=10)
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=10,
+        )
         commit = out.stdout.strip() or "uncommitted"
         dirty = subprocess.run(
-            ["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT,
-            capture_output=True, text=True, check=False, timeout=10).stdout.strip()
+            ["git", "status", "--porcelain", "--untracked-files=no"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=10,
+        ).stdout.strip()
         return f"{commit}{'+dirty' if dirty else ''}"
     except (OSError, subprocess.SubprocessError):
         return "unknown"

@@ -64,7 +64,7 @@ def load_chunks() -> tuple[list[str], list[str]]:
     manifest = json.loads((CORPUS / "manifest.json").read_text(encoding="utf-8"))
     keys, texts = [], []
     for d in manifest["documents"]:
-        title, blocks = parse_document((CORPUS / d["file"]).read_bytes(), d["file"])
+        _title, blocks = parse_document((CORPUS / d["file"]).read_bytes(), d["file"])
         for c in chunk_blocks(d["id"], 1, blocks):
             keys.append(f"{c.doc_id}#{c.section_id}")
             texts.append(index_text(d["title"], c))
@@ -77,13 +77,18 @@ def rss_mb() -> float:
         import ctypes.wintypes
 
         class PMC(ctypes.Structure):
-            _fields_ = [("cb", ctypes.wintypes.DWORD), ("PageFaultCount", ctypes.wintypes.DWORD),
-                        ("PeakWorkingSetSize", ctypes.c_size_t), ("WorkingSetSize", ctypes.c_size_t),
-                        ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
-                        ("QuotaPagedPoolUsage", ctypes.c_size_t),
-                        ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
-                        ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
-                        ("PagefileUsage", ctypes.c_size_t), ("PeakPagefileUsage", ctypes.c_size_t)]
+            _fields_ = [
+                ("cb", ctypes.wintypes.DWORD),
+                ("PageFaultCount", ctypes.wintypes.DWORD),
+                ("PeakWorkingSetSize", ctypes.c_size_t),
+                ("WorkingSetSize", ctypes.c_size_t),
+                ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                ("PagefileUsage", ctypes.c_size_t),
+                ("PeakPagefileUsage", ctypes.c_size_t),
+            ]
 
         pmc = PMC()
         pmc.cb = ctypes.sizeof(PMC)
@@ -123,9 +128,15 @@ def evaluate(name: str, keys: list[str], texts: list[str]) -> dict[str, object]:
     for s in per_lang.values():
         for k in total:
             total[k] += s[k]
+
     def fmt(s: dict[str, float]) -> dict[str, float]:
-        return {"n": s["n"], "recall@1": round(s["r1"] / s["n"], 3),
-                "recall@5": round(s["r5"] / s["n"], 3), "mrr": round(s["mrr"] / s["n"], 3)}
+        return {
+            "n": s["n"],
+            "recall@1": round(s["r1"] / s["n"], 3),
+            "recall@5": round(s["r5"] / s["n"], 3),
+            "mrr": round(s["mrr"] / s["n"], 3),
+        }
+
     return {
         "embedder": name,
         "dim": emb.dim,
@@ -148,15 +159,27 @@ def main() -> None:
         print(f"testing {name} ...", flush=True)
         r = evaluate(name, keys, texts)
         print(json.dumps(r["overall"]), "by language:", json.dumps(r["by_language"]))
-        print(f"  load {r['load_seconds']}s, passages {r['passage_encode_seconds']}s, "
-              f"query {r['query_ms_each']} ms, rss {r['process_rss_mb_after']} MB", flush=True)
+        print(
+            f"  load {r['load_seconds']}s, passages {r['passage_encode_seconds']}s, "
+            f"query {r['query_ms_each']} ms, rss {r['process_rss_mb_after']} MB",
+            flush=True,
+        )
         results.append(r)
         gc.collect()
-    out = save("m0-embedding-test.json" if len(names) > 1 else
-               f"m0-embedding-test-{names[0].replace(':', '-')}.json",
-               {"meta": meta(seed=None, provider="local", note="30 queries, 10 per main language "
-                             "group, gold = one section; all corpus chunks are candidates"),
-                "results": results})
+    out = save(
+        "m0-embedding-test.json"
+        if len(names) > 1
+        else f"m0-embedding-test-{names[0].replace(':', '-')}.json",
+        {
+            "meta": meta(
+                seed=None,
+                provider="local",
+                note="30 queries, 10 per main language "
+                "group, gold = one section; all corpus chunks are candidates",
+            ),
+            "results": results,
+        },
+    )
     print("saved", out)
 
 

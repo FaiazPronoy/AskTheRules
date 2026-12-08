@@ -59,10 +59,13 @@ extend-exclude = ["web", "data"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S", "C4", "SIM", "RUF"]
 # Bangla text contains characters ruff reads as ambiguous lookalikes.
-ignore = ["RUF001", "RUF002", "RUF003"]
+# E501: the formatter wraps code; long prose strings (prompts, notes) stay readable.
+# S603/S607: git is called by name on purpose in evidence and check scripts.
+ignore = ["RUF001", "RUF002", "RUF003", "E501", "S603", "S607"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106", "S311"]
+"scripts/**" = ["S101"]
 "asktherules/bench/**" = ["S311"]
 
 [tool.mypy]

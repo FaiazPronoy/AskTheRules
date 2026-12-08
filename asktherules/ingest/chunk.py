@@ -50,7 +50,9 @@ def chunk_blocks(
             continue
         if group and (
             block.section_id != group[0].section_id
-            or block.page != group[0].page and block.page is not None and group[0].page is not None
+            or (
+                block.page != group[0].page and block.page is not None and group[0].page is not None
+            )
             or sum(len(b.text) + 1 for b in group) + len(block.text) > max_chars
         ):
             emit(group)
