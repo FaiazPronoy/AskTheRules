@@ -152,6 +152,13 @@ class GeminiLLM:
         self, system: str, user: str, max_tokens: int, extra: dict[str, Any] | None = None
     ) -> dict[str, Any]:
         cfg: dict[str, Any] = {"temperature": 0, "maxOutputTokens": max_tokens}
+        # Thinking tokens count against maxOutputTokens. With a 400-token cap a thinking
+        # model can spend it all and return an empty answer, so Flash models get no
+        # thinking budget. Pro models cannot turn thinking off; they get room for it.
+        if "pro" in self.model:
+            cfg["maxOutputTokens"] = max_tokens + 2048
+        else:
+            cfg["thinkingConfig"] = {"thinkingBudget": 0}
         if extra:
             cfg.update(extra)
         return {

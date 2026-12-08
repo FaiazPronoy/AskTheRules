@@ -52,3 +52,12 @@ def test_retry_policy() -> None:
         ]
 
     assert asyncio.run(run()) == [True, False, False, False]
+
+
+def test_flash_models_get_no_thinking_budget_and_pro_gets_room() -> None:
+    flash = GeminiLLM(model="gemini-3.5-flash", api_key="unused")._body("s", "u", 400)
+    assert flash["generationConfig"]["thinkingConfig"] == {"thinkingBudget": 0}
+    assert flash["generationConfig"]["maxOutputTokens"] == 400
+    pro = GeminiLLM(model="gemini-pro-latest", api_key="unused")._body("s", "u", 400)
+    assert "thinkingConfig" not in pro["generationConfig"]
+    assert pro["generationConfig"]["maxOutputTokens"] > 400
