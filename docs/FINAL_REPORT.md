@@ -1,6 +1,6 @@
 # Final report, 8 December 2026
 
-Branch `build/v1`, local only. Nothing was pushed, deployed or published.
+Branch `main` (only branch), local only. Nothing was pushed, deployed or published.
 
 ## Not done or not proven
 
@@ -18,7 +18,9 @@ Branch `build/v1`, local only. Nothing was pushed, deployed or published.
 6. **The BRACU corpus was not fetched.** Only URLs are listed; fetching and any use of the
    text wait for the owner.
 7. **Throughput does not scale with clients** (one process). p95 at 20 clients is 2.6 s.
-8. No licence chosen; no remote repository; `build/v1` is not merged.
+8. No licence chosen and no remote repository. Under the owner's blanket permission for this
+   session, `build/v1` was fast-forwarded into `main` and deleted locally, so `main` is the only
+   branch. Nothing was pushed; `git reset` can undo it.
 
 ## Definition of Done
 
@@ -92,6 +94,6 @@ All benchmark questions are model-written and not yet hand-checked.
 2. Gemini: rerun the online benchmark after the daily quota resets, or allow a paid key with a
    spend cap. The key from Dhal is in `AskTheRules/.env` (ignored by git).
 3. Licence: pick one, or keep all rights reserved.
-4. Merge `build/v1` into `main` and delete `build/v1`? Push to a new GitHub repository?
+4. Push to a new GitHub repository? (No remote is set.)
 5. Fetch the BRACU pages for a private, unpublished test run?
 6. Build the Postgres adapter, or keep SQLite only and say so?
