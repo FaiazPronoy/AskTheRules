@@ -8,8 +8,8 @@ University documents are copyrighted and the public demo and benchmark may only 
 ## D2. Local embedder: multilingual-e5-small (ONNX int8), hashing fallback
 Measured on 30 mixed-language questions (docs/research.md). bge-m3 was best (MRR 0.86 vs 0.78) but used 1.1 GB of RAM and 29 ms per query on a machine that often has under 2 GB free. e5-small runs without torch through onnxruntime. The hashing embedder needs no download and is the CI default.
 
-## D3. SQLite is the default store; Postgres + pgvector behind the same interface
-The no-Docker mode must work. FTS5 gives BM25; vectors are float32 blobs searched with numpy, which is exact and fast at demo scale. Postgres is provided for scale through docker-compose. Docker's server was off on this machine and RAM is tight, so the Postgres adapter is tested only when a server is reachable.
+## D3. SQLite is the only store in v1; Postgres + pgvector deferred
+The no-Docker mode must work. FTS5 gives BM25; vectors are float32 blobs searched with numpy, which is exact and fast at demo scale. Update (8 Dec 2026): the Postgres + pgvector adapter was not built in v1. Every path, including the Docker Compose setup, uses SQLite on a volume. It is the first item for scale work, together with batched trace writes (see docs/operations.md).
 
 ## D4. Redis is optional
 Cache, rate limit and queue have in-memory implementations and Redis implementations with the same interface. Tests run the Redis versions against fakeredis.
@@ -31,3 +31,9 @@ The owner has a free Gemini key already used in the Dhal project. With the owner
 
 ## D10. No public licence yet
 The owner chooses the licence. LICENSE-PENDING.md says so.
+
+## D11. Default abstain threshold 0.3
+The offline dev sweep picked 0.3 in all three runs, so the server and the online bench use 0.3 unless ATR_ABSTAIN says otherwise. Earlier the code defaulted to 0.5, which abstained more than the tuned setting.
+
+## D12. Extractive tuning rounds were kept, not overwritten
+Runs 1, 2 and 3 of the offline suite are all saved in evidence/. Each change between them (course-aware sentence choice, number preference, a penalty for "this replaces" sentences) was checked on the dev split before the full run.
