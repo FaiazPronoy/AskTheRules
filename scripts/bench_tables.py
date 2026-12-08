@@ -82,6 +82,22 @@ def online() -> None:
               f"{pct(h['abstention']['wrong_abstain_rate'])} | "
               f"{lat.get('first_sentence_p50')} / {lat.get('first_sentence_p95')} ms | "
               f"{h.get('llm_errors', 0)} | ${h['cost_per_100_usd']} |")
+    print("\nWhere each question ended up (model errors fall back to quote mode):\n")
+    print("| Model | Model error, quoted instead | Abstained before the model (low support) | "
+          "Model answered | Model answered correctly | Model said ABSTAIN on an answerable question |")
+    print("|---|---|---|---|---|---|")
+    for f in files:
+        d = json.loads(f.read_text(encoding="utf-8"))
+        qs = d.get("questions", [])
+        err = [q for q in qs if q["trace"].get("llm_error")]
+        ok = [q for q in qs if not q["trace"].get("llm_error")]
+        pre = [q for q in ok if q["mode"] == "extractive" and q["abstained"]]
+        gen = [q for q in ok if q["mode"] == "generated"]
+        answered = [q for q in gen if not q["abstained"]]
+        right = [q for q in answered if q["correct"]]
+        wrong_abstain = [q for q in gen if q["abstained"] and q["type"] != "unanswerable"]
+        print(f"| {d['meta']['model']} | {len(err)} | {len(pre)} | {len(answered)} | "
+              f"{len(right)} | {len(wrong_abstain)} |")
     print()
 
 
