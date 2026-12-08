@@ -93,6 +93,73 @@ def ask(
 
 
 @app.command()
+def bench(
+    suite: Annotated[str, typer.Option(help="offline or online")] = "offline",
+    seed: Annotated[int, typer.Option(help="Seed for sampling and replay")] = 42,
+    embedders: Annotated[
+        str, typer.Option(help="Comma separated; the last one is the main embedder")
+    ] = "",
+    cross_encoder: Annotated[bool, typer.Option(help="Include the cross-encoder")] = True,
+    provider: Annotated[str, typer.Option(help="Online: gemini, anthropic, openai")] = "gemini",
+    model: Annotated[str | None, typer.Option(help="Online: model name")] = None,
+    split: Annotated[str, typer.Option(help="Online: dev, test or all")] = "test",
+    limit: Annotated[int | None, typer.Option(help="Online: sample size")] = None,
+    delay: Annotated[float, typer.Option(help="Online: seconds between questions")] = 4.0,
+    threshold: Annotated[float | None, typer.Option(help="Online: abstain threshold")] = None,
+    claim_check: Annotated[str, typer.Option(help="Online: off, rules or full")] = "full",
+    no_rewrite: Annotated[bool, typer.Option("--no-rewrite", help="Online: rewrite off")] = False,
+    tag: Annotated[str, typer.Option(help="Suffix for the evidence file name")] = "",
+) -> None:
+    """Run ProBench. The offline suite needs no API key."""
+    _utf8()
+    import os
+
+    from asktherules.bench import runner
+
+    settings = get_settings()
+    db = settings.data_dir / "bench.db"
+    if suite == "offline":
+        names = [e for e in embedders.split(",") if e] or (
+            ["hashing", "onnx:minilm-l12", "onnx:e5-small"]
+            if settings.embedder.startswith("onnx") else ["hashing"])
+        typer.echo(f"building the bench store with {', '.join(names)} ...")
+        store = runner.build_bench_store(db, settings.corpus_manifest, names)
+        use_ce = cross_encoder and settings.embedder.startswith("onnx")
+        result = runner.run_offline(store, seed, names, use_ce)
+        suffix = f"-{tag}" if tag else ""
+        path = runner.save_result(f"probench-offline{suffix}.json", result)
+        h = result["headline"]
+        typer.echo(f"test split: correct {h['answer']['correct_rate']}, "
+                   f"abstain ok {h['abstention']['correct_abstain_rate']}, "
+                   f"wrong abstain {h['abstention']['wrong_abstain_rate']}, "
+                   f"recall@5 {h['retrieval']['recall@5']}")
+        typer.echo(f"saved {path}")
+        return
+    if suite != "online":
+        raise typer.BadParameter("suite must be offline or online")
+    from asktherules.providers.llm import make_llm
+
+    llm = make_llm(provider, model, timeout=60)
+    if llm is None:
+        typer.echo("no API key for that provider")
+        raise typer.Exit(2)
+    from asktherules.retrieval.store import SQLiteStore
+
+    if not db.exists():
+        typer.echo("run the offline suite first to build data/bench.db")
+        raise typer.Exit(2)
+    store = SQLiteStore(db)
+
+    th = threshold if threshold is not None else float(os.environ.get("ATR_ABSTAIN", 0.5))
+    result = asyncio.run(runner.run_online(store, llm, settings.embedder, th, split, limit,
+                                           delay, claim_check, not no_rewrite))
+    safe_model = "".join(ch if ch.isalnum() else "-" for ch in llm.model).strip("-")
+    suffix = f"-{tag}" if tag else ""
+    path = runner.save_result(f"probench-online-{llm.provider}-{safe_model}{suffix}.json", result)
+    typer.echo(f"saved {path}")
+
+
+@app.command()
 def serve(
     host: Annotated[str, typer.Option(help="Bind address")] = "127.0.0.1",
     port: Annotated[int, typer.Option(help="Port")] = 8765,
