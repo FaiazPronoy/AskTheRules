@@ -178,6 +178,8 @@ def apply_rerank(
     reranker: Reranker, query: RewrittenQuery, passages: list[Passage]
 ) -> list[Passage]:
     scores = reranker.score(query, [(p.chunk.id, scoring_text(p)) for p in passages])
+    # Ties are common with coverage scores; the fused retrieval score breaks them.
+    top = max((p.score for p in passages), default=0.0) or 1.0
     for p, s in zip(passages, scores, strict=True):
-        p.rerank_score = s
+        p.rerank_score = s + 0.05 * (p.score / top)
     return sorted(passages, key=lambda p: -(p.rerank_score or 0.0))

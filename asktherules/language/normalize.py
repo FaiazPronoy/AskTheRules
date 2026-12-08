@@ -361,4 +361,12 @@ STOPWORDS = frozenset(
     ]
 )
 
+# Generic words in questions that say nothing about the topic.
+STOPWORDS = STOPWORDS | frozenset(
+    """
+required require requires requirement need needs needed allowed allow possible rule rules
+policy please tell know want get happen happens
+""".split()
+)
+
 _FOLDED_STOPWORDS = frozenset(fold(strip_bn_suffix(w)) for w in STOPWORDS if not w.isascii())

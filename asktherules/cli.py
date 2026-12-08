@@ -93,6 +93,54 @@ def ask(
 
 
 @app.command()
+def serve(
+    host: Annotated[str, typer.Option(help="Bind address")] = "127.0.0.1",
+    port: Annotated[int, typer.Option(help="Port")] = 8765,
+) -> None:
+    """Run the API and the web app. Ctrl+C stops it cleanly."""
+    _utf8()
+    import uvicorn
+
+    from asktherules.api.app import create_app
+
+    if host not in ("127.0.0.1", "localhost") and not get_settings().admin_password:
+        typer.echo("Refusing to bind beyond localhost without ATR_ADMIN_PASSWORD set.")
+        raise typer.Exit(2)
+    typer.echo(f"AskTheRules on http://{host}:{port}  (Ctrl+C to stop)")
+    uvicorn.run(
+        create_app(), host=host, port=port, log_level="warning", timeout_graceful_shutdown=10
+    )
+
+
+@app.command()
+def worker() -> None:
+    """Run the ingestion worker against the Redis queue (needs ATR_REDIS_URL)."""
+    _utf8()
+    import redis
+
+    from asktherules.ops.queue import RedisQueue, Worker
+    from asktherules.ops.tracing import setup_logging
+    from asktherules.providers.embed import get_embedder
+    from asktherules.service import open_store
+
+    settings = get_settings()
+    if not settings.redis_url:
+        typer.echo("ATR_REDIS_URL is not set. Without Redis the API runs its own worker.")
+        raise typer.Exit(2)
+    setup_logging()
+    w = Worker(
+        open_store(settings),
+        get_embedder(settings.embedder),
+        RedisQueue(redis.Redis.from_url(settings.redis_url, decode_responses=True)),
+    )
+    typer.echo("worker running, Ctrl+C to stop")
+    try:
+        w.run_forever()
+    except KeyboardInterrupt:
+        typer.echo("worker stopped")
+
+
+@app.command()
 def fetch(
     manifest: Annotated[Path, typer.Argument(help="Manifest with URL entries")] = ROOT
     / "corpus"
