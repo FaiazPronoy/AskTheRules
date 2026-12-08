@@ -150,7 +150,7 @@ def bench(
         raise typer.Exit(2)
     store = SQLiteStore(db)
 
-    th = threshold if threshold is not None else float(os.environ.get("ATR_ABSTAIN", 0.5))
+    th = threshold if threshold is not None else float(os.environ.get("ATR_ABSTAIN", 0.3))
     result = asyncio.run(runner.run_online(store, llm, settings.embedder, th, split, limit,
                                            delay, claim_check, not no_rewrite))
     safe_model = "".join(ch if ch.isalnum() else "-" for ch in llm.model).strip("-")

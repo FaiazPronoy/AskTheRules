@@ -60,7 +60,7 @@ class Settings:
     rerank: str = field(default_factory=lambda: os.environ.get("ATR_RERANK", "lexical"))
     llm: str = field(default_factory=lambda: os.environ.get("ATR_LLM", "auto"))
     llm_model: str | None = field(default_factory=lambda: os.environ.get("ATR_LLM_MODEL"))
-    abstain_threshold: float = field(default_factory=lambda: _float("ATR_ABSTAIN", 0.5))
+    abstain_threshold: float = field(default_factory=lambda: _float("ATR_ABSTAIN", 0.3))
     redis_url: str | None = field(default_factory=lambda: os.environ.get("ATR_REDIS_URL"))
     admin_password: str | None = field(
         default_factory=lambda: os.environ.get("ATR_ADMIN_PASSWORD")
