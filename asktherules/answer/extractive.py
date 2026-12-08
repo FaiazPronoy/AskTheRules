@@ -125,6 +125,8 @@ def extractive_answer(
         if cand not in chosen and cand[2] != best[2] and cand[0] >= 0.85 * best[0] and cand[0] > 0.3:
             chosen.append(cand)
 
+    # Show the chosen sentences in reading order: by passage rank, then position in it.
+    chosen.sort(key=lambda c: (c[1], c[3].chunk.text.find(c[2])))
     citations: dict[str, Citation] = {}
     used_sentences: dict[str, list[str]] = {}
     for _, _, s, p in chosen:
