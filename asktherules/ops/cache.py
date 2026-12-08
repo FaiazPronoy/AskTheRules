@@ -39,7 +39,7 @@ class MemoryCache:
             if item is None:
                 return None
             expires, raw = item
-            if expires < time.monotonic():
+            if expires <= time.monotonic():
                 del self._data[key]
                 return None
             self._data.move_to_end(key)
