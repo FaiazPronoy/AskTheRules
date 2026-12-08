@@ -137,12 +137,15 @@ def bench(
         return
     if suite != "online":
         raise typer.BadParameter("suite must be offline or online")
-    from asktherules.providers.llm import make_llm
+    from asktherules.providers.llm import GeminiLLM, make_llm
 
     llm = make_llm(provider, model, timeout=60)
     if llm is None:
         typer.echo("no API key for that provider")
         raise typer.Exit(2)
+    if isinstance(llm, GeminiLLM):
+        # Free-tier per-minute limits: wait and retry instead of falling back.
+        llm.retries, llm.max_wait_s = 3, 45.0
     from asktherules.retrieval.store import SQLiteStore
 
     if not db.exists():

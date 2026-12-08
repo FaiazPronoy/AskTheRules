@@ -6,6 +6,7 @@ measured the same way for each provider.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 from collections.abc import AsyncIterator, Callable
@@ -56,10 +57,6 @@ def cost_usd(provider: str, usage: Usage) -> float:
     return (usage.input_tokens * p.input + usage.output_tokens * p.output) / 1_000_000
 
 
-class LLMError(RuntimeError):
-    pass
-
-
 class LLM(Protocol):
     provider: str
     model: str
@@ -86,10 +83,51 @@ async def _sse_lines(resp: httpx.Response) -> AsyncIterator[dict[str, Any]]:
             continue
 
 
+class LLMError(RuntimeError):
+    pass
+
+
+class RateLimited(LLMError):
+    """A 429 or 503. `retry_after` is None when waiting will not help (a daily quota)."""
+
+    def __init__(self, message: str, retry_after: float | None) -> None:
+        super().__init__(message)
+        self.retry_after = retry_after
+
+
+def _error_summary(status: int, body: bytes) -> tuple[str, float | None, bool]:
+    """Short message, suggested retry delay and whether a per-day quota was hit."""
+    text = body.decode("utf-8", "replace")
+    try:
+        err = json.loads(text).get("error", {})
+    except (json.JSONDecodeError, AttributeError):
+        return f"HTTP {status}: {text[:300]}", None, False
+    msg = str(err.get("message", ""))[:200]
+    quotas: list[str] = []
+    delay: float | None = None
+    for d in err.get("details", []) or []:
+        for v in d.get("violations", []) or []:
+            if v.get("quotaId"):
+                quotas.append(str(v["quotaId"]))
+        if d.get("retryDelay"):
+            try:
+                delay = float(str(d["retryDelay"]).rstrip("s"))
+            except ValueError:
+                delay = None
+    daily = any("PerDay" in q for q in quotas)
+    extra = f" quota={','.join(quotas)}" if quotas else ""
+    extra += f" retry={delay:.0f}s" if delay is not None else ""
+    return f"HTTP {status}: {msg}{extra}", delay, daily
+
+
 def _raise_for(resp: httpx.Response, body: bytes) -> None:
     if resp.status_code >= 400:
         # Never echo request headers (they hold the key); the body is the provider's error.
-        raise LLMError(f"HTTP {resp.status_code}: {body[:300].decode('utf-8', 'replace')}")
+        message, delay, daily = _error_summary(resp.status_code, body)
+        if resp.status_code in (429, 503):
+            retry = None if daily else (delay if delay is not None else 5.0)
+            raise RateLimited(message, retry)
+        raise LLMError(message)
 
 
 @dataclass
@@ -99,6 +137,16 @@ class GeminiLLM:
     timeout: float = 30.0
     provider: str = "gemini"
     base: str = "https://generativelanguage.googleapis.com/v1beta"
+    # Retries on 429 or 503 before the first token. Off for live requests (the answer
+    # falls back instead); the benchmark turns it on. Daily quotas are never retried.
+    retries: int = 0
+    max_wait_s: float = 60.0
+
+    async def _wait(self, attempt: int, err: RateLimited) -> bool:
+        if attempt >= self.retries or err.retry_after is None or err.retry_after > self.max_wait_s:
+            return False
+        await asyncio.sleep(err.retry_after + 1)
+        return True
 
     def _body(
         self, system: str, user: str, max_tokens: int, extra: dict[str, Any] | None = None
@@ -114,6 +162,20 @@ class GeminiLLM:
 
     async def stream(
         self, system: str, user: str, usage: Usage, max_tokens: int = 400
+    ) -> AsyncIterator[str]:
+        attempt = 0
+        while True:
+            try:
+                async for piece in self._stream_once(system, user, usage, max_tokens):
+                    yield piece
+                return
+            except RateLimited as err:
+                if not await self._wait(attempt, err):
+                    raise
+                attempt += 1
+
+    async def _stream_once(
+        self, system: str, user: str, usage: Usage, max_tokens: int
     ) -> AsyncIterator[str]:
         url = f"{self.base}/models/{self.model}:streamGenerateContent?alt=sse"
         headers = {"x-goog-api-key": self.api_key}
@@ -143,9 +205,17 @@ class GeminiLLM:
         body = self._body(
             system, user, 800, {"responseMimeType": "application/json", "responseSchema": schema}
         )
-        async with httpx.AsyncClient(timeout=self.timeout) as client:
-            r = await client.post(url, headers={"x-goog-api-key": self.api_key}, json=body)
-        _raise_for(r, r.content)
+        attempt = 0
+        while True:
+            async with httpx.AsyncClient(timeout=self.timeout) as client:
+                r = await client.post(url, headers={"x-goog-api-key": self.api_key}, json=body)
+            try:
+                _raise_for(r, r.content)
+                break
+            except RateLimited as err:
+                if not await self._wait(attempt, err):
+                    raise
+                attempt += 1
         data = r.json()
         meta = data.get("usageMetadata") or {}
         usage.input_tokens += int(meta.get("promptTokenCount", 0))
