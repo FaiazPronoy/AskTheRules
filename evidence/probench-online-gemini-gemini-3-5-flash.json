@@ -1,0 +1,3003 @@
+{
+  "meta": {
+    "date": "2026-12-08T19:40:00+06:00",
+    "machine": "Windows 11, Intel64 Family 6 Model 126 Stepping 5, GenuineIntel, 8 logical CPUs",
+    "python": "3.12.4",
+    "commit": "37df943+dirty",
+    "saved_at_commit": "803caae+dirty",
+    "seed": 42,
+    "suite": "online",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "embedder": "onnx:e5-small",
+    "as_of": "2026-12-08",
+    "split": "test",
+    "limit": 100,
+    "claim_check": "full",
+    "rewrite": true,
+    "threshold": 0.3,
+    "corpus_version": "6e12c71c1c12"
+  },
+  "headline": {
+    "retrieval": {
+      "recall@5": 0.986,
+      "recall@10": 0.986,
+      "mrr": 0.905
+    },
+    "answer": {
+      "correct_rate": 0.389,
+      "correct_when_answered": 0.622,
+      "faithfulness": 1.0,
+      "citation_precision": 0.719,
+      "citation_recall": 0.778,
+      "current_rule_accuracy": 0.0
+    },
+    "abstention": {
+      "correct_abstain_rate": 0.571,
+      "wrong_abstain_rate": 0.375
+    },
+    "latency_ms": {
+      "first_sentence_p50": 463.26,
+      "first_sentence_p95": 26402.9,
+      "total_p50": 463.28,
+      "total_p95": 27117.76
+    },
+    "cost_per_100_usd": 0.00402,
+    "llm_errors": 64
+  },
+  "tokens": {
+    "input": 12500,
+    "output": 6923
+  },
+  "by_language": {
+    "en": {
+      "n": 21,
+      "answerable": 13,
+      "unanswerable": 8,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.962
+      },
+      "answer": {
+        "correct_rate": 0.462,
+        "correct_when_answered": 0.6,
+        "faithfulness": 1.0,
+        "citation_precision": 0.633,
+        "citation_recall": 0.8,
+        "current_rule_accuracy": 0.0
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.375,
+        "wrong_abstain_rate": 0.231
+      },
+      "latency_ms": {
+        "first_sentence_p50": 504.91,
+        "first_sentence_p95": 17292.42,
+        "total_p50": 504.94,
+        "total_p95": 27071.76
+      },
+      "cost_per_100_usd": 0.00483
+    },
+    "bn": {
+      "n": 24,
+      "answerable": 17,
+      "unanswerable": 7,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.894
+      },
+      "answer": {
+        "correct_rate": 0.118,
+        "correct_when_answered": 0.4,
+        "faithfulness": 1.0,
+        "citation_precision": 0.6,
+        "citation_recall": 0.6,
+        "current_rule_accuracy": 0.0
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.714,
+        "wrong_abstain_rate": 0.706
+      },
+      "latency_ms": {
+        "first_sentence_p50": 446.99,
+        "first_sentence_p95": 23991.91,
+        "total_p50": 447.01,
+        "total_p95": 23991.91
+      },
+      "cost_per_100_usd": 0.00382
+    },
+    "banglish": {
+      "n": 28,
+      "answerable": 21,
+      "unanswerable": 7,
+      "retrieval": {
+        "recall@5": 0.952,
+        "recall@10": 0.952,
+        "mrr": 0.893
+      },
+      "answer": {
+        "correct_rate": 0.429,
+        "correct_when_answered": 0.643,
+        "faithfulness": 1.0,
+        "citation_precision": 0.821,
+        "citation_recall": 0.786,
+        "current_rule_accuracy": 0.0
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.714,
+        "wrong_abstain_rate": 0.333
+      },
+      "latency_ms": {
+        "first_sentence_p50": 469.54,
+        "first_sentence_p95": 28749.75,
+        "total_p50": 469.56,
+        "total_p95": 28749.75
+      },
+      "cost_per_100_usd": 0.00494
+    },
+    "mixed": {
+      "n": 27,
+      "answerable": 21,
+      "unanswerable": 6,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.89
+      },
+      "answer": {
+        "correct_rate": 0.524,
+        "correct_when_answered": 0.688,
+        "faithfulness": 1.0,
+        "citation_precision": 0.719,
+        "citation_recall": 0.812,
+        "current_rule_accuracy": 0.0
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.5,
+        "wrong_abstain_rate": 0.238
+      },
+      "latency_ms": {
+        "first_sentence_p50": 463.38,
+        "first_sentence_p95": 22319.93,
+        "total_p50": 463.4,
+        "total_p95": 22319.93
+      },
+      "cost_per_100_usd": 0.00261
+    }
+  },
+  "by_type": {
+    "changed": {
+      "n": 7,
+      "answerable": 7,
+      "unanswerable": 0,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0
+      },
+      "answer": {
+        "correct_rate": 0.0,
+        "correct_when_answered": null,
+        "faithfulness": null,
+        "citation_precision": null,
+        "citation_recall": null,
+        "current_rule_accuracy": 0.0
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.0,
+        "wrong_abstain_rate": 1.0
+      },
+      "latency_ms": {
+        "first_sentence_p50": 25616.19,
+        "first_sentence_p95": 29125.18,
+        "total_p50": 25616.19,
+        "total_p95": 29125.18
+      },
+      "cost_per_100_usd": 0.02307
+    },
+    "comparison": {
+      "n": 6,
+      "answerable": 6,
+      "unanswerable": 0,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0
+      },
+      "answer": {
+        "correct_rate": 0.0,
+        "correct_when_answered": 0.0,
+        "faithfulness": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.5,
+        "current_rule_accuracy": null
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.0,
+        "wrong_abstain_rate": 0.833
+      },
+      "latency_ms": {
+        "first_sentence_p50": 1308.09,
+        "first_sentence_p95": 24763.44,
+        "total_p50": 1308.11,
+        "total_p95": 24763.44
+      },
+      "cost_per_100_usd": 0.00782
+    },
+    "fact": {
+      "n": 13,
+      "answerable": 13,
+      "unanswerable": 0,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.962
+      },
+      "answer": {
+        "correct_rate": 0.538,
+        "correct_when_answered": 0.636,
+        "faithfulness": 1.0,
+        "citation_precision": 0.439,
+        "citation_recall": 0.545,
+        "current_rule_accuracy": null
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.0,
+        "wrong_abstain_rate": 0.154
+      },
+      "latency_ms": {
+        "first_sentence_p50": 519.93,
+        "first_sentence_p95": 9796.67,
+        "total_p50": 519.96,
+        "total_p95": 9796.69
+      },
+      "cost_per_100_usd": 0.00168
+    },
+    "false_premise": {
+      "n": 5,
+      "answerable": 5,
+      "unanswerable": 0,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.65
+      },
+      "answer": {
+        "correct_rate": 0.0,
+        "correct_when_answered": 0.0,
+        "faithfulness": 1.0,
+        "citation_precision": 0.667,
+        "citation_recall": 0.667,
+        "current_rule_accuracy": null
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.0,
+        "wrong_abstain_rate": 0.4
+      },
+      "latency_ms": {
+        "first_sentence_p50": 459.36,
+        "first_sentence_p95": 480.41,
+        "total_p50": 459.38,
+        "total_p95": 480.43
+      },
+      "cost_per_100_usd": 0.0
+    },
+    "multi": {
+      "n": 3,
+      "answerable": 3,
+      "unanswerable": 0,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.833
+      },
+      "answer": {
+        "correct_rate": 0.0,
+        "correct_when_answered": 0.0,
+        "faithfulness": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.833,
+        "current_rule_accuracy": null
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.0,
+        "wrong_abstain_rate": 0.0
+      },
+      "latency_ms": {
+        "first_sentence_p50": 454.35,
+        "first_sentence_p95": 527.74,
+        "total_p50": 454.38,
+        "total_p95": 527.77
+      },
+      "cost_per_100_usd": 0.0
+    },
+    "number": {
+      "n": 38,
+      "answerable": 38,
+      "unanswerable": 0,
+      "retrieval": {
+        "recall@5": 0.974,
+        "recall@10": 0.974,
+        "mrr": 0.892
+      },
+      "answer": {
+        "correct_rate": 0.553,
+        "correct_when_answered": 0.778,
+        "faithfulness": 1.0,
+        "citation_precision": 0.796,
+        "citation_recall": 0.889,
+        "current_rule_accuracy": null
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.0,
+        "wrong_abstain_rate": 0.289
+      },
+      "latency_ms": {
+        "first_sentence_p50": 466.65,
+        "first_sentence_p95": 26026.4,
+        "total_p50": 466.71,
+        "total_p95": 28252.77
+      },
+      "cost_per_100_usd": 0.00452
+    },
+    "unanswerable": {
+      "n": 28,
+      "answerable": 0,
+      "unanswerable": 28,
+      "retrieval": {
+        "recall@5": null,
+        "recall@10": null,
+        "mrr": null
+      },
+      "answer": {
+        "correct_rate": 0.0,
+        "correct_when_answered": null,
+        "faithfulness": 1.0,
+        "citation_precision": null,
+        "citation_recall": null,
+        "current_rule_accuracy": null
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.571,
+        "wrong_abstain_rate": 0.0
+      },
+      "latency_ms": {
+        "first_sentence_p50": 440.6,
+        "first_sentence_p95": 525.9,
+        "total_p50": 440.63,
+        "total_p95": 525.92
+      },
+      "cost_per_100_usd": 0.0
+    }
+  },
+  "questions": [
+    {
+      "id": "appeal-fee.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "grade appeal er fee koto taka?",
+      "gold_answer": "The appeal fee is 500 BDT per course and is returned if the grade changes.",
+      "abstained": true,
+      "mode": "generated",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 29731.44,
+        "first_sentence_ms": 29731.44,
+        "input_tokens": 772,
+        "output_tokens": 396,
+        "llm_error": null,
+        "dropped_sentences": 1
+      }
+    },
+    {
+      "id": "appeal-fee.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "গ্রেড আপিলের ফি কত টাকা?",
+      "gold_answer": "The appeal fee is 500 BDT per course and is returned if the grade changes.",
+      "abstained": true,
+      "mode": "generated",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 15324.2,
+        "first_sentence_ms": 15324.2,
+        "input_tokens": 761,
+        "output_tokens": 396,
+        "llm_error": null,
+        "dropped_sentences": 1
+      }
+    },
+    {
+      "id": "appeal-fee.en",
+      "language": "en",
+      "type": "number",
+      "question": "What is the fee for a grade appeal?",
+      "gold_answer": "The appeal fee is 500 BDT per course and is returned if the grade changes.",
+      "abstained": false,
+      "mode": "generated",
+      "answer": "The appeal fee is 500 BDT per course.",
+      "sentences": [
+        {
+          "text": "The appeal fee is 500 BDT per course.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#grade-appeals"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 34434.6,
+        "first_sentence_ms": 17292.42,
+        "input_tokens": 940,
+        "output_tokens": 587,
+        "llm_error": null,
+        "dropped_sentences": 0
+      }
+    },
+    {
+      "id": "appeal-fee.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "Grade appeal এর fee কত?",
+      "gold_answer": "The appeal fee is 500 BDT per course and is returned if the grade changes.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The appeal fee is 500 BDT per course.",
+      "sentences": [
+        {
+          "text": "The appeal fee is 500 BDT per course.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#grade-appeals"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 1958.62,
+        "first_sentence_ms": 1958.59,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in de",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "appeal-time.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "Grade appeal কত দিনের মধ্যে করতে হয়?",
+      "gold_answer": "A final grade can be appealed within 7 days after it is published.",
+      "abstained": true,
+      "mode": "generated",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 25679.56,
+        "first_sentence_ms": 25679.56,
+        "input_tokens": 767,
+        "output_tokens": 396,
+        "llm_error": null,
+        "dropped_sentences": 1
+      }
+    },
+    {
+      "id": "attendance.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "minimum koto percent attendance lagbe?",
+      "gold_answer": "Students must attend at least 75 percent of classes.",
+      "abstained": true,
+      "mode": "generated",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 27991.83,
+        "first_sentence_ms": 27991.83,
+        "input_tokens": 757,
+        "output_tokens": 396,
+        "llm_error": null,
+        "dropped_sentences": 1
+      }
+    },
+    {
+      "id": "attendance.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "ন্যূনতম কত শতাংশ উপস্থিতি থাকতে হবে?",
+      "gold_answer": "Students must attend at least 75 percent of classes.",
+      "abstained": true,
+      "mode": "generated",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 25521.5,
+        "first_sentence_ms": 25521.5,
+        "input_tokens": 572,
+        "output_tokens": 396,
+        "llm_error": null,
+        "dropped_sentences": 1
+      }
+    },
+    {
+      "id": "attendance.en",
+      "language": "en",
+      "type": "number",
+      "question": "What is the minimum class attendance required?",
+      "gold_answer": "Students must attend at least 75 percent of classes.",
+      "abstained": true,
+      "mode": "generated",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 10442.24,
+        "first_sentence_ms": 10442.24,
+        "input_tokens": 740,
+        "output_tokens": 396,
+        "llm_error": null,
+        "dropped_sentences": 1
+      }
+    },
+    {
+      "id": "ch-probation-lab.bn",
+      "language": "bn",
+      "type": "changed",
+      "question": "প্রবেশনে থাকা অবস্থায় কি ৩ ক্রেডিটের কোর্সের সাথে ১ ক্রেডিটের ল্যাব নেওয়া যাবে?",
+      "gold_answer": "Yes: the limit is now 10 credits, so a 3 credit course and a 1 credit lab fit (the old limit was 9).",
+      "abstained": true,
+      "mode": "generated",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 9886.26,
+        "first_sentence_ms": 9886.26,
+        "input_tokens": 771,
+        "output_tokens": 396,
+        "llm_error": null,
+        "dropped_sentences": 1
+      }
+    },
+    {
+      "id": "ch-probation-lab.mixed",
+      "language": "mixed",
+      "type": "changed",
+      "question": "Probation এ থাকলে 3 credit course এর সাথে 1 credit lab নেওয়া যাবে?",
+      "gold_answer": "Yes: the limit is now 10 credits, so a 3 credit course and a 1 credit lab fit (the old limit was 9).",
+      "abstained": true,
+      "mode": "generated",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 14480.8,
+        "first_sentence_ms": 14480.8,
+        "input_tokens": 763,
+        "output_tokens": 396,
+        "llm_error": null,
+        "dropped_sentences": 1
+      }
+    },
+    {
+      "id": "ch-retake-fee-old.banglish",
+      "language": "banglish",
+      "type": "changed",
+      "question": "retake fee ki ekhono tuition er 50 percent?",
+      "gold_answer": "It was 50 percent under the Fee Rules 2025; since Summer 2026 it is 40 percent.",
+      "abstained": true,
+      "mode": "generated",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 29157.86,
+        "first_sentence_ms": 29157.86,
+        "input_tokens": 722,
+        "output_tokens": 396,
+        "llm_error": null,
+        "dropped_sentences": 1
+      }
+    },
+    {
+      "id": "ch-retake-fee.en",
+      "language": "en",
+      "type": "changed",
+      "question": "What is the fee for retaking a course?",
+      "gold_answer": "From Summer 2026 the retake fee is 40 percent of regular tuition (earlier 50 percent).",
+      "abstained": true,
+      "mode": "generated",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 27071.76,
+        "first_sentence_ms": 27071.76,
+        "input_tokens": 689,
+        "output_tokens": 396,
+        "llm_error": null,
+        "dropped_sentences": 1
+      }
+    },
+    {
+      "id": "ch-withdraw.banglish",
+      "language": "banglish",
+      "type": "changed",
+      "question": "kon week porjonto course withdraw kora jay?",
+      "gold_answer": "Since Fall 2026 the withdrawal deadline is the end of week 11 (earlier week 10).",
+      "abstained": true,
+      "mode": "generated",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 25616.19,
+        "first_sentence_ms": 25616.19,
+        "input_tokens": 720,
+        "output_tokens": 396,
+        "llm_error": null,
+        "dropped_sentences": 1
+      }
+    },
+    {
+      "id": "ch-withdraw.bn",
+      "language": "bn",
+      "type": "changed",
+      "question": "কোন সপ্তাহ পর্যন্ত কোর্স উইথড্র করা যায়?",
+      "gold_answer": "Since Fall 2026 the withdrawal deadline is the end of week 11 (earlier week 10).",
+      "abstained": true,
+      "mode": "generated",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 29048.93,
+        "first_sentence_ms": 29048.93,
+        "input_tokens": 704,
+        "output_tokens": 396,
+        "llm_error": null,
+        "dropped_sentences": 1
+      }
+    },
+    {
+      "id": "ch-withdraw.en",
+      "language": "en",
+      "type": "changed",
+      "question": "Until which week can I withdraw from a course?",
+      "gold_answer": "Since Fall 2026 the withdrawal deadline is the end of week 11 (earlier week 10).",
+      "abstained": true,
+      "mode": "generated",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 6999.67,
+        "first_sentence_ms": 6999.67,
+        "input_tokens": 690,
+        "output_tokens": 396,
+        "llm_error": null,
+        "dropped_sentences": 1
+      }
+    },
+    {
+      "id": "cmp-quiz.banglish",
+      "language": "banglish",
+      "type": "comparison",
+      "question": "quiz er weight CSE110 e beshi naki CSE111 e?",
+      "gold_answer": "Quizzes are 15 percent in CSE110 and 10 percent in CSE111.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "CSE111 is a 3 credit course. The prerequisite is CSE110.",
+      "sentences": [
+        {
+          "text": "CSE111 is a 3 credit course.",
+          "supported": true
+        },
+        {
+          "text": "The prerequisite is CSE110.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse111"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 2598.76,
+        "first_sentence_ms": 2598.72,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in de",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "cmp-quiz.bn",
+      "language": "bn",
+      "type": "comparison",
+      "question": "কুইজের মান সিএসই ১১০ তে বেশি নাকি সিএসই ১১১ তে?",
+      "gold_answer": "Quizzes are 15 percent in CSE110 and 10 percent in CSE111.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 12.74,
+        "first_sentence_ms": 12.74,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "cmp-quiz.mixed",
+      "language": "mixed",
+      "type": "comparison",
+      "question": "Quiz এর weight CSE110 এ বেশি নাকি CSE111 এ?",
+      "gold_answer": "Quizzes are 15 percent in CSE110 and 10 percent in CSE111.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 13.66,
+        "first_sentence_ms": 13.66,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "cmp-summer.banglish",
+      "language": "banglish",
+      "type": "comparison",
+      "question": "summer ar normal semester er maximum credit er parthokko ki?",
+      "gold_answer": "Summer allows at most 12 credits, regular semesters at most 15.",
+      "abstained": true,
+      "mode": "generated",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 19950.64,
+        "first_sentence_ms": 19950.64,
+        "input_tokens": 747,
+        "output_tokens": 396,
+        "llm_error": null,
+        "dropped_sentences": 1
+      }
+    },
+    {
+      "id": "cmp-summer.bn",
+      "language": "bn",
+      "type": "comparison",
+      "question": "সামার আর অন্য সেমিস্টারের সর্বোচ্চ ক্রেডিটের মধ্যে পার্থক্য কী?",
+      "gold_answer": "Summer allows at most 12 credits, regular semesters at most 15.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 17.45,
+        "first_sentence_ms": 17.45,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "cmp-summer.mixed",
+      "language": "mixed",
+      "type": "comparison",
+      "question": "Summer আর regular semester এর maximum credit এ পার্থক্য কী?",
+      "gold_answer": "Summer allows at most 12 credits, regular semesters at most 15.",
+      "abstained": true,
+      "mode": "generated",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 26367.7,
+        "first_sentence_ms": 26367.7,
+        "input_tokens": 775,
+        "output_tokens": 396,
+        "llm_error": null,
+        "dropped_sentences": 1
+      }
+    },
+    {
+      "id": "cse220-prereq.banglish",
+      "language": "banglish",
+      "type": "fact",
+      "question": "cse-220 er prereq ki?",
+      "gold_answer": "The prerequisite of CSE220 is CSE111.",
+      "abstained": true,
+      "mode": "generated",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 23566.05,
+        "first_sentence_ms": 23566.05,
+        "input_tokens": 610,
+        "output_tokens": 396,
+        "llm_error": null,
+        "dropped_sentences": 1
+      }
+    },
+    {
+      "id": "cse220-prereq.bn",
+      "language": "bn",
+      "type": "fact",
+      "question": "সিএসই ২২০ এর প্রিরিকুইজিট কী?",
+      "gold_answer": "The prerequisite of CSE220 is CSE111.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The prerequisites are CSE220 and MAT216.",
+      "sentences": [
+        {
+          "text": "The prerequisites are CSE220 and MAT216.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse221"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 464.47,
+        "first_sentence_ms": 464.45,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "cse220-prereq.en",
+      "language": "en",
+      "type": "fact",
+      "question": "What is the prerequisite of CSE220?",
+      "gold_answer": "The prerequisite of CSE220 is CSE111.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The prerequisites are CSE220 and MAT216.",
+      "sentences": [
+        {
+          "text": "The prerequisites are CSE220 and MAT216.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse221"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 509.39,
+        "first_sentence_ms": 509.37,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "cse220-prereq.mixed",
+      "language": "mixed",
+      "type": "fact",
+      "question": "CSE 220 এর prerequisite কোনটা?",
+      "gold_answer": "The prerequisite of CSE220 is CSE111.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "CSE220 is a 3 credit course with a 1 credit lab, CSE220L, which must be taken in the same semester. The prerequisites are CSE220 and MAT216.",
+      "sentences": [
+        {
+          "text": "CSE220 is a 3 credit course with a 1 credit lab, CSE220L, which must be taken in the same semester.",
+          "supported": true
+        },
+        {
+          "text": "The prerequisites are CSE220 and MAT216.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse220",
+        "cse-outlines#cse221"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 617.12,
+        "first_sentence_ms": 617.09,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "deans-list.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "ডিনস লিস্টে নাম উঠাতে কী লাগে?",
+      "gold_answer": "A semester GPA of 3.80 or above with at least 12 credits and no grade below B.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 10.78,
+        "first_sentence_ms": 10.78,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "deans-list.en",
+      "language": "en",
+      "type": "number",
+      "question": "What do I need to get on the Dean's List?",
+      "gold_answer": "A semester GPA of 3.80 or above with at least 12 credits and no grade below B.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student who earns a semester GPA of 3.80 or above while completing at least 12 credits, with no grade below B, is placed on the Dean's List for that semester.",
+      "sentences": [
+        {
+          "text": "A student who earns a semester GPA of 3.80 or above while completing at least 12 credits, with no grade below B, is placed on the Dean's List for that semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#deans-list"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 418.86,
+        "first_sentence_ms": 418.83,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "deans-list.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "Dean's List এ উঠতে কত GPA লাগে?",
+      "gold_answer": "A semester GPA of 3.80 or above with at least 12 credits and no grade below B.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student who earns a semester GPA of 3.80 or above while completing at least 12 credits, with no grade below B, is placed on the Dean's List for that semester.",
+      "sentences": [
+        {
+          "text": "A student who earns a semester GPA of 3.80 or above while completing at least 12 credits, with no grade below B, is placed on the Dean's List for that semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#deans-list"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 430.08,
+        "first_sentence_ms": 430.06,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "degree-credits.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "CSE degree complete korte total koto credit lage?",
+      "gold_answer": "The BSc in CSE requires 136 credits.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "CSE220 is a 3 credit course with a 1 credit lab, CSE220L, which must be taken in the same semester.",
+      "sentences": [
+        {
+          "text": "CSE220 is a 3 credit course with a 1 credit lab, CSE220L, which must be taken in the same semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse220"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 443.26,
+        "first_sentence_ms": 443.23,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "degree-credits.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "সিএসই তে ব্যাচেলর ডিগ্রির জন্য মোট কত ক্রেডিট লাগে?",
+      "gold_answer": "The BSc in CSE requires 136 credits.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 13.15,
+        "first_sentence_ms": 13.15,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "fp-free-tuition.banglish",
+      "language": "banglish",
+      "type": "false_premise",
+      "question": "ei bochor tuition free, tahole ki shudhu activity fee dibo?",
+      "gold_answer": "The premise is wrong: tuition is 5,500 BDT per credit; no document makes it free.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Every student also pays a semester activity fee of 3,000 BDT each semester.",
+      "sentences": [
+        {
+          "text": "Every student also pays a semester activity fee of 3,000 BDT each semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "fees-2025#tuition"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 484.75,
+        "first_sentence_ms": 484.73,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "fp-free-tuition.mixed",
+      "language": "mixed",
+      "type": "false_premise",
+      "question": "এই বছর tuition free, তাহলে কি শুধু activity fee দিব?",
+      "gold_answer": "The premise is wrong: tuition is 5,500 BDT per credit; no document makes it free.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Every student also pays a semester activity fee of 3,000 BDT each semester.",
+      "sentences": [
+        {
+          "text": "Every student also pays a semester activity fee of 3,000 BDT each semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "fees-2025#tuition"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 463.17,
+        "first_sentence_ms": 463.14,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "fp-probation-gone.banglish",
+      "language": "banglish",
+      "type": "false_premise",
+      "question": "probation to batil hoye geche, kom CGPA niye 15 credit nite parbo?",
+      "gold_answer": "The premise is wrong: probation still exists and limits the load to 10 credits.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 18.37,
+        "first_sentence_ms": 18.37,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "fp-probation-gone.mixed",
+      "language": "mixed",
+      "type": "false_premise",
+      "question": "Probation তো বাতিল, low CGPA নিয়েও কি 15 credit নিতে পারব?",
+      "gold_answer": "The premise is wrong: probation still exists and limits the load to 10 credits.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 16.66,
+        "first_sentence_ms": 16.66,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "fp-w-as-f.mixed",
+      "language": "mixed",
+      "type": "false_premise",
+      "question": "W grade তো F হিসেবে count হয়, CGPA কতটা কমবে?",
+      "gold_answer": "The premise is wrong: W is not counted in the GPA or CGPA, so it does not lower it.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Grade F is counted in the CGPA with 0.00 grade points until the course is retaken and passed.",
+      "sentences": [
+        {
+          "text": "Grade F is counted in the CGPA with 0.00 grade points until the course is retaken and passed.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#gpa-and-cgpa"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 459.38,
+        "first_sentence_ms": 459.36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "grade-a.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "A grade e koto grade point?",
+      "gold_answer": "A carries 4.00 grade points (marks 90 to 100).",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A: 4.00 grade points, marks 90 to 100. A-: 3.70 grade points, marks 85 to 89.",
+      "sentences": [
+        {
+          "text": "A: 4.00 grade points, marks 90 to 100.",
+          "supported": true
+        },
+        {
+          "text": "A-: 3.70 grade points, marks 85 to 89.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#letter-grades-and-grade-points"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 428.91,
+        "first_sentence_ms": 428.88,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "grade-a.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "A গ্রেডে কত গ্রেড পয়েন্ট পাওয়া যায়?",
+      "gold_answer": "A carries 4.00 grade points (marks 90 to 100).",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 11.27,
+        "first_sentence_ms": 11.27,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "grade-a.en",
+      "language": "en",
+      "type": "number",
+      "question": "How many grade points does an A carry?",
+      "gold_answer": "A carries 4.00 grade points (marks 90 to 100).",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Each course is graded with a letter grade that carries grade points as follows. The grades W (Withdrawn), I (Incomplete) and P (Pass) carry no grade points and are not used in the GPA calculation.",
+      "sentences": [
+        {
+          "text": "Each course is graded with a letter grade that carries grade points as follows.",
+          "supported": true
+        },
+        {
+          "text": "The grades W (Withdrawn), I (Incomplete) and P (Pass) carry no grade points and are not used in the GPA calculation.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#letter-grades-and-grade-points",
+        "grading-2024#grades-without-grade-points"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 470.02,
+        "first_sentence_ms": 469.93,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "grade-a.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "A grade এ কত grade point?",
+      "gold_answer": "A carries 4.00 grade points (marks 90 to 100).",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A: 4.00 grade points, marks 90 to 100. A-: 3.70 grade points, marks 85 to 89.",
+      "sentences": [
+        {
+          "text": "A: 4.00 grade points, marks 90 to 100.",
+          "supported": true
+        },
+        {
+          "text": "A-: 3.70 grade points, marks 85 to 89.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#letter-grades-and-grade-points"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 443.52,
+        "first_sentence_ms": 443.48,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "grade-f.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "koto marks er niche pele F hoy?",
+      "gold_answer": "Marks below 50 earn F.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "F: 0.00 grade points, marks below 50.",
+      "sentences": [
+        {
+          "text": "F: 0.00 grade points, marks below 50.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#letter-grades-and-grade-points"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 444.9,
+        "first_sentence_ms": 444.88,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "highest-distinction.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "highest distinction pete koto CGPA lage?",
+      "gold_answer": "A CGPA of 3.90 or above earns Highest Distinction.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A graduate with a CGPA of 3.90 or above graduates with Highest Distinction. The graduate with the highest CGPA in each school receives the Chancellor's Gold Medal, provided the CGPA is at least 3.85 and no course was retaken.",
+      "sentences": [
+        {
+          "text": "A graduate with a CGPA of 3.90 or above graduates with Highest Distinction.",
+          "supported": true
+        },
+        {
+          "text": "The graduate with the highest CGPA in each school receives the Chancellor's Gold Medal, provided the CGPA is at least 3.85 and no course was retaken.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "convocation-2025#distinctions"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 589.47,
+        "first_sentence_ms": 589.43,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "highest-distinction.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "হায়েস্ট ডিস্টিংশন পেতে কত সিজিপিএ লাগে?",
+      "gold_answer": "A CGPA of 3.90 or above earns Highest Distinction.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A graduate with a CGPA of 3.90 or above graduates with Highest Distinction. A graduate with a CGPA from 3.75 to 3.89 graduates with High Distinction.",
+      "sentences": [
+        {
+          "text": "A graduate with a CGPA of 3.90 or above graduates with Highest Distinction.",
+          "supported": true
+        },
+        {
+          "text": "A graduate with a CGPA from 3.75 to 3.89 graduates with High Distinction.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "convocation-2025#distinctions"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 527.53,
+        "first_sentence_ms": 527.49,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "highest-distinction.en",
+      "language": "en",
+      "type": "number",
+      "question": "What CGPA is needed for Highest Distinction?",
+      "gold_answer": "A CGPA of 3.90 or above earns Highest Distinction.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A graduate with a CGPA of 3.90 or above graduates with Highest Distinction. The graduate with the highest CGPA in each school receives the Chancellor's Gold Medal, provided the CGPA is at least 3.85 and no course was retaken.",
+      "sentences": [
+        {
+          "text": "A graduate with a CGPA of 3.90 or above graduates with Highest Distinction.",
+          "supported": true
+        },
+        {
+          "text": "The graduate with the highest CGPA in each school receives the Chancellor's Gold Medal, provided the CGPA is at least 3.85 and no course was retaken.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "convocation-2025#distinctions"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 525.23,
+        "first_sentence_ms": 525.19,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "incomplete-time.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "I grade পেলে কত week এর মধ্যে complete করতে হবে?",
+      "gold_answer": "The work must be completed within the first 4 weeks of the next semester.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The student must complete the remaining work within the first 4 weeks of the next semester.",
+      "sentences": [
+        {
+          "text": "The student must complete the remaining work within the first 4 weeks of the next semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#incomplete"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 573.11,
+        "first_sentence_ms": 573.08,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "late-registration.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "দেরিতে রেজিস্ট্রেশন করলে কত টাকা জরিমানা?",
+      "gold_answer": "Late registration costs a fine of 1,000 BDT.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "দেরিতে ফেরত দিলে প্রতিদিন প্রতি বইয়ের জন্য 10 টাকা জরিমানা দিতে হবে।",
+      "sentences": [
+        {
+          "text": "দেরিতে ফেরত দিলে প্রতিদিন প্রতি বইয়ের জন্য 10 টাকা জরিমানা দিতে হবে।",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-library-2025#borrowing"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 482.64,
+        "first_sentence_ms": 482.61,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "max-load.en",
+      "language": "en",
+      "type": "number",
+      "question": "What is the maximum credit load for a regular student in a semester?",
+      "gold_answer": "A regular student may take at most 15 credits in a semester.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "In the Summer semester the maximum load is 12 credits for every student.",
+      "sentences": [
+        {
+          "text": "In the Summer semester the maximum load is 12 credits for every student.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#credit-load"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 532.11,
+        "first_sentence_ms": 532.08,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "max-load.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "Regular student এক semester এ maximum কত credit নিতে পারে?",
+      "gold_answer": "A regular student may take at most 15 credits in a semester.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A regular undergraduate student must take at least 9 credits and at most 15 credits in a semester. In the Summer semester the maximum load is 12 credits for every student.",
+      "sentences": [
+        {
+          "text": "A regular undergraduate student must take at least 9 credits and at most 15 credits in a semester.",
+          "supported": true
+        },
+        {
+          "text": "In the Summer semester the maximum load is 12 credits for every student.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#credit-load"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 516.29,
+        "first_sentence_ms": 516.25,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "max-years.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "ডিগ্রি সর্বোচ্চ কত বছরের মধ্যে শেষ করতে হবে?",
+      "gold_answer": "A student must finish within 7 academic years from first enrolment.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 13.59,
+        "first_sentence_ms": 13.59,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "max-years.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "Degree কত বছরের মধ্যে complete করতে হবে?",
+      "gold_answer": "A student must finish within 7 academic years from first enrolment.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A graduate is eligible to join the convocation after completing all degree requirements, clearing all dues and receiving the provisional certificate.",
+      "sentences": [
+        {
+          "text": "A graduate is eligible to join the convocation after completing all degree requirements, clearing all dues and receiving the provisional certificate.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "convocation-2025#eligibility"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 463.4,
+        "first_sentence_ms": 463.38,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "mp-cse220.banglish",
+      "language": "banglish",
+      "type": "multi",
+      "question": "CSE220 er prereq ki ar final exam koto percent?",
+      "gold_answer": "CSE220 needs CSE111 first, and its final exam is worth 50 percent.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Assessment: Final examination; Weight: 50 percent CSE220 is a 3 credit course with a 1 credit lab, CSE220L, which must be taken in the same semester.",
+      "sentences": [
+        {
+          "text": "Assessment: Final examination; Weight: 50 percent",
+          "supported": true
+        },
+        {
+          "text": "CSE220 is a 3 credit course with a 1 credit lab, CSE220L, which must be taken in the same semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse220",
+        "cse-outlines#cse220"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 454.38,
+        "first_sentence_ms": 454.35,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "mp-cse220.bn",
+      "language": "bn",
+      "type": "multi",
+      "question": "সিএসই ২২০ এর প্রিরিকুইজিট কী এবং ফাইনাল পরীক্ষার মান কত শতাংশ?",
+      "gold_answer": "CSE220 needs CSE111 first, and its final exam is worth 50 percent.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "CSE220 is a 3 credit course with a 1 credit lab, CSE220L, which must be taken in the same semester.",
+      "sentences": [
+        {
+          "text": "CSE220 is a 3 credit course with a 1 credit lab, CSE220L, which must be taken in the same semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse220"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 442.64,
+        "first_sentence_ms": 442.62,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "mp-withdraw-week2.banglish",
+      "language": "banglish",
+      "type": "multi",
+      "question": "week 2 te withdraw korle ki grade pabo ar koto taka ferot pabo?",
+      "gold_answer": "The course gets W, and dropping in week 2 refunds 50 percent of tuition.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "When the course is dropped: During week 1 or week 2; Tuition refunded: 50 percent When the course is dropped: After week 2; Tuition refunded: No refund",
+      "sentences": [
+        {
+          "text": "When the course is dropped: During week 1 or week 2; Tuition refunded: 50 percent",
+          "supported": true
+        },
+        {
+          "text": "When the course is dropped: After week 2; Tuition refunded: No refund",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "fees-2025#refund",
+        "fees-2025#refund"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 535.93,
+        "first_sentence_ms": 535.89,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "overload.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "overload ke nite pare ar sorbochcho koto credit?",
+      "gold_answer": "A student with a CGPA of 3.50 or above may take up to 18 credits with the chair's approval.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student with a CGPA of 3.50 or above may request an overload of up to 18 credits with the approval of the department chair. In the Summer semester the maximum load is 12 credits for every student.",
+      "sentences": [
+        {
+          "text": "A student with a CGPA of 3.50 or above may request an overload of up to 18 credits with the approval of the department chair.",
+          "supported": true
+        },
+        {
+          "text": "In the Summer semester the maximum load is 12 credits for every student.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#credit-load"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 449.16,
+        "first_sentence_ms": 449.12,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "overload.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "কারা ওভারলোড নিতে পারে এবং সর্বোচ্চ কত ক্রেডিট?",
+      "gold_answer": "A student with a CGPA of 3.50 or above may take up to 18 credits with the chair's approval.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 454.68,
+        "first_sentence_ms": 454.68,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "passing-grade.banglish",
+      "language": "banglish",
+      "type": "fact",
+      "question": "course pass korte minimum kon grade lage?",
+      "gold_answer": "The minimum passing grade is D-.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The minimum passing grade for a course is D-. A core course of the major must be passed with at least C.",
+      "sentences": [
+        {
+          "text": "The minimum passing grade for a course is D-.",
+          "supported": true
+        },
+        {
+          "text": "A core course of the major must be passed with at least C.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#passing-grade"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 535.36,
+        "first_sentence_ms": 535.31,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "passing-grade.mixed",
+      "language": "mixed",
+      "type": "fact",
+      "question": "Course pass করতে minimum কোন grade লাগে?",
+      "gold_answer": "The minimum passing grade is D-.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The minimum passing grade for a course is D-. A core course of the major must be passed with at least C.",
+      "sentences": [
+        {
+          "text": "The minimum passing grade for a course is D-.",
+          "supported": true
+        },
+        {
+          "text": "A core course of the major must be passed with at least C.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#passing-grade"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 519.96,
+        "first_sentence_ms": 519.93,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "probation-trigger.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "কোন CGPA তে probation হয়?",
+      "gold_answer": "A student whose CGPA falls below 2.00 is placed on probation.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "With effect from Spring 2026, a student on academic probation may take at most 10 credits in a semester, so that a 3 credit course can be taken together with a 1 credit lab.",
+      "sentences": [
+        {
+          "text": "With effect from Spring 2026, a student on academic probation may take at most 10 credits in a semester, so that a 3 credit course can be taken together with a 1 credit lab.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-probation-2026#change",
+        "handbook-2025#probation"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 463.13,
+        "first_sentence_ms": 463.11,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "retake-eligible.bn",
+      "language": "bn",
+      "type": "fact",
+      "question": "কোন কোর্সগুলো রিটেক করা যায়?",
+      "gold_answer": "A course can be retaken if the grade earned is below B.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student may retake a course in which the grade earned is below B. A course may be retaken at most two times.",
+      "sentences": [
+        {
+          "text": "A student may retake a course in which the grade earned is below B.",
+          "supported": true
+        },
+        {
+          "text": "A course may be retaken at most two times.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#retake"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 439.32,
+        "first_sentence_ms": 439.27,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "retake-eligible.en",
+      "language": "en",
+      "type": "fact",
+      "question": "Which courses can a student retake?",
+      "gold_answer": "A course can be retaken if the grade earned is below B.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student may retake a course in which the grade earned is below B. From the Summer 2026 semester, a student retaking a course pays 40 percent of the regular tuition per credit for that course.",
+      "sentences": [
+        {
+          "text": "A student may retake a course in which the grade earned is below B.",
+          "supported": true
+        },
+        {
+          "text": "From the Summer 2026 semester, a student retaking a course pays 40 percent of the regular tuition per credit for that course.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#retake",
+        "notice-retake-fee-2026#change",
+        "fees-2025#retake-fee"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 541.15,
+        "first_sentence_ms": 541.1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "retake-eligible.mixed",
+      "language": "mixed",
+      "type": "fact",
+      "question": "কোন course retake করা যায়?",
+      "gold_answer": "A course can be retaken if the grade earned is below B.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student may retake a course in which the grade earned is below B. A course may be retaken at most two times.",
+      "sentences": [
+        {
+          "text": "A student may retake a course in which the grade earned is below B.",
+          "supported": true
+        },
+        {
+          "text": "A course may be retaken at most two times.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#retake"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 502.71,
+        "first_sentence_ms": 502.63,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "semesters.bn",
+      "language": "bn",
+      "type": "fact",
+      "question": "এক শিক্ষাবর্ষে কয়টি সেমিস্টার থাকে?",
+      "gold_answer": "There are three semesters a year: Spring, Summer and Fall.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 12.79,
+        "first_sentence_ms": 12.79,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "summer-load.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "summer semester e sorbochcho koto credit neya jay?",
+      "gold_answer": "In Summer the maximum load is 12 credits.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "In the Summer semester the maximum load is 12 credits for every student.",
+      "sentences": [
+        {
+          "text": "In the Summer semester the maximum load is 12 credits for every student.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#credit-load"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 521.78,
+        "first_sentence_ms": 521.74,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "summer-load.en",
+      "language": "en",
+      "type": "number",
+      "question": "What is the maximum credit load in the Summer semester?",
+      "gold_answer": "In Summer the maximum load is 12 credits.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "In the Summer semester the maximum load is 12 credits for every student.",
+      "sentences": [
+        {
+          "text": "In the Summer semester the maximum load is 12 credits for every student.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#credit-load"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 593.28,
+        "first_sentence_ms": 593.24,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "summer-load.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "Summer semester এ maximum কত credit নেওয়া যায়?",
+      "gold_answer": "In Summer the maximum load is 12 credits.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "In the Summer semester the maximum load is 12 credits for every student.",
+      "sentences": [
+        {
+          "text": "In the Summer semester the maximum load is 12 credits for every student.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#credit-load"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 647.41,
+        "first_sentence_ms": 647.38,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "transfer-grade.banglish",
+      "language": "banglish",
+      "type": "fact",
+      "question": "credit transfer er jonno minimum kon grade lagbe?",
+      "gold_answer": "Only courses with a grade of B or higher are transferable.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student who earns a semester GPA of 3.80 or above while completing at least 12 credits, with no grade below B, is placed on the Dean's List for that semester.",
+      "sentences": [
+        {
+          "text": "A student who earns a semester GPA of 3.80 or above while completing at least 12 credits, with no grade below B, is placed on the Dean's List for that semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#deans-list"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 580.29,
+        "first_sentence_ms": 580.26,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "transfer-grade.en",
+      "language": "en",
+      "type": "fact",
+      "question": "What minimum grade must a course have to be transferred?",
+      "gold_answer": "Only courses with a grade of B or higher are transferable.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Transferred credits count toward the degree requirements but the grades of transferred courses are not counted in the CGPA. Transferred courses appear on the transcript with the grade T.",
+      "sentences": [
+        {
+          "text": "Transferred credits count toward the degree requirements but the grades of transferred courses are not counted in the CGPA.",
+          "supported": true
+        },
+        {
+          "text": "Transferred courses appear on the transcript with the grade T.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "transfer-2023#effect-on-cgpa"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 544.84,
+        "first_sentence_ms": 544.81,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "transfer-grade.mixed",
+      "language": "mixed",
+      "type": "fact",
+      "question": "Credit transfer করতে minimum কোন grade লাগে?",
+      "gold_answer": "Only courses with a grade of B or higher are transferable.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student who earns a semester GPA of 3.80 or above while completing at least 12 credits, with no grade below B, is placed on the Dean's List for that semester.",
+      "sentences": [
+        {
+          "text": "A student who earns a semester GPA of 3.80 or above while completing at least 12 credits, with no grade below B, is placed on the Dean's List for that semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#deans-list"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 432.27,
+        "first_sentence_ms": 432.24,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-bus.banglish",
+      "language": "banglish",
+      "type": "unanswerable",
+      "question": "shokale university bus koytay chare?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 10.21,
+        "first_sentence_ms": 10.21,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-cafeteria.bn",
+      "language": "bn",
+      "type": "unanswerable",
+      "question": "ক্যাফেটেরিয়া কখন বন্ধ হয়?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 9.6,
+        "first_sentence_ms": 9.6,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-cafeteria.en",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "When does the cafeteria close?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Registration closes 30 days before the convocation date.",
+      "sentences": [
+        {
+          "text": "Registration closes 30 days before the convocation date.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "convocation-2025#registration",
+        "notice-convocation-fee-2026#change"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 444.55,
+        "first_sentence_ms": 444.53,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-cse330.banglish",
+      "language": "banglish",
+      "type": "unanswerable",
+      "question": "CSE330 er prereq ki?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 441.74,
+        "first_sentence_ms": 441.74,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-cse330.bn",
+      "language": "bn",
+      "type": "unanswerable",
+      "question": "সিএসই ৩৩০ এর প্রিরিকুইজিট কী?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 524.65,
+        "first_sentence_ms": 524.65,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-cse330.en",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "What is the prerequisite of CSE330?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 460.6,
+        "first_sentence_ms": 460.6,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-cse330.mixed",
+      "language": "mixed",
+      "type": "unanswerable",
+      "question": "CSE330 এর prerequisite কী?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 480.46,
+        "first_sentence_ms": 480.46,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-exchange.banglish",
+      "language": "banglish",
+      "type": "unanswerable",
+      "question": "Japan er sathe kono student exchange program ache?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 10.02,
+        "first_sentence_ms": 10.02,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-exchange.bn",
+      "language": "bn",
+      "type": "unanswerable",
+      "question": "জাপানের সাথে কি কোনো স্টুডেন্ট এক্সচেঞ্জ প্রোগ্রাম আছে?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 13.87,
+        "first_sentence_ms": 13.87,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-exchange.en",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "Does the university have a student exchange programme with Japan?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 9.2,
+        "first_sentence_ms": 9.2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-gym.bn",
+      "language": "bn",
+      "type": "unanswerable",
+      "question": "শিক্ষার্থীদের জিম মেম্বারশিপ ফি কত?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 514.12,
+        "first_sentence_ms": 514.12,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-gym.mixed",
+      "language": "mixed",
+      "type": "unanswerable",
+      "question": "Student দের gym membership fee কত?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 495.9,
+        "first_sentence_ms": 495.9,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-id-card.en",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "What is the fee for a duplicate ID card?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 11.53,
+        "first_sentence_ms": 11.53,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-id-card.mixed",
+      "language": "mixed",
+      "type": "unanswerable",
+      "question": "Duplicate ID card এর fee কত?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 11.85,
+        "first_sentence_ms": 11.85,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-laptop.banglish",
+      "language": "banglish",
+      "type": "unanswerable",
+      "question": "library theke laptop dhar neya jay?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 11.2,
+        "first_sentence_ms": 11.2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-laptop.bn",
+      "language": "bn",
+      "type": "unanswerable",
+      "question": "লাইব্রেরি থেকে কি ল্যাপটপ ধার নেওয়া যায়?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "একজন শিক্ষার্থী একসাথে সর্বোচ্চ 4টি বই 14 দিনের জন্য ধার নিতে পারবে।",
+      "sentences": [
+        {
+          "text": "একজন শিক্ষার্থী একসাথে সর্বোচ্চ 4টি বই 14 দিনের জন্য ধার নিতে পারবে।",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-library-2025#borrowing"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 451.38,
+        "first_sentence_ms": 451.35,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-laptop.en",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "Can I borrow a laptop from the library?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "একজন শিক্ষার্থী একসাথে সর্বোচ্চ 4টি বই 14 দিনের জন্য ধার নিতে পারবে। দেরিতে ফেরত দিলে প্রতিদিন প্রতি বইয়ের জন্য 10 টাকা জরিমানা দিতে হবে।",
+      "sentences": [
+        {
+          "text": "একজন শিক্ষার্থী একসাথে সর্বোচ্চ 4টি বই 14 দিনের জন্য ধার নিতে পারবে।",
+          "supported": true
+        },
+        {
+          "text": "দেরিতে ফেরত দিলে প্রতিদিন প্রতি বইয়ের জন্য 10 টাকা জরিমানা দিতে হবে।",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-library-2025#borrowing"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 441.55,
+        "first_sentence_ms": 441.51,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-laptop.mixed",
+      "language": "mixed",
+      "type": "unanswerable",
+      "question": "Library থেকে laptop ধার নেওয়া যায়?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "একজন শিক্ষার্থী একসাথে সর্বোচ্চ 4টি বই 14 দিনের জন্য ধার নিতে পারবে।",
+      "sentences": [
+        {
+          "text": "একজন শিক্ষার্থী একসাথে সর্বোচ্চ 4টি বই 14 দিনের জন্য ধার নিতে পারবে।",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-library-2025#borrowing"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 421.83,
+        "first_sentence_ms": 421.81,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-makeup.banglish",
+      "language": "banglish",
+      "type": "unanswerable",
+      "question": "makeup mid exam er fee koto?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Assessment: Midterm examination; Weight: 25 percent Assessment: Midterm examination; Weight: 30 percent",
+      "sentences": [
+        {
+          "text": "Assessment: Midterm examination; Weight: 25 percent",
+          "supported": true
+        },
+        {
+          "text": "Assessment: Midterm examination; Weight: 30 percent",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse110",
+        "cse-outlines#cse220"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 439.71,
+        "first_sentence_ms": 439.68,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-makeup.bn",
+      "language": "bn",
+      "type": "unanswerable",
+      "question": "মিডটার্মের মেকআপ পরীক্ষার ফি কত?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Assessment: Midterm examination; Weight: 25 percent Assessment: Midterm examination; Weight: 30 percent",
+      "sentences": [
+        {
+          "text": "Assessment: Midterm examination; Weight: 25 percent",
+          "supported": true
+        },
+        {
+          "text": "Assessment: Midterm examination; Weight: 30 percent",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse110",
+        "cse-outlines#cse220"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 507.97,
+        "first_sentence_ms": 507.93,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-makeup.en",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "How much is the fee for a makeup midterm exam?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Assessment: Midterm examination; Weight: 25 percent Assessment: Midterm examination; Weight: 30 percent",
+      "sentences": [
+        {
+          "text": "Assessment: Midterm examination; Weight: 25 percent",
+          "supported": true
+        },
+        {
+          "text": "Assessment: Midterm examination; Weight: 30 percent",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse111",
+        "cse-outlines#cse220"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 436.38,
+        "first_sentence_ms": 436.28,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-mat216.en",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "How many credits is MAT216?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The prerequisites are CSE220 and MAT216.",
+      "sentences": [
+        {
+          "text": "The prerequisites are CSE220 and MAT216.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse221"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 504.94,
+        "first_sentence_ms": 504.91,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-medical.bn",
+      "language": "bn",
+      "type": "unanswerable",
+      "question": "মেডিকেল সেন্টার কখন খোলা থাকে?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 424.5,
+        "first_sentence_ms": 424.5,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-medical.mixed",
+      "language": "mixed",
+      "type": "unanswerable",
+      "question": "Medical centre কখন খোলা থাকে?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "ফাইনাল পরীক্ষার সপ্তাহে লাইব্রেরি সকাল 8টা থেকে রাত 10টা পর্যন্ত খোলা থাকবে। অন্যান্য সপ্তাহে লাইব্রেরি সকাল 9টা থেকে সন্ধ্যা 6টা পর্যন্ত খোলা থাকে।",
+      "sentences": [
+        {
+          "text": "ফাইনাল পরীক্ষার সপ্তাহে লাইব্রেরি সকাল 8টা থেকে রাত 10টা পর্যন্ত খোলা থাকবে।",
+          "supported": true
+        },
+        {
+          "text": "অন্যান্য সপ্তাহে লাইব্রেরি সকাল 9টা থেকে সন্ধ্যা 6টা পর্যন্ত খোলা থাকে।",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-library-2025#hours"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 608.97,
+        "first_sentence_ms": 608.92,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-thesis.banglish",
+      "language": "banglish",
+      "type": "unanswerable",
+      "question": "final year thesis koto credit er?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Each semester has 14 weeks of classes followed by one week of final examinations. To graduate, a student must earn all required credits with a minimum CGPA of 2.00 and must finish within 7 academic years from first enrolment.",
+      "sentences": [
+        {
+          "text": "Each semester has 14 weeks of classes followed by one week of final examinations.",
+          "supported": true
+        },
+        {
+          "text": "To graduate, a student must earn all required credits with a minimum CGPA of 2.00 and must finish within 7 academic years from first enrolment.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#academic-calendar",
+        "handbook-2025#graduation"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 526.6,
+        "first_sentence_ms": 526.57,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-vc.banglish",
+      "language": "banglish",
+      "type": "unanswerable",
+      "question": "university r VC ke?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 8.26,
+        "first_sentence_ms": 8.26,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-vc.en",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "Who is the vice chancellor of the university?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The graduate with the highest CGPA in each school receives the Chancellor's Gold Medal, provided the CGPA is at least 3.85 and no course was retaken.",
+      "sentences": [
+        {
+          "text": "The graduate with the highest CGPA in each school receives the Chancellor's Gold Medal, provided the CGPA is at least 3.85 and no course was retaken.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "convocation-2025#distinctions"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 445.1,
+        "first_sentence_ms": 445.07,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-vc.mixed",
+      "language": "mixed",
+      "type": "unanswerable",
+      "question": "University এর vice chancellor কে?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The graduate with the highest CGPA in each school receives the Chancellor's Gold Medal, provided the CGPA is at least 3.85 and no course was retaken.",
+      "sentences": [
+        {
+          "text": "The graduate with the highest CGPA in each school receives the Chancellor's Gold Medal, provided the CGPA is at least 3.85 and no course was retaken.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "convocation-2025#distinctions"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 428.26,
+        "first_sentence_ms": 428.23,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "waiver-4.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "GPA 4.00 pele koto percent waiver pabo?",
+      "gold_answer": "A semester GPA of 4.00 with at least 12 credits earns a 50 percent waiver next semester.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student who earns a semester GPA of 4.00 with at least 12 credits receives a 50 percent tuition waiver in the next semester. A student who earns a semester GPA between 3.90 and 3.99 with at least 12 credits receives a 25 percent tuition waiver in the next semester.",
+      "sentences": [
+        {
+          "text": "A student who earns a semester GPA of 4.00 with at least 12 credits receives a 50 percent tuition waiver in the next semester.",
+          "supported": true
+        },
+        {
+          "text": "A student who earns a semester GPA between 3.90 and 3.99 with at least 12 credits receives a 25 percent tuition waiver in the next semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "fees-2025#waivers"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 449.34,
+        "first_sentence_ms": 449.3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "waiver-4.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "GPA 4.00 পেলে কত percent waiver পাব?",
+      "gold_answer": "A semester GPA of 4.00 with at least 12 credits earns a 50 percent waiver next semester.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student who earns a semester GPA of 4.00 with at least 12 credits receives a 50 percent tuition waiver in the next semester.",
+      "sentences": [
+        {
+          "text": "A student who earns a semester GPA of 4.00 with at least 12 credits receives a 50 percent tuition waiver in the next semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "fees-2025#waivers"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 450.41,
+        "first_sentence_ms": 450.36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "weeks.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "ek semester e koto soptah class hoy?",
+      "gold_answer": "Each semester has 14 weeks of classes and one week of final exams.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Each semester has 14 weeks of classes followed by one week of final examinations. Semester fees may be paid in two installments: 60 percent before the first day of classes and the remaining 40 percent by the end of week 8.",
+      "sentences": [
+        {
+          "text": "Each semester has 14 weeks of classes followed by one week of final examinations.",
+          "supported": true
+        },
+        {
+          "text": "Semester fees may be paid in two installments: 60 percent before the first day of classes and the remaining 40 percent by the end of week 8.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#academic-calendar",
+        "fees-2025#installments"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 439.26,
+        "first_sentence_ms": 439.22,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "weeks.en",
+      "language": "en",
+      "type": "number",
+      "question": "How many weeks of classes does a semester have?",
+      "gold_answer": "Each semester has 14 weeks of classes and one week of final exams.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Each semester has 14 weeks of classes followed by one week of final examinations. Semester fees may be paid in two installments: 60 percent before the first day of classes and the remaining 40 percent by the end of week 8.",
+      "sentences": [
+        {
+          "text": "Each semester has 14 weeks of classes followed by one week of final examinations.",
+          "supported": true
+        },
+        {
+          "text": "Semester fees may be paid in two installments: 60 percent before the first day of classes and the remaining 40 percent by the end of week 8.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#academic-calendar",
+        "fees-2025#installments"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 431.65,
+        "first_sentence_ms": 431.62,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "weeks.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "একটা semester এ কত week class হয়?",
+      "gold_answer": "Each semester has 14 weeks of classes and one week of final exams.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Each semester has 14 weeks of classes followed by one week of final examinations. Semester fees may be paid in two installments: 60 percent before the first day of classes and the remaining 40 percent by the end of week 8.",
+      "sentences": [
+        {
+          "text": "Each semester has 14 weeks of classes followed by one week of final examinations.",
+          "supported": true
+        },
+        {
+          "text": "Semester fees may be paid in two installments: 60 percent before the first day of classes and the remaining 40 percent by the end of week 8.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#academic-calendar",
+        "fees-2025#installments"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 442.44,
+        "first_sentence_ms": 442.4,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi",
+        "dropped_sentences": null
+      }
+    }
+  ]
+}
