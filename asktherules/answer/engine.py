@@ -132,7 +132,13 @@ class Engine:
             idf = self.retriever.idf()
             answer = extractive_answer(result, idf, corpus_version, self.cfg.abstain_threshold)
             if reason and not answer.abstained:
-                answer.notes.insert(0, note("fallback", answer.language, reason=reason))
+                # The quote-mode note says no model is configured; here one is, it failed.
+                plain = note("extractive", answer.language)
+                answer.notes = [n for n in answer.notes if n != plain]
+                # Users see the kind of failure only; the full provider message stays in
+                # the trace.
+                short = reason.split(":", 1)[0]
+                answer.notes.insert(0, note("fallback", answer.language, reason=short))
                 answer.fallback_reason = reason
             elif reason:
                 answer.fallback_reason = reason
