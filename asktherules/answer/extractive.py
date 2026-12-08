@@ -92,7 +92,7 @@ def extractive_answer(
             if wants_number and _DIGIT.search(s):
                 score += 0.1
             if _POINTER.search(s):
-                score -= 0.1
+                score -= 0.2
             scored.append((score, rank, s, p))
     if not scored or max(x[0] for x in scored) <= 0:
         return Answer(
