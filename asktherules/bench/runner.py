@@ -21,7 +21,7 @@ from typing import Any
 from asktherules.answer.engine import Engine, EngineConfig
 from asktherules.answer.extractive import extractive_answer
 from asktherules.bench.dataset import Question, facts_present, load_questions
-from asktherules.bench.evidence import meta, save
+from asktherules.bench.evidence import git_commit, meta, save
 from asktherules.bench.verify import verify, write_review_sample
 from asktherules.ingest.pipeline import ingest_manifest
 from asktherules.ops.cache import cache_key
@@ -229,6 +229,7 @@ def build_bench_store(path: Path, manifest: Path, embedders: list[str]) -> SQLit
 
 def run_offline(store: SQLiteStore, seed: int, embedders: list[str],
                 cross_encoder: bool) -> dict[str, Any]:
+    started_at_commit = git_commit()
     questions = load_questions()
     check = verify(store, questions)
     if check["problems"]:
@@ -275,7 +276,8 @@ def run_offline(store: SQLiteStore, seed: int, embedders: list[str],
         del r["_results"]
     review = write_review_sample(store, questions, seed)
     return {
-        "meta": meta(seed=seed, suite="offline", provider="none (extractive)", model=None,
+        "meta": meta(commit=started_at_commit, saved_at_commit=git_commit(),
+                     seed=seed, suite="offline", provider="none (extractive)", model=None,
                      embedders=embedders, as_of=AS_OF, corpus_version=store.corpus_version(),
                      question_set="bench/probench.jsonl", note=(
                          "Questions written by Claude and machine-checked against the source; "
@@ -298,6 +300,7 @@ def run_offline(store: SQLiteStore, seed: int, embedders: list[str],
 async def run_online(store: SQLiteStore, llm: LLM, embedder: str, threshold: float,
                      split: str, limit: int | None, delay_s: float,
                      claim_check: str = "full", rewrite: bool = True) -> dict[str, Any]:
+    started_at_commit = git_commit()
     questions = [q for q in load_questions() if split == "all" or q.split == split]
     if limit:
         rng = random.Random(42)
@@ -336,7 +339,8 @@ async def run_online(store: SQLiteStore, llm: LLM, embedder: str, threshold: flo
                                               "output_tokens", "llm_error", "dropped_sentences")},
     } for r in results]
     return {
-        "meta": meta(seed=42, suite="online", provider=llm.provider, model=llm.model,
+        "meta": meta(commit=started_at_commit, saved_at_commit=git_commit(),
+                     seed=42, suite="online", provider=llm.provider, model=llm.model,
                      embedder=embedder, as_of=AS_OF, split=split, limit=limit,
                      claim_check=claim_check, rewrite=rewrite, threshold=threshold,
                      corpus_version=store.corpus_version()),
