@@ -1,0 +1,38 @@
+{
+  "corpus": "bracu",
+  "description": "Public BRAC University policy pages, listed by URL only. Nothing here has been fetched yet. Fetched files go to data/ (gitignored); never commit their text. Ask the owner before publishing anything built on these documents.",
+  "licence": "Owned by BRAC University. No licence to redistribute; see docs/licences.md.",
+  "documents": [
+    {
+      "id": "bracu-course-teaching-guidelines",
+      "title": "Guidelines for Course Teaching in BRACU",
+      "url": "https://www.bracu.ac.bd/sites/default/files/resources/policies/GUIDELINES_FOR_COURSE_TEACHING_IN_BRACU.pdf",
+      "kind": "policy",
+      "language": "en",
+      "effective_date": null,
+      "sha256": null,
+      "date_fetched": null
+    },
+    {
+      "id": "bracu-course-dropping",
+      "title": "Course dropping policy (bracu.ac.bd node 1504)",
+      "url": "https://www.bracu.ac.bd/node/1504",
+      "kind": "policy",
+      "language": "en",
+      "effective_date": null,
+      "sha256": null,
+      "date_fetched": null
+    },
+    {
+      "id": "bu-academic-handbook-jpgsph",
+      "title": "BU Academic Handbook (copy hosted by BRAC JPG School of Public Health)",
+      "url": "https://bracjpgsph.org/assets/pdf/mph/BU%20Academic%20Handbook.pdf",
+      "kind": "policy",
+      "language": "en",
+      "effective_date": null,
+      "sha256": null,
+      "date_fetched": null,
+      "note": "Hosted outside bracu.ac.bd and may be a programme-specific edition. Check before use."
+    }
+  ]
+}

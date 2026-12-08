@@ -1,0 +1,39 @@
+# AskTheRules with Redis for a shared cache, rate limits, spend cap and job queue.
+# The API and a separate worker share one data volume. Set ATR_ADMIN_PASSWORD in .env:
+# the server refuses to bind beyond localhost without it.
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      ATR_REDIS_URL: redis://redis:6379/0
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - asktherules-data:/data
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  worker:
+    build: .
+    command: ["asktherules", "worker"]
+    env_file: .env
+    environment:
+      ATR_REDIS_URL: redis://redis:6379/0
+    volumes:
+      - asktherules-data:/data
+    depends_on:
+      redis:
+        condition: service_healthy
+
+volumes:
+  asktherules-data:
