@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "date": "2026-12-08T19:22:45+06:00",
+    "machine": "Windows 11, Intel64 Family 6 Model 126 Stepping 5, GenuineIntel, 8 logical CPUs",
+    "python": "3.12.4",
+    "commit": "2fb01f5",
+    "seed": 42,
+    "suite": "loadtest",
+    "provider": "none (quote mode)",
+    "model": null,
+    "server": "uvicorn, 1 process, 127.0.0.1",
+    "embedder": "onnx:e5-small",
+    "note": "Client and server on the same machine."
+  },
+  "requests": 400,
+  "concurrency": 20,
+  "wall_s": 29.9,
+  "throughput_rps": 13.38,
+  "errors": 0,
+  "cache_hit_rate": 0.698,
+  "total_ms": {
+    "p50": 1271.32,
+    "p95": 2614.54,
+    "max": 3056.407199999967
+  },
+  "first_sentence_ms": {
+    "p50": 865.96,
+    "p95": 2169.97,
+    "max": 2924.297400000114
+  },
+  "uncached_total_ms": {
+    "p50": 1785.63,
+    "p95": 2831.86,
+    "max": 3056.407199999967
+  },
+  "cached_total_ms": {
+    "p50": 1121.99,
+    "p95": 2183.31,
+    "max": 2450.388700000076
+  }
+}
