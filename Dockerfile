@@ -17,5 +17,5 @@ COPY evidence/ evidence/
 COPY --from=web /web/dist web/dist
 RUN useradd --create-home asktherules && mkdir -p /data && chown asktherules /data
 USER asktherules
-EXPOSE 8765
-CMD ["asktherules", "serve", "--host", "0.0.0.0", "--port", "8765"]
+EXPOSE 8766
+CMD ["asktherules", "serve", "--host", "0.0.0.0", "--port", "8766"]

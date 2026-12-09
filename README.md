@@ -55,7 +55,7 @@ cd AskTheRules
 ```
 
 The script creates a virtual environment, builds the web app once, ingests the demo corpus
-and opens http://127.0.0.1:8765. The first run downloads the e5-small model (about 130 MB).
+and opens http://127.0.0.1:8766. The first run downloads the e5-small model (about 130 MB).
 Without a key, answers are quoted sentences with citations. For written answers, copy
 `.env.example` to `.env` and set `GEMINI_API_KEY` (or an Anthropic or OpenAI-compatible key).
 

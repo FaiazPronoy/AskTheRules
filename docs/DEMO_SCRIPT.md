@@ -1,6 +1,6 @@
 # Demo script (3 minutes)
 
-Setup: `Run-AskTheRules.bat` with a Gemini key in `.env`. Browser at http://127.0.0.1:8765, window
+Setup: `Run-AskTheRules.bat` with a Gemini key in `.env`. Browser at http://127.0.0.1:8766, window
 about 1280 by 800. Clear the cache by restarting the server before recording.
 
 ## 0:00 to 0:20. The problem

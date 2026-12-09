@@ -1,5 +1,5 @@
 @echo off
-rem Start AskTheRules on this Windows machine: http://127.0.0.1:8765
+rem Start AskTheRules on this Windows machine: http://127.0.0.1:8766
 setlocal
 cd /d "%~dp0"
 
@@ -23,8 +23,8 @@ if not exist "data\asktherules.db" (
   ".venv\Scripts\asktherules.exe" ingest || goto :error
 )
 
-start "" http://127.0.0.1:8765
-".venv\Scripts\asktherules.exe" serve --port 8765
+start "" http://127.0.0.1:8766
+".venv\Scripts\asktherules.exe" serve --port 8766
 goto :eof
 
 :error

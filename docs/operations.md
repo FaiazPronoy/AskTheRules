@@ -4,7 +4,7 @@
 
 | Way | Command | Notes |
 |---|---|---|
-| Windows, one click | `Run-AskTheRules.bat` | Creates the venv, builds the web app once, ingests the demo corpus, opens http://127.0.0.1:8765 |
+| Windows, one click | `Run-AskTheRules.bat` | Creates the venv, builds the web app once, ingests the demo corpus, opens http://127.0.0.1:8766 |
 | Any OS | `pip install -e ".[local-models,redis]"`, `cd web && npm ci && npm run build`, `asktherules serve` | Binds to 127.0.0.1 by default |
 | Docker | `docker compose up --build` | API, separate worker and Redis. Needs `ATR_ADMIN_PASSWORD` in `.env`. Written and validated with `docker compose config`, not built or run yet |
 
