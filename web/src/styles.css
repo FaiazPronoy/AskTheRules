@@ -276,7 +276,7 @@ tr.clickable:hover td { background: var(--sunk); }
 .doc-item .small { margin-top: 4px; }
 .badge { font: 400 12px/1 var(--type); padding: 4px 6px; border-radius: 3px; border: 1px solid var(--rule-strong); color: var(--ink-2); white-space: nowrap; }
 .badge.notice { color: var(--card-rule); border-color: var(--card-rule); }
-.badge.warn { color: var(--abstain); border-color: var(--abstain); }
+.badge.warn { color: var(--abstain); border-color: var(--abstain); white-space: normal; line-height: 1.4; max-width: 100%; }
 .progress { height: 4px; background: var(--sunk); border-radius: 2px; overflow: hidden; width: 120px; }
 .progress > i { display: block; height: 100%; background: var(--accent); transition: width 200ms var(--ease); }
 

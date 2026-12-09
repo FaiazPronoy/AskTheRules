@@ -56,7 +56,7 @@ Branch `main` (only branch), local only. Nothing was pushed, deployed or publish
 ## Commands
 
 ```powershell
-.\Run-AskTheRules.bat                                                      # app at http://127.0.0.1:8766
+.\RUN-AskTheRules.bat                                                      # app at http://127.0.0.1:8766
 .venv\Scripts\asktherules.exe ask "retake fee koto ekhon?"                 # add --no-llm for quote mode
 .venv\Scripts\asktherules.exe bench --suite offline                        # ProBench, no key
 .venv\Scripts\asktherules.exe bench --suite online --provider gemini --model gemini-3.5-flash-lite --split test --limit 100 --threshold 0.3
