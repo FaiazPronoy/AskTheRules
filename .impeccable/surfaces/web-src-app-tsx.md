@@ -18,6 +18,6 @@ STORY: The student sees their question answered in two lines, taps a number, and
 
 FIRST VIEWPORT: Desktop: 232px oak rail left (AskTheRules, Ask, Documents, Evaluation, Admin, theme link at the foot); centre column max 680px: page title, question field with Ask button, quote mode switch, examples; right 440px: source card slot, empty state names what will appear. Phone: rail becomes a top bar, the card opens as a full-height sheet with a 44px close.
 
-FORM: Library card catalogue, position 5 of 7 on the grounded list; seed:7cc2fa95a44661d3. Raises: tabular mono for every number (Data field); relevance on one fixed five-step ramp (Star atlas); current and replaced rule on one baseline (Botanical folio); every citation carries a call code that links to its place in Documents (Event catalogue); dates right-aligned on the card edge (j-card).
+FORM: Library card catalogue, position 5 of 7 on the grounded list; seed:7cc2fa95a44661d3. Raises: tabular mono for every number (Data field); current and replaced rule on one baseline (Botanical folio); every citation carries a call code that links to its place in Documents (Event catalogue); dates right-aligned on the card edge (j-card).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
