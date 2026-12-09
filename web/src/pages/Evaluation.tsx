@@ -113,7 +113,7 @@ export function EvaluationPage() {
   return (
     <div>
       <h1>Evaluation</h1>
-      <p className="muted" style={{ marginTop: 0, maxWidth: 760 }}>
+      <p className="lede">
         ProBench: 308 questions in English, Bangla, Banglish and mixed language, 23 percent of them
         unanswerable from the documents. Thresholds are tuned on the dev split; the numbers below are on
         the test split. Questions were written by a model and checked by a script; a human check is still
@@ -148,8 +148,14 @@ export function EvaluationPage() {
       {data && !loading && (
         <>
           <div className="meta">
-            {m?.date} · {m?.machine} · commit {m?.commit} · provider {m?.provider}
-            {m?.model ? ` ${m.model}` : ""} · config {h?.config ?? main?.config ?? ""}
+            <span>{m?.date}</span>
+            <span>{m?.machine}</span>
+            <span>commit {m?.commit}</span>
+            <span>
+              {m?.provider}
+              {m?.model ? ` ${m.model}` : ""}
+            </span>
+            <span>config {h?.config ?? main?.config ?? ""}</span>
           </div>
           <div className="stats">
             <Stat label="Answer correct (test)" value={pct(h?.answer?.correct_rate)} frac={h?.answer?.correct_rate} />
@@ -281,7 +287,8 @@ function FragmentRow({ q, open, onToggle }: { q: Json; open: boolean; onToggle: 
             {q.question}
           </button>
           <span className="meta">
-            {q.id} · {q.language}
+            <span>{q.id}</span>
+            <span>{q.language}</span>
           </span>
         </td>
         <td>{q.type}</td>
@@ -305,7 +312,7 @@ function FragmentRow({ q, open, onToggle }: { q: Json; open: boolean; onToggle: 
                 <p style={{ margin: 0 }}>{q.abstained ? "(abstained)" : q.answer}</p>
                 <p className="meta">
                   cited {(q.citations ?? []).join(", ") || "nothing"}
-                  {typeof q.support === "number" ? ` · support ${q.support}` : ""}
+                  {typeof q.support === "number" ? `, support ${q.support}` : ""}
                 </p>
               </div>
             </div>

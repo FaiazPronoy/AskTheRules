@@ -41,3 +41,8 @@ Thumbs.db
 .DS_Store
 .vscode/
 .idea/
+
+# Impeccable decision pages and local state
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/*.txt

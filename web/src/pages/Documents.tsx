@@ -10,15 +10,17 @@ export function DocumentsPage() {
 
   useEffect(() => {
     getJSON<DocSummary[]>("/api/documents").then(setDocs).catch((e: Error) => setError(e.message));
+    const wanted = new URLSearchParams(window.location.hash.split("?")[1] ?? "").get("doc");
+    if (wanted) setTarget({ docId: wanted });
   }, []);
 
   return (
     <div className="ask-grid">
       <section>
         <h1>Documents</h1>
-        <p className="muted" style={{ marginTop: 0 }}>
-          Every answer comes from these documents. Notices that change an older rule are listed with the
-          section they amend; from their effective date the notice is the current rule.
+        <p className="lede">
+          Every answer comes from these documents. A notice that changes an older rule names the section it
+          amends, and from its effective date the notice is the current rule.
         </p>
         {error && <div className="notice error">Could not load documents: {error}</div>}
         {!docs && !error && (
@@ -26,15 +28,18 @@ export function DocumentsPage() {
             <Spinner /> Loading documents
           </div>
         )}
-        {docs && docs.length === 0 && <div className="card">No documents yet. An admin can upload them.</div>}
-        <div className="doc-list">
+        {docs && docs.length === 0 && <div className="card">No documents yet. Sign in to Admin to upload one.</div>}
+        <ul className="doc-list">
           {docs?.map((d) => (
-            <div className="card doc-item" key={d.id}>
+            <li className={`doc-item${target?.docId === d.id ? " active" : ""}`} key={d.id}>
               <div>
-                <h3 style={{ marginBottom: 4 }}>{d.title}</h3>
                 <div className="meta">
-                  {d.id} · v{d.latest_version} · effective {d.effective_date} · {d.language}
+                  <span>{d.id}</span>
+                  <span>v{d.latest_version}</span>
+                  <span>from {d.effective_date}</span>
+                  <span>{d.language}</span>
                 </div>
+                <h3>{d.title}</h3>
                 {d.amends.length > 0 && (
                   <div className="small muted" style={{ marginTop: 6 }}>
                     Amends {d.amends.map((a) => `${a.doc}, section ${a.section}`).join("; ")}
@@ -48,9 +53,9 @@ export function DocumentsPage() {
               <button className="btn" type="button" onClick={() => setTarget({ docId: d.id })}>
                 Read
               </button>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
       <div className={`viewer-slot${target ? " open" : ""}`} onClick={(e) => e.target === e.currentTarget && setTarget(null)}>
         <SourceViewer target={target} onClose={() => setTarget(null)} emptyText="Choose Read on a document to open it here." />

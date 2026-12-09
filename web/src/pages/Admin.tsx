@@ -153,8 +153,8 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                 </div>
                 <div className="meta">
                   {j.created_at}
-                  {j.detail ? ` · ${j.detail}` : ""}
-                  {j.error ? ` · ${j.error}` : ""}
+                  {j.detail ? `, ${j.detail}` : ""}
+                  {j.error ? `, ${j.error}` : ""}
                 </div>
               </div>
             ))}

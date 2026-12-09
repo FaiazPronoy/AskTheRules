@@ -128,10 +128,10 @@ export function AskPage() {
   return (
     <div className="ask-grid">
       <section>
-        <h1>Ask the documents</h1>
-        <p className="muted" style={{ marginTop: 0 }}>
-          Answers come only from the university documents, with a source for every sentence. Ask in
-          English, Bangla or Banglish.
+        <h1>Ask about a university rule</h1>
+        <p className="lede">
+          Every sentence of the answer links to the passage it comes from. Ask in English, Bangla, Banglish
+          or a mix.
         </p>
         <form
           className="ask-form"
@@ -166,20 +166,18 @@ export function AskPage() {
           </div>
           <label className="mode-toggle">
             <input type="checkbox" checked={extractive} onChange={(e) => setExtractive(e.target.checked)} />
-            Quote mode: return exact sentences from the documents, no model
+            <span>Quote mode: answer with exact sentences from the documents, no model</span>
             {info && info.mode === "extractive" && <span className="tag">no model key set</span>}
           </label>
         </form>
 
         {!answer && !running && !error && live.sentences.length === 0 && (
-          <div className="section">
-            <h3>Try one of these</h3>
-            <div className="examples">
-              {EXAMPLES.map((ex) => (
+          <ul className="examples" aria-label="Example questions">
+            {EXAMPLES.map((ex) => (
+              <li key={ex}>
                 <button
-                  key={ex}
                   type="button"
-                  className="chip"
+                  className="example"
                   onClick={() => {
                     setQuestion(ex);
                     void submit(ex);
@@ -187,9 +185,9 @@ export function AskPage() {
                 >
                   {ex}
                 </button>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         )}
 
         <div className="status" aria-live="polite" style={{ marginTop: 16 }}>
@@ -209,7 +207,7 @@ export function AskPage() {
         {answer?.abstained ? (
           <div className="abstain answer" role="region" aria-label="No answer">
             <h2>
-              <CircleSlash size={22} aria-hidden="true" /> The documents do not answer this
+              <CircleSlash size={22} aria-hidden="true" /> Not in the documents
             </h2>
             {answer.notes.map((n) => (
               <p key={n} style={{ margin: "0 0 8px" }}>
@@ -218,12 +216,12 @@ export function AskPage() {
             ))}
             {answer.closest.length > 0 && (
               <>
-                <h3 style={{ marginTop: 16 }}>Closest passages found</h3>
+                <h3 style={{ marginTop: 16 }}>Closest passages</h3>
                 <ul className="closest">
                   {answer.closest.map((c) => (
                     <li key={c.chunk_id}>
-                      <button className="chip" type="button" onClick={() => open(c)}>
-                        {c.doc_title}: {c.section_title}
+                      <button className="example" type="button" onClick={() => open(c)}>
+                        {c.doc_title}, {c.section_title}
                       </button>
                     </li>
                   ))}
@@ -234,14 +232,10 @@ export function AskPage() {
         ) : (
           sentences.length > 0 && (
             <article className="card answer" aria-live="polite">
-              <div className="answer-head">
-                {language && <span className="tag lang">{LANG[language] ?? language}</span>}
-                {answer && (
-                  <span className="tag">
-                    {answer.mode === "generated" ? `${answer.provider} ${answer.model}` : "quoted"}
-                  </span>
-                )}
-                {answer && <span className="tag">corpus {answer.corpus_version.slice(0, 8)}</span>}
+              <div className="answer-head meta">
+                {language && <span>{LANG[language] ?? language}</span>}
+                {answer && <span>{answer.mode === "generated" ? `${answer.provider} ${answer.model}` : "quoted, no model"}</span>}
+                {answer && <span>corpus {answer.corpus_version.slice(0, 8)}</span>}
               </div>
               <div className="answer-body">
                 {sentences.map((s, i) => (
@@ -276,22 +270,28 @@ export function AskPage() {
                   {answer.fallback_reason && <li>The model failed, so this answer quotes the documents.</li>}
                 </ul>
               )}
+              {answer && <Versions citations={answer.citations} onOpen={open} />}
               {answer && answer.citations.length > 0 && (
                 <div className="sources">
                   <h3 style={{ margin: 0 }}>Sources</h3>
-                  {answer.citations.map((c) => (
-                    <button key={c.n} type="button" className="source-row" onClick={() => open(c)}>
-                      <span className="num">[{c.n}]</span>
-                      <span>
-                        <b>{c.doc_title}</b>, {c.section_title}
-                        <span className="meta" style={{ display: "block" }}>
-                          v{c.version} · effective {c.effective_date}
-                          {c.page ? ` · page ${c.page}` : ""}
-                          {c.superseded_by ? ` · amended by ${c.superseded_by}` : ""}
-                        </span>
-                      </span>
-                    </button>
-                  ))}
+                  <ol>
+                    {answer.citations.map((c) => (
+                      <li key={c.n}>
+                        <button type="button" className="source-row" onClick={() => open(c)}>
+                          <span className="num">{c.n}</span>
+                          <span>
+                            <b>{c.doc_title}</b>, {c.section_title}
+                            <small>
+                              {c.doc_id} v{c.version}
+                              {c.page ? `, page ${c.page}` : ""}
+                              {c.superseded_by ? `, replaced by ${c.superseded_by}` : ""}
+                            </small>
+                          </span>
+                          <span className="when">{c.effective_date}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
               )}
             </article>
@@ -302,5 +302,32 @@ export function AskPage() {
         <SourceViewer target={target} onClose={() => setTarget(null)} />
       </div>
     </div>
+  );
+}
+
+/** The current rule beside the rule it replaced, when an answer cites both. */
+function Versions({ citations, onOpen }: { citations: Citation[]; onOpen: (c: Citation) => void }) {
+  const pairs = citations
+    .filter((c) => c.superseded_by)
+    .map((old) => ({ old, now: citations.find((c) => c.doc_id === old.superseded_by) }))
+    .filter((p): p is { old: Citation; now: Citation } => Boolean(p.now));
+  if (!pairs.length) return null;
+  return (
+    <>
+      {pairs.map(({ old, now }) => (
+        <div className="versions" key={`${old.n}-${now.n}`}>
+          <button type="button" className="version source-reset" onClick={() => onOpen(now)}>
+            <b>Current rule</b>
+            {now.doc_title}, {now.section_title}
+            <span className="meta"><span>from {now.effective_date}</span></span>
+          </button>
+          <button type="button" className="version old source-reset" onClick={() => onOpen(old)}>
+            <b>Replaced</b>
+            {old.doc_title}, {old.section_title}
+            <span className="meta"><span>from {old.effective_date}</span></span>
+          </button>
+        </div>
+      ))}
+    </>
   );
 }

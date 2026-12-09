@@ -35,7 +35,7 @@ function marked(text: string, needles: string[]) {
 export function SourceViewer({
   target,
   onClose,
-  emptyText = "Select a citation number to open the exact passage it comes from.",
+  emptyText = "Select a source number in the answer. Its passage opens here, on the card it came from.",
 }: {
   target: ViewerTarget | null;
   onClose: () => void;
@@ -85,6 +85,7 @@ export function SourceViewer({
     return (
       <aside className="viewer" aria-label="Source viewer">
         <div className="viewer-empty">
+          <b>No card pulled yet</b>
           {emptyText}
         </div>
       </aside>
@@ -94,16 +95,21 @@ export function SourceViewer({
   let lastSection = "";
   const c = target.citation;
   return (
-    <aside className="viewer" aria-label="Source viewer">
+    <aside className="viewer pulled" key={`${target.docId}-${c?.n ?? "doc"}`} aria-label="Source viewer">
       <div className="viewer-head">
         <div>
-          <h3 style={{ margin: 0 }}>{doc?.title ?? target.docId}</h3>
-          <div className="meta">
-            {target.docId} · v{doc?.version ?? target.version ?? "?"} · effective {doc?.effective_date ?? c?.effective_date}
-            {c?.page ? ` · page ${c.page}` : ""}
+          <div className="callno">
+            <span>
+              <b>{target.docId}</b> v{doc?.version ?? target.version ?? "?"}
+              {c?.page ? `, page ${c.page}` : ""}
+            </span>
+            <span>{doc?.effective_date ?? c?.effective_date}</span>
           </div>
+          <h3>{doc?.title ?? target.docId}</h3>
           {c?.superseded_by && (
-            <div className="superseded-label">Amended by {c.superseded_by}. Read the newer notice too.</div>
+            <div className="superseded-label">
+              See also <a href={`#/documents?doc=${encodeURIComponent(c.superseded_by)}`}>{c.superseded_by}</a>, which replaced this rule.
+            </div>
           )}
         </div>
         <button className="icon-btn" onClick={onClose} aria-label="Close source viewer">

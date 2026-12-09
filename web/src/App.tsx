@@ -3,6 +3,7 @@ import { AskPage } from "./pages/Ask";
 import { DocumentsPage } from "./pages/Documents";
 import { EvaluationPage } from "./pages/Evaluation";
 import { AdminPage } from "./pages/Admin";
+import { savedTheme, storeTheme, type Theme } from "./theme";
 
 type Route = "ask" | "documents" | "evaluation" | "admin";
 
@@ -22,18 +23,25 @@ const LABELS: Record<Route, string> = {
 
 export function App() {
   const [route, setRoute] = useState<Route>(currentRoute());
+  const [theme, setTheme] = useState<Theme>(savedTheme());
   useEffect(() => {
     const on = () => setRoute(currentRoute());
     window.addEventListener("hashchange", on);
     return () => window.removeEventListener("hashchange", on);
   }, []);
   useEffect(() => {
-    document.title = route === "ask" ? "AskTheRules" : `${LABELS[route]} · AskTheRules`;
+    document.title = route === "ask" ? "AskTheRules" : `${LABELS[route]}, AskTheRules`;
   }, [route]);
 
+  const flip = () => {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    storeTheme(next);
+    setTheme(next);
+  };
+
   return (
-    <>
-      <header className="topbar">
+    <div className="shell">
+      <header className="rail">
         <a className="wordmark" href="#/ask" aria-label="AskTheRules home">
           <b>AskTheRules</b>
         </a>
@@ -44,13 +52,19 @@ export function App() {
             </a>
           ))}
         </nav>
+        <div className="rail-foot">
+          <button type="button" className="text-link" onClick={flip}>
+            {theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+          </button>
+          <span>Demo University, a fictional corpus</span>
+        </div>
       </header>
-      <main>
+      <main key={route} className="page">
         {route === "ask" && <AskPage />}
         {route === "documents" && <DocumentsPage />}
         {route === "evaluation" && <EvaluationPage />}
         {route === "admin" && <AdminPage />}
       </main>
-    </>
+    </div>
   );
 }
