@@ -156,4 +156,8 @@ To rerun after the quota resets (the benchmark now waits and retries per-minute 
 - Quote mode cannot answer comparison and multi-part questions (0%), and it is weakest in
   Bangla: it abstains wrongly on 37.5% of answerable Bangla questions.
 - Abstention is the weakest part offline: concept coverage separates answerable from
-  unanswerable questions only moderately.
+  unanswerable questions only moderately. One example, checked by hand on 10 Dec 2026:
+  `Is there a hostel fee for first year students?` has support 0.41, above the 0.3 threshold
+  tuned on dev, so quote mode answers it with unrelated sentences about fee installments and
+  graduation. At the old threshold of 0.5 it abstains. The demo uses a bus question instead
+  (support 0.19), which abstains.

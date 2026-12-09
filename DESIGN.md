@@ -49,8 +49,8 @@ The palette is kept apart from the owner's other projects (no navy, plum, clay, 
 
 ## Components
 
-- Rail: 232px oak column, sticky. Wordmark "AskTheRules". Active section: ground fill with a 2px brass inset outline. The theme switch is a text link at the foot.
-- Citation: an accent square, Courier 700 number, 24px hit target.
+- Rail: 232px oak column, sticky. Wordmark "AskTheRules". Active section: ground fill with a 2px brass inset outline. The theme switch is a text link at the foot of the rail; below 1024px, where the rail becomes a top bar, it moves to a footer under the page.
+- Citation: an accent square, Courier 700 number, 24px square with a 24px hit target on desktop; 28px on phones with an invisible 44px touch area around it. The quote mode checkbox is 24px.
 - Meta line: spans separated by space, not dots.
 - Current and replaced rule: two boxes on one baseline, the current one with the red rule, the replaced one with a grey rule and superseded text. Never strikethrough.
 - Sources: a numbered list, title and call code left, effective date right aligned.

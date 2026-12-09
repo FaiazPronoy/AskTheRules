@@ -21,6 +21,8 @@ Every sentence links to the passage it comes from. When a newer notice changes a
 |---|---|---|
 | ![Phone: the documents do not answer, closest passages shown](docs/screenshots/abstain-phone.jpg) | ![Phone: a cited notice open as a full sheet](docs/screenshots/source-sheet-phone.jpg) | ![Admin sign in](docs/screenshots/admin-login.jpg) |
 
+![Demo: a Banglish question answered in quote mode, a citation opening the notice card, then a question the documents do not answer](docs/screenshots/demo.gif)
+
 ---
 
 ## Features

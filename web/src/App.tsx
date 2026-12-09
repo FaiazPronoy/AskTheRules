@@ -65,6 +65,12 @@ export function App() {
         {route === "evaluation" && <EvaluationPage />}
         {route === "admin" && <AdminPage />}
       </main>
+      <footer className="page-foot">
+        <span>Demo University, a fictional corpus</span>
+        <button type="button" className="text-link" onClick={flip}>
+          {theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+        </button>
+      </footer>
     </div>
   );
 }

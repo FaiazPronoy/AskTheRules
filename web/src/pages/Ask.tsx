@@ -9,7 +9,7 @@ const EXAMPLES = [
   "probation e porle koto credit nite parbo?",
   "সমাবর্তনের রেজিস্ট্রেশন ফি কত?",
   "CSE220 er prerequisite ki?",
-  "Is there a hostel fee for first year students?",
+  "What time does the university bus leave in the morning?",
 ];
 
 const STATUS: Record<string, string> = {

@@ -25,8 +25,8 @@ that raised the fee to 7,000 BDT. Open the source.
 
 ## 1:30 to 1:55. Saying no
 
-Click `Is there a hostel fee for first year students?`. The dashed card says the documents
-do not answer, and lists the closest passages instead of guessing.
+Click `What time does the university bus leave in the morning?`. The dashed card says the
+documents do not answer, and lists the closest passages instead of guessing.
 
 ## 1:55 to 2:20. Injection
 
