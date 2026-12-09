@@ -42,7 +42,8 @@ set "STAMP="
 for /f %%h in ('git log -1 --format^=%%h -- web 2^>nul') do set "STAMP=%%h"
 set "BUILT="
 if exist "web\dist\.stamp" set /p BUILT=<"web\dist\.stamp"
-if not exist "web\dist\index.html" set "BUILT="
+rem no build yet, or no git to compare with: a missing build always gets built
+if not exist "web\dist\index.html" set "BUILT=none"
 if not "%BUILT%"=="%STAMP%" (
   where npm >nul 2>&1 || (
     echo [X] Node.js is needed once to build the web app. Install Node 20 from nodejs.org.

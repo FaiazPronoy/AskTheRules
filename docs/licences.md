@@ -42,5 +42,5 @@ tokenizers and huggingface_hub (Apache 2.0); numpy (BSD); python-multipart (Apac
 fpdf2 (LGPL 3, used only by a script that builds the demo PDFs); redis (MIT).
 
 Web: React (MIT), lucide-react (ISC), Vite (MIT), TypeScript (Apache 2.0). Fonts through
-Fontsource: IBM Plex Sans and Mono, Source Serif 4, Noto Sans Bengali and Noto Serif Bengali,
+Fontsource: Libre Franklin, Courier Prime, Source Serif 4, Noto Sans Bengali and Noto Serif Bengali,
 all under the SIL Open Font License 1.1.

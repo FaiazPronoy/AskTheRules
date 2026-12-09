@@ -42,7 +42,6 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Impeccable decision pages and local state
-.impeccable/mocks/
-.impeccable/questions/
-.impeccable/*.txt
+# Design tool notes, kept local
+.impeccable/
+PRODUCT.md
