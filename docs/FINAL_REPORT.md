@@ -20,7 +20,9 @@ Branch `main` (only branch), local only. Nothing was pushed, deployed or publish
 7. **Throughput does not scale with clients** (one process). p95 at 20 clients is 2.6 s.
 8. No licence chosen and no remote repository. Under the owner's blanket permission for this
    session, `build/v1` was fast-forwarded into `main` and deleted locally, so `main` is the only
-   branch. Nothing was pushed; `git reset` can undo it.
+   branch. On 10 Dec 2026 the owner approved merging the card catalogue redesign and its
+   review fixes; `redesign` was fast-forwarded into `main` and deleted. Nothing was pushed;
+   `git reset` can undo either merge.
 
 ## Definition of Done
 
