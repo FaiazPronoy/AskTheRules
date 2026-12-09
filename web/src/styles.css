@@ -218,7 +218,7 @@ label.field { display: grid; gap: 4px; font-size: 14px; font-weight: 500; color:
 /* the source card: pulled from the drawer */
 .viewer {
   position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow: auto;
-  background: var(--sheet); border-top: 3px solid var(--card-rule); border-radius: 2px 2px 8px 8px; box-shadow: var(--lift);
+  background: var(--sheet); border-top: 3px solid var(--card-rule); box-shadow: var(--lift);
 }
 .viewer.pulled { animation: pull 220ms var(--ease); }
 @keyframes pull { from { transform: translateY(10px); opacity: 0.4; } to { transform: none; opacity: 1; } }
