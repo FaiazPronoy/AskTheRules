@@ -41,7 +41,9 @@ def _passages_for(
     section_id: str | None,
     score: float,
 ) -> list[Passage]:
-    meta = metas[doc_id]
+    meta = metas.get(doc_id)
+    if meta is None:  # deleted while this question was answered
+        return []
     if section_id is None:
         chunks = [c for c in store.chunks_for_doc(doc_id) if c.section_id != "intro"]
         # A bilingual notice has the rule in each language; keep both.

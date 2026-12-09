@@ -74,7 +74,12 @@ def run_job(store: SQLiteStore, embedder: Embedder, job: dict[str, Any]) -> None
         def progress(p: float, msg: str) -> None:
             store.update_job(job_id, progress=round(p, 2), detail=msg)
 
-        result = ingest_bytes(store, meta, path.read_bytes(), path.name, embedder, progress)
+        try:
+            data = path.read_bytes()
+        finally:
+            # The text now lives in the store; the uploaded copy is not kept either way.
+            path.unlink(missing_ok=True)
+        result = ingest_bytes(store, meta, data, path.name, embedder, progress)
         state = "new version" if result.new_version else "unchanged, same content"
         store.update_job(
             job_id,
@@ -103,6 +108,12 @@ class Worker:
             job = self.q.pop(timeout_s=0.5)
             if job is not None:
                 run_job(self.store, self.embedder, job)
+
+    def recover(self, statuses: tuple[str, ...] = ("running",)) -> None:
+        """Fail jobs a crashed or stopped worker left unfinished."""
+        n = self.store.fail_unfinished_jobs(statuses)
+        if n:
+            log.warning("marked %d unfinished ingestion job(s) as failed", n)
 
     def start(self) -> None:
         self._thread = threading.Thread(target=self.run_forever, name="asktherules-worker", daemon=True)

@@ -90,7 +90,8 @@ export function AskPage() {
             setLive((l) => ({ ...l, dropped: l.dropped + 1 }));
             break;
           case "fallback":
-            setLive((l) => ({ ...l, fallback: ev.reason }));
+            // The model failed part way: drop what it streamed, the quoted answer follows.
+            setLive((l) => ({ ...l, fallback: ev.reason, sentences: [], citations: {}, dropped: 0 }));
             break;
           case "done":
             setAnswer(ev.answer);

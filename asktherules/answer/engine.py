@@ -32,8 +32,13 @@ ClaimCheck = Literal["off", "rules", "full"]
 
 
 class SpendGuard(Protocol):
-    def allowed(self) -> bool: ...
+    def reserve(self, usd: float) -> bool: ...
+    def release(self, usd: float) -> None: ...
     def record(self, usd: float) -> None: ...
+
+
+# Worst case tokens for one answer plus its entailment check, used to reserve budget.
+RESERVE_USAGE = Usage(input_tokens=8000, output_tokens=600)
 
 
 @dataclass(slots=True)
@@ -108,12 +113,13 @@ class Engine:
 
         answer: Answer | None = None
         reason: str | None = None
+        held = cost_usd(self.llm.provider, RESERVE_USAGE) if self.llm is not None else 0.0
         if self.llm is None:
             reason = None
-        elif self.spend is not None and not self.spend.allowed():
-            reason = "daily spend cap reached"
         elif result.support < self.cfg.generate_floor:
             reason = None  # nothing to ground an answer on: abstain without paying
+        elif self.spend is not None and not self.spend.reserve(held):
+            reason = "daily spend cap reached"
         else:
             gen = self._generate(result, corpus_version, trace, t0)
             try:
@@ -127,6 +133,9 @@ class Engine:
                 trace["llm_error"] = reason
                 yield {"type": "fallback", "reason": reason}
                 answer = None
+            finally:
+                if self.spend is not None:
+                    self.spend.release(held)
 
         if answer is None:
             idf = self.retriever.idf()

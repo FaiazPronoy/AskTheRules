@@ -101,6 +101,8 @@ def create_app(
         st.auth = Auth(password, st.settings.session_secret)
         if start_worker and r is None:
             st.worker = Worker(st.store, get_embedder(st.settings.embedder), st.queue)
+            # The in-memory queue did not survive the restart, so queued jobs are lost too.
+            st.worker.recover(("running", "queued"))
             st.worker.start()
         st.ready = True
         log.info(

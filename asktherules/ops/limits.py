@@ -54,7 +54,12 @@ class RedisRateLimiter:
 
 
 class SpendCap:
-    """Daily LLM spend in USD. Memory or Redis backed. Resets at UTC midnight."""
+    """Daily LLM spend in USD. Memory or Redis backed. Resets at UTC midnight.
+
+    An answer reserves its worst-case cost before calling the model and releases the
+    reservation when it records the real cost. Answers running at the same time therefore
+    cannot pass the cap together: the check and the reservation are one atomic step.
+    """
 
     def __init__(self, cap_usd: float, client: Any | None = None) -> None:
         self.cap = cap_usd
@@ -75,6 +80,34 @@ class SpendCap:
 
     def allowed(self) -> bool:
         return self.spent() < self.cap
+
+    def reserve(self, usd: float) -> bool:
+        """Hold usd of today's budget. False, holding nothing, if it would pass the cap."""
+        key = f"asktherules:spend:{self._day()}"
+        if self.r is not None:
+            total = float(self.r.incrbyfloat(key, usd))
+            self.r.expire(key, 2 * 86400)
+            if total > self.cap:
+                self.r.incrbyfloat(key, -usd)
+                return False
+            return True
+        with self._lock:
+            total = self._mem.get(key, 0.0) + usd
+            if total > self.cap:
+                return False
+            self._mem[key] = total
+            return True
+
+    def release(self, usd: float) -> None:
+        """Give back a reservation (the real cost is recorded separately)."""
+        if usd <= 0:
+            return
+        key = f"asktherules:spend:{self._day()}"
+        if self.r is not None:
+            self.r.incrbyfloat(key, -usd)
+            return
+        with self._lock:
+            self._mem[key] = max(0.0, self._mem.get(key, 0.0) - usd)
 
     def record(self, usd: float) -> None:
         if usd <= 0:

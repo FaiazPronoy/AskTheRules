@@ -121,7 +121,9 @@ def bench(
     if suite == "offline":
         names = [e for e in embedders.split(",") if e] or (
             ["hashing", "onnx:minilm-l12", "onnx:e5-small"]
-            if settings.embedder.startswith("onnx") else ["hashing"])
+            if settings.embedder.startswith("onnx")
+            else ["hashing"]
+        )
         typer.echo(f"building the bench store with {', '.join(names)} ...")
         store = runner.build_bench_store(db, settings.corpus_manifest, names)
         use_ce = cross_encoder and settings.embedder.startswith("onnx")
@@ -129,10 +131,12 @@ def bench(
         suffix = f"-{tag}" if tag else ""
         path = runner.save_result(f"probench-offline{suffix}.json", result)
         h = result["headline"]
-        typer.echo(f"test split: correct {h['answer']['correct_rate']}, "
-                   f"abstain ok {h['abstention']['correct_abstain_rate']}, "
-                   f"wrong abstain {h['abstention']['wrong_abstain_rate']}, "
-                   f"recall@5 {h['retrieval']['recall@5']}")
+        typer.echo(
+            f"test split: correct {h['answer']['correct_rate']}, "
+            f"abstain ok {h['abstention']['correct_abstain_rate']}, "
+            f"wrong abstain {h['abstention']['wrong_abstain_rate']}, "
+            f"recall@5 {h['retrieval']['recall@5']}"
+        )
         typer.echo(f"saved {path}")
         return
     if suite != "online":
@@ -154,8 +158,11 @@ def bench(
     store = SQLiteStore(db)
 
     th = threshold if threshold is not None else float(os.environ.get("ATR_ABSTAIN", 0.3))
-    result = asyncio.run(runner.run_online(store, llm, settings.embedder, th, split, limit,
-                                           delay, claim_check, not no_rewrite))
+    result = asyncio.run(
+        runner.run_online(
+            store, llm, settings.embedder, th, split, limit, delay, claim_check, not no_rewrite
+        )
+    )
     safe_model = "".join(ch if ch.isalnum() else "-" for ch in llm.model).strip("-")
     suffix = f"-{tag}" if tag else ""
     path = runner.save_result(f"probench-online-{llm.provider}-{safe_model}{suffix}.json", result)
@@ -165,7 +172,15 @@ def bench(
 @app.command()
 def serve(
     host: Annotated[str, typer.Option(help="Bind address")] = "127.0.0.1",
-    port: Annotated[int, typer.Option(help="Port")] = 8765,
+    port: Annotated[int, typer.Option(help="Port")] = 8766,
+    forwarded_allow_ips: Annotated[
+        str,
+        typer.Option(
+            help="Proxies whose X-Forwarded-For is trusted, so rate limits see the real "
+            "client address. Set it to the proxy's address when AskTheRules runs behind one.",
+            envvar="ATR_FORWARDED_ALLOW_IPS",
+        ),
+    ] = "127.0.0.1",
 ) -> None:
     """Run the API and the web app. Ctrl+C stops it cleanly."""
     _utf8()
@@ -178,7 +193,13 @@ def serve(
         raise typer.Exit(2)
     typer.echo(f"AskTheRules on http://{host}:{port}  (Ctrl+C to stop)")
     uvicorn.run(
-        create_app(), host=host, port=port, log_level="warning", timeout_graceful_shutdown=10
+        create_app(),
+        host=host,
+        port=port,
+        log_level="warning",
+        timeout_graceful_shutdown=10,
+        proxy_headers=True,
+        forwarded_allow_ips=forwarded_allow_ips,
     )
 
 
@@ -203,6 +224,9 @@ def worker() -> None:
         get_embedder(settings.embedder),
         RedisQueue(redis.Redis.from_url(settings.redis_url, decode_responses=True)),
     )
+    # Queued jobs wait in Redis and will run; a job this worker was running when it
+    # stopped is gone. With more than one worker this would also fail their running jobs.
+    w.recover(("running",))
     typer.echo("worker running, Ctrl+C to stop")
     try:
         w.run_forever()

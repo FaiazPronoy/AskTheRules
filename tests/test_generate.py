@@ -154,8 +154,11 @@ def test_model_timeout_falls_back(store: SQLiteStore) -> None:
 
 def test_spend_cap_blocks_the_model(store: SQLiteStore) -> None:
     class Cap:
-        def allowed(self) -> bool:
+        def reserve(self, usd: float) -> bool:
             return False
+
+        def release(self, usd: float) -> None:
+            raise AssertionError("nothing was reserved")
 
         def record(self, usd: float) -> None:
             raise AssertionError("must not spend")
@@ -174,8 +177,9 @@ def test_fallback_note_replaces_the_no_model_note(store: SQLiteStore) -> None:
     from asktherules.providers.llm import LLMError
 
     llm = MockLLM(lambda s, u: "", fail=LLMError("HTTP 429: quota"))
-    cfg = EngineConfig(retrieval=RetrievalConfig(embedder="hashing", as_of=AS_OF),
-                       abstain_threshold=0.3)
+    cfg = EngineConfig(
+        retrieval=RetrievalConfig(embedder="hashing", as_of=AS_OF), abstain_threshold=0.3
+    )
     answer, _ = asyncio.run(Engine(store, cfg, llm).answer("minimum attendance percent"))
     assert answer.fallback_reason and not answer.abstained
     assert note("extractive", answer.language) not in answer.notes

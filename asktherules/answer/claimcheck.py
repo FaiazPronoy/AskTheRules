@@ -20,32 +20,6 @@ from asktherules.language.normalize import normalize_text
 from asktherules.providers.llm import LLM, Usage
 
 _NUM = re.compile(r"\d+(?:[.,]\d+)*")
-_MONTHS = [
-    "january",
-    "february",
-    "march",
-    "april",
-    "may",
-    "june",
-    "july",
-    "august",
-    "september",
-    "october",
-    "november",
-    "december",
-    "জানুয়ারি",
-    "ফেব্রুয়ারি",
-    "মার্চ",
-    "এপ্রিল",
-    "মে",
-    "জুন",
-    "জুলাই",
-    "আগস্ট",
-    "সেপ্টেম্বর",
-    "অক্টোবর",
-    "নভেম্বর",
-    "ডিসেম্বর",
-]
 
 # Bangla number words a model may write instead of digits.
 _BN_NUMBER_WORDS = {

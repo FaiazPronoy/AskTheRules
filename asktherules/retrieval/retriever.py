@@ -113,9 +113,9 @@ class Retriever:
         passages: list[Passage] = []
         for cid in ordered:
             ch = chunks.get(cid)
-            if ch is None:
+            m = metas.get(ch.doc_id) if ch is not None else None
+            if ch is None or m is None:  # deleted while this question was answered
                 continue
-            m = metas[ch.doc_id]
             kr, vr = raw_scores.get(cid, (None, None))
             passages.append(
                 Passage(

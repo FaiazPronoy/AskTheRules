@@ -71,6 +71,7 @@ class SQLiteStore:
         self._conn.row_factory = sqlite3.Row
         self._conn.execute("PRAGMA journal_mode=WAL")
         self._conn.execute("PRAGMA foreign_keys=ON")
+        self._traces_added = 0
         self._matrix_cache: dict[str, tuple[str, list[str], npt.NDArray[np.float32]]] = {}
         self._meta_cache: tuple[str, dict[str, DocumentMeta]] | None = None
         self._migrate()
@@ -137,8 +138,20 @@ class SQLiteStore:
 
     # versions -------------------------------------------------------------
     def corpus_version(self) -> str:
-        rows = self._q("SELECT id, latest_version FROM documents ORDER BY id")
-        raw = ";".join(f"{r['id']}@{r['latest_version']}" for r in rows)
+        """Hash of every document's content and metadata.
+
+        Version numbers alone are not enough: a deleted document uploaded again starts at v1,
+        and a metadata change (effective date, amends) keeps the version number. Both must
+        change the hash so cached answers stop matching.
+        """
+        rows = self._q(
+            """SELECT d.id, d.latest_version, d.title, d.kind, d.language, d.effective_date,
+                      d.amends, d.adversarial, v.sha256
+               FROM documents d LEFT JOIN versions v
+                 ON v.doc_id=d.id AND v.version=d.latest_version
+               ORDER BY d.id"""
+        )
+        raw = json.dumps([list(r) for r in rows], ensure_ascii=False)
         return hashlib.sha256(raw.encode()).hexdigest()[:12]
 
     def next_version(self, doc_id: str, sha256: str) -> tuple[int, bool]:
@@ -470,9 +483,23 @@ class SQLiteStore:
             )
         ]
 
+    def fail_unfinished_jobs(self, statuses: tuple[str, ...]) -> int:
+        """Mark jobs a previous worker left behind as failed, so none stays "running"."""
+        marks = ",".join("?" * len(statuses))
+        with self._tx() as c:
+            n = c.execute(
+                f"UPDATE jobs SET status='error', finished_at=?, "  # noqa: S608
+                f"error='the worker stopped before this job finished; upload it again' "
+                f"WHERE status IN ({marks})",
+                (now_iso(), *statuses),
+            ).rowcount
+        return int(n)
+
     def job(self, job_id: str) -> dict[str, Any] | None:
         rows = self._q("SELECT * FROM jobs WHERE id=?", (job_id,))
         return dict(rows[0]) if rows else None
+
+    TRACES_KEPT = 10_000
 
     def add_trace(self, trace_id: str, route: str, data: dict[str, Any]) -> None:
         with self._tx() as c:
@@ -480,9 +507,18 @@ class SQLiteStore:
                 "INSERT OR REPLACE INTO traces VALUES (?,?,?,?)",
                 (trace_id, now_iso(), route, json.dumps(data, ensure_ascii=False)),
             )
+            self._traces_added += 1
+            if self._traces_added % 100 == 0:  # keep the table bounded, checked now and then
+                c.execute(
+                    "DELETE FROM traces WHERE rowid NOT IN "
+                    "(SELECT rowid FROM traces ORDER BY created_at DESC, rowid DESC LIMIT ?)",
+                    (self.TRACES_KEPT,),
+                )
 
     def traces(self, limit: int = 100) -> list[dict[str, Any]]:
-        rows = self._q("SELECT * FROM traces ORDER BY created_at DESC LIMIT ?", (limit,))
+        rows = self._q(
+            "SELECT * FROM traces ORDER BY created_at DESC, rowid DESC LIMIT ?", (limit,)
+        )
         return [
             {
                 "id": r["id"],

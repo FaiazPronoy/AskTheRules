@@ -80,3 +80,27 @@ def test_reingest_changed_document_creates_a_new_version(tmp_path: Path) -> None
     doc = store.document("rules")
     assert doc is not None and [v["version"] for v in doc["versions"]] == [2, 1]
     store.close()
+
+
+def test_corpus_version_changes_when_content_or_metadata_changes(tmp_path: Path) -> None:
+    """Cached answers are keyed on the corpus version, so it must never repeat for a
+    different corpus. A deleted document uploaded again restarts at v1, and a metadata
+    change keeps the version number."""
+    store = SQLiteStore(tmp_path / "cv.db")
+    entry = {"id": "rules", "title": "Rules", "effective_date": "2025-01-01"}
+    old = b"<h1>Rules</h1><h2>Fees</h2><p>The fee is 100 BDT.</p>"
+    new = b"<h1>Rules</h1><h2>Fees</h2><p>The fee is 300 BDT.</p>"
+
+    ingest_bytes(store, meta_from_manifest(entry, "r.html"), old, "r.html")
+    before = store.corpus_version()
+    assert store.delete_document("rules")
+    again = ingest_bytes(store, meta_from_manifest(entry, "r.html"), new, "r.html")
+    assert again.version == 1
+    after_reupload = store.corpus_version()
+    assert after_reupload != before
+
+    later = {**entry, "effective_date": "2026-01-01"}
+    same = ingest_bytes(store, meta_from_manifest(later, "r.html"), new, "r.html")
+    assert (same.version, same.new_version) == (1, False)
+    assert store.corpus_version() != after_reupload
+    store.close()
