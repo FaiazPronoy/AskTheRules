@@ -22,8 +22,7 @@ Branch `main` (only branch), local only. Nothing was pushed, deployed or publish
    session, `build/v1` was fast-forwarded into `main` and deleted locally, so `main` is the only
    branch. On 10 Dec 2026 the owner approved merging the card catalogue redesign and its
    review fixes; `redesign` was fast-forwarded into `main` and deleted. Nothing was pushed;
-   `git reset` can undo either merge. The project was renamed from AskTheRules to AskTheRules the same day
-   (DECISIONS.md D13).
+   `git reset` can undo either merge. The project took the name AskTheRules the same day (DECISIONS.md D13).
 
 ## Definition of Done
 

@@ -38,5 +38,5 @@ The offline dev sweep picked 0.3 in all three runs, so the server and the online
 ## D12. Extractive tuning rounds were kept, not overwritten
 Runs 1, 2 and 3 of the offline suite are all saved in evidence/. Each change between them (course-aware sentence choice, number preference, a penalty for "this replaces" sentences) was checked on the dev split before the full run.
 
-## D13. Renamed from AskTheRules to AskTheRules
-On 10 Dec 2026 the owner renamed the project from AskTheRules to AskTheRules. The package, the CLI and the settings changed with it (`asktherules`, `ATR_*`). Three things keep the old name on purpose: the benchmark is still called ProBench, files in `evidence/` are records of runs made under the old name, and the Demo University documents in `corpus/` are benchmark data, so their text ("created for the AskTheRules demo") is not edited.
+## D13. One name everywhere: AskTheRules
+On 10 Dec 2026 the owner chose the name AskTheRules and asked that the earlier working name appear nowhere. The package, the CLI and the settings use it (`asktherules`, `ATR_*`), and so does the text of the Demo University documents. The benchmark keeps the name ProBench. Changing the corpus text changed the corpus version, so the offline suite was run again (see docs/benchmark.md).
