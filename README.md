@@ -7,7 +7,7 @@ Every sentence links to the passage it comes from. When a newer notice changes a
 |---|---|
 | **Type** | Personal project, solo |
 | **Made by** | Faiaz Abrar Zaman Pronoy |
-| **History** | Built in December 2026: retrieval, citations and the benchmark on 8 December, then the review fixes and the card catalogue interface on 9 December |
+| **History** | Built in December 2026: retrieval, citations and the benchmark on 8 December, then the review fixes and the card catalogue interface on 9 December, renamed from AskTheRules to AskTheRules on 10 December |
 | **Docs** | [Architecture](docs/architecture.md), [Retrieval](docs/retrieval.md), [Language layer](docs/language-layer.md), [Operations](docs/operations.md), [Security](docs/security.md), [Benchmark](docs/benchmark.md), [Design decisions](DECISIONS.md) |
 
 ![Ask: a quoted answer with its citations, the current and replaced rule side by side, and the cited notice open as a card](docs/screenshots/ask-desktop.jpg)
