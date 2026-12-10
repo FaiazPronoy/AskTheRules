@@ -28,7 +28,7 @@ Banglish the model is told to answer in Banglish.
 A glossary of 48 terms maps English, Bangla and Banglish forms (retake: রিটেক, ritek;
 fee: ফি, টাকা, taka, khoroch; convocation: সমাবর্তন, somaborton; ...). The rewrite adds the other
 forms of every term it finds, so keyword search can match across languages. Rewrite on or
-off is an ablation in ProBench: turning it off lowers correct answers on the test split from 0.581 to 0.394 (run 3).
+off is an ablation in ProBench: turning it off lowers correct answers on the test split from 0.581 to 0.394 (run 4).
 
 ## Limits
 

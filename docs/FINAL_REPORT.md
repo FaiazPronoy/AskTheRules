@@ -73,19 +73,19 @@ unless stated.
 
 | Measure | Result | Evidence |
 |---|---|---|
-| Offline, main config: gold section in top 5 | 97.5% | `evidence/probench-offline.json` (run 3) |
-| Offline: correct answers (answerable) | 58.1% (runs 1 and 2: 53.1%, 55.6%) | runs 1 to 3 |
-| Offline: abstains when it should / should not | 59.6% / 14.4% (Bangla: 37.5% wrongly) | run 3 |
-| Offline: current rule used on changed-rule questions | 93.8% (62.5% with freshness off) | run 3 |
-| Offline: query rewrite off | correct 39.4%, top-5 recall 89.4% | run 3 |
-| Offline: cross-encoder instead of lexical rerank | correct 59.4%, 444 s against 15 s | run 3 |
-| Offline: comparison and multi-part questions | 0% correct (quote mode cannot combine facts) | run 3 |
+| Offline, main config: gold section in top 5 | 96.9% | `evidence/probench-offline.json` (run 4) |
+| Offline: correct answers (answerable) | 58.1% (runs 1 and 2: 53.1%, 55.6%) | runs 1 to 4 |
+| Offline: abstains when it should / should not | 59.6% / 14.4% (Bangla: 37.5% wrongly) | run 4 |
+| Offline: current rule used on changed-rule questions | 93.8% (62.5% with freshness off) | run 4 |
+| Offline: query rewrite off | correct 39.4%, top-5 recall 89.4% | run 4 |
+| Offline: cross-encoder instead of lexical rerank | correct 59.4%, 462 s against 30 s for the main configuration | run 4 |
+| Offline: comparison and multi-part questions | 0% correct (quote mode cannot combine facts) | run 4 |
 | Online, Gemini 3.5 Flash Lite, 100 test questions | 54 quota errors (quoted instead); of 25 model answers, 23 correct | `evidence/probench-online-gemini-gemini-3-5-flash-lite.json` |
 | Online, Gemini 3.5 Flash | 64 quota errors; thinking used the whole token budget, 16 empty answers became abstentions; fixed, not yet re-measured | `evidence/probench-online-gemini-gemini-3-5-flash.json` |
-| Cache replay, Zipf traffic | 78.2% hit rate | `cache_replay` in run 3 |
+| Cache replay, Zipf traffic | 78.2% hit rate | `cache_replay` in run 4 |
 | Load, 1 client | 15.6 req/s, p95 80 ms | `evidence/loadtest-c1.json` |
 | Load, 20 clients | 13.4 req/s, p95 2,615 ms | `evidence/loadtest-c20.json` |
-| Tests | 70 passed; ruff and mypy strict clean; web build passes | local run, same commands as CI |
+| Tests | 79 passed; ruff and mypy strict clean; web build passes | local run, same commands as CI |
 
 All benchmark questions are model-written and not yet hand-checked.
 

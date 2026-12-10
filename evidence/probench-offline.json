@@ -1,9 +1,10 @@
 {
   "meta": {
-    "date": "2026-12-08T19:20:10+06:00",
+    "date": "2026-12-11T00:25:39+06:00",
     "machine": "Windows 11, Intel64 Family 6 Model 126 Stepping 5, GenuineIntel, 8 logical CPUs",
     "python": "3.12.4",
-    "commit": "0ce736f",
+    "commit": "abeedb1",
+    "saved_at_commit": "abeedb1+dirty",
     "seed": 42,
     "suite": "offline",
     "provider": "none (extractive)",
@@ -14,7 +15,7 @@
       "onnx:e5-small"
     ],
     "as_of": "2026-12-08",
-    "corpus_version": "6e12c71c1c12",
+    "corpus_version": "5ad22714a627",
     "question_set": "bench/probench.jsonl",
     "note": "Questions written by Claude and machine-checked against the source; not yet hand-checked by a human. Thresholds tuned on dev, reported on test."
   },
@@ -47,9 +48,9 @@
     "split": "test",
     "config": "hybrid onnx:e5-small rerank=lexical rewrite=on",
     "retrieval": {
-      "recall@5": 0.975,
+      "recall@5": 0.969,
       "recall@10": 0.978,
-      "mrr": 0.892
+      "mrr": 0.895
     },
     "answer": {
       "correct_rate": 0.581,
@@ -64,10 +65,10 @@
       "wrong_abstain_rate": 0.144
     },
     "latency_ms": {
-      "first_sentence_p50": 27.18,
-      "first_sentence_p95": 49.36,
-      "total_p50": 27.18,
-      "total_p95": 49.36
+      "first_sentence_p50": 44.4,
+      "first_sentence_p95": 91.71,
+      "total_p50": 44.4,
+      "total_p95": 91.71
     },
     "cost_per_100_usd": 0.0
   },
@@ -77,9 +78,9 @@
       "config": "hybrid onnx:e5-small rerank=lexical rewrite=on",
       "threshold_from_dev": 0.3,
       "dev_sweep": {
-        "0.3": 0.729,
-        "0.35": 0.696,
-        "0.4": 0.657,
+        "0.3": 0.736,
+        "0.35": 0.703,
+        "0.4": 0.663,
         "0.45": 0.662,
         "0.5": 0.704,
         "0.55": 0.684,
@@ -97,9 +98,9 @@
         "answerable": 160,
         "unanswerable": 52,
         "retrieval": {
-          "recall@5": 0.975,
+          "recall@5": 0.969,
           "recall@10": 0.978,
-          "mrr": 0.892
+          "mrr": 0.895
         },
         "answer": {
           "correct_rate": 0.581,
@@ -114,10 +115,10 @@
           "wrong_abstain_rate": 0.144
         },
         "latency_ms": {
-          "first_sentence_p50": 27.18,
-          "first_sentence_p95": 49.36,
-          "total_p50": 27.18,
-          "total_p95": 49.36
+          "first_sentence_p50": 44.4,
+          "first_sentence_p95": 91.71,
+          "total_p50": 44.4,
+          "total_p95": 91.71
         },
         "cost_per_100_usd": 0.0
       },
@@ -144,10 +145,10 @@
             "wrong_abstain_rate": 0.025
           },
           "latency_ms": {
-            "first_sentence_p50": 24.86,
-            "first_sentence_p95": 46.99,
-            "total_p50": 24.86,
-            "total_p95": 46.99
+            "first_sentence_p50": 44.62,
+            "first_sentence_p95": 76.92,
+            "total_p50": 44.62,
+            "total_p95": 76.92
           },
           "cost_per_100_usd": 0.0
         },
@@ -156,9 +157,9 @@
           "answerable": 40,
           "unanswerable": 13,
           "retrieval": {
-            "recall@5": 0.988,
+            "recall@5": 0.963,
             "recall@10": 1.0,
-            "mrr": 0.836
+            "mrr": 0.848
           },
           "answer": {
             "correct_rate": 0.425,
@@ -173,10 +174,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 27.45,
-            "first_sentence_p95": 44.47,
-            "total_p50": 27.45,
-            "total_p95": 44.47
+            "first_sentence_p50": 40.43,
+            "first_sentence_p95": 93.71,
+            "total_p50": 40.43,
+            "total_p95": 93.71
           },
           "cost_per_100_usd": 0.0
         },
@@ -202,10 +203,10 @@
             "wrong_abstain_rate": 0.075
           },
           "latency_ms": {
-            "first_sentence_p50": 28.86,
-            "first_sentence_p95": 55.16,
-            "total_p50": 28.86,
-            "total_p95": 55.16
+            "first_sentence_p50": 42.2,
+            "first_sentence_p95": 85.12,
+            "total_p50": 42.2,
+            "total_p95": 85.12
           },
           "cost_per_100_usd": 0.0
         },
@@ -231,10 +232,10 @@
             "wrong_abstain_rate": 0.1
           },
           "latency_ms": {
-            "first_sentence_p50": 27.2,
-            "first_sentence_p95": 47.75,
-            "total_p50": 27.2,
-            "total_p95": 47.75
+            "first_sentence_p50": 46.06,
+            "first_sentence_p95": 76.16,
+            "total_p50": 46.06,
+            "total_p95": 76.16
           },
           "cost_per_100_usd": 0.0
         }
@@ -262,10 +263,10 @@
             "wrong_abstain_rate": 0.062
           },
           "latency_ms": {
-            "first_sentence_p50": 29.8,
-            "first_sentence_p95": 35.03,
-            "total_p50": 29.8,
-            "total_p95": 35.03
+            "first_sentence_p50": 45.17,
+            "first_sentence_p95": 57.4,
+            "total_p50": 45.17,
+            "total_p95": 57.4
           },
           "cost_per_100_usd": 0.0
         },
@@ -291,10 +292,10 @@
             "wrong_abstain_rate": 0.417
           },
           "latency_ms": {
-            "first_sentence_p50": 19.87,
-            "first_sentence_p95": 30.51,
-            "total_p50": 19.87,
-            "total_p95": 30.51
+            "first_sentence_p50": 31.23,
+            "first_sentence_p95": 52.07,
+            "total_p50": 31.23,
+            "total_p95": 52.07
           },
           "cost_per_100_usd": 0.0
         },
@@ -320,10 +321,10 @@
             "wrong_abstain_rate": 0.167
           },
           "latency_ms": {
-            "first_sentence_p50": 33.2,
-            "first_sentence_p95": 45.67,
-            "total_p50": 33.2,
-            "total_p95": 45.67
+            "first_sentence_p50": 46.11,
+            "first_sentence_p95": 86.63,
+            "total_p50": 46.11,
+            "total_p95": 86.63
           },
           "cost_per_100_usd": 0.0
         },
@@ -349,10 +350,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 26.76,
-            "first_sentence_p95": 38.18,
-            "total_p50": 26.76,
-            "total_p95": 38.18
+            "first_sentence_p50": 58.07,
+            "first_sentence_p95": 96.5,
+            "total_p50": 58.07,
+            "total_p95": 96.5
           },
           "cost_per_100_usd": 0.0
         },
@@ -378,10 +379,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 31.98,
-            "first_sentence_p95": 53.07,
-            "total_p50": 31.98,
-            "total_p95": 53.07
+            "first_sentence_p50": 53.21,
+            "first_sentence_p95": 92.93,
+            "total_p50": 53.21,
+            "total_p95": 92.93
           },
           "cost_per_100_usd": 0.0
         },
@@ -390,9 +391,9 @@
           "answerable": 80,
           "unanswerable": 0,
           "retrieval": {
-            "recall@5": 0.963,
+            "recall@5": 0.95,
             "recall@10": 0.963,
-            "mrr": 0.865
+            "mrr": 0.871
           },
           "answer": {
             "correct_rate": 0.738,
@@ -407,10 +408,10 @@
             "wrong_abstain_rate": 0.087
           },
           "latency_ms": {
-            "first_sentence_p50": 35.63,
-            "first_sentence_p95": 57.01,
-            "total_p50": 35.63,
-            "total_p95": 57.01
+            "first_sentence_p50": 50.47,
+            "first_sentence_p95": 95.39,
+            "total_p50": 50.47,
+            "total_p95": 95.39
           },
           "cost_per_100_usd": 0.0
         },
@@ -436,10 +437,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 14.89,
-            "first_sentence_p95": 27.45,
-            "total_p50": 14.89,
-            "total_p95": 27.45
+            "first_sentence_p50": 26.26,
+            "first_sentence_p95": 49.11,
+            "total_p50": 26.26,
+            "total_p95": 49.11
           },
           "cost_per_100_usd": 0.0
         }
@@ -449,16 +450,16 @@
         "answerable": 236,
         "unanswerable": 72,
         "retrieval": {
-          "recall@5": 0.975,
+          "recall@5": 0.97,
           "recall@10": 0.985,
-          "mrr": 0.882
+          "mrr": 0.886
         },
         "answer": {
-          "correct_rate": 0.606,
-          "correct_when_answered": 0.711,
+          "correct_rate": 0.61,
+          "correct_when_answered": 0.716,
           "faithfulness": 1.0,
-          "citation_precision": 0.784,
-          "citation_recall": 0.831,
+          "citation_precision": 0.787,
+          "citation_recall": 0.833,
           "current_rule_accuracy": 0.958
         },
         "abstention": {
@@ -466,14 +467,14 @@
           "wrong_abstain_rate": 0.148
         },
         "latency_ms": {
-          "first_sentence_p50": 26.92,
-          "first_sentence_p95": 48.91,
-          "total_p50": 26.92,
-          "total_p95": 48.91
+          "first_sentence_p50": 38.8,
+          "first_sentence_p95": 76.29,
+          "total_p50": 38.8,
+          "total_p95": 76.29
         },
         "cost_per_100_usd": 0.0
       },
-      "seconds": 14.5
+      "seconds": 29.8
     },
     {
       "name": "keyword only",
@@ -517,10 +518,10 @@
           "wrong_abstain_rate": 0.144
         },
         "latency_ms": {
-          "first_sentence_p50": 15.06,
-          "first_sentence_p95": 33.57,
-          "total_p50": 15.06,
-          "total_p95": 33.57
+          "first_sentence_p50": 21.6,
+          "first_sentence_p95": 36.74,
+          "total_p50": 21.6,
+          "total_p95": 36.74
         },
         "cost_per_100_usd": 0.0
       },
@@ -547,10 +548,10 @@
             "wrong_abstain_rate": 0.025
           },
           "latency_ms": {
-            "first_sentence_p50": 15.17,
-            "first_sentence_p95": 34.57,
-            "total_p50": 15.17,
-            "total_p95": 34.57
+            "first_sentence_p50": 17.96,
+            "first_sentence_p95": 36.11,
+            "total_p50": 17.96,
+            "total_p95": 36.11
           },
           "cost_per_100_usd": 0.0
         },
@@ -576,10 +577,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 14.62,
-            "first_sentence_p95": 28.13,
-            "total_p50": 14.62,
-            "total_p95": 28.13
+            "first_sentence_p50": 21.09,
+            "first_sentence_p95": 37.34,
+            "total_p50": 21.09,
+            "total_p95": 37.34
           },
           "cost_per_100_usd": 0.0
         },
@@ -605,10 +606,10 @@
             "wrong_abstain_rate": 0.075
           },
           "latency_ms": {
-            "first_sentence_p50": 14.66,
-            "first_sentence_p95": 28.66,
-            "total_p50": 14.66,
-            "total_p95": 28.66
+            "first_sentence_p50": 22.15,
+            "first_sentence_p95": 36.06,
+            "total_p50": 22.15,
+            "total_p95": 36.06
           },
           "cost_per_100_usd": 0.0
         },
@@ -634,10 +635,10 @@
             "wrong_abstain_rate": 0.1
           },
           "latency_ms": {
-            "first_sentence_p50": 16.03,
-            "first_sentence_p95": 32.13,
-            "total_p50": 16.03,
-            "total_p95": 32.13
+            "first_sentence_p50": 22.22,
+            "first_sentence_p95": 36.35,
+            "total_p50": 22.22,
+            "total_p95": 36.35
           },
           "cost_per_100_usd": 0.0
         }
@@ -665,10 +666,10 @@
             "wrong_abstain_rate": 0.062
           },
           "latency_ms": {
-            "first_sentence_p50": 21.03,
-            "first_sentence_p95": 37.52,
-            "total_p50": 21.03,
-            "total_p95": 37.52
+            "first_sentence_p50": 23.98,
+            "first_sentence_p95": 32.87,
+            "total_p50": 23.98,
+            "total_p95": 32.87
           },
           "cost_per_100_usd": 0.0
         },
@@ -694,10 +695,10 @@
             "wrong_abstain_rate": 0.417
           },
           "latency_ms": {
-            "first_sentence_p50": 14.1,
-            "first_sentence_p95": 28.78,
-            "total_p50": 14.1,
-            "total_p95": 28.78
+            "first_sentence_p50": 29.59,
+            "first_sentence_p95": 37.11,
+            "total_p50": 29.59,
+            "total_p95": 37.11
           },
           "cost_per_100_usd": 0.0
         },
@@ -723,10 +724,10 @@
             "wrong_abstain_rate": 0.167
           },
           "latency_ms": {
-            "first_sentence_p50": 14.29,
-            "first_sentence_p95": 26.25,
-            "total_p50": 14.29,
-            "total_p95": 26.25
+            "first_sentence_p50": 19.25,
+            "first_sentence_p95": 35.39,
+            "total_p50": 19.25,
+            "total_p95": 35.39
           },
           "cost_per_100_usd": 0.0
         },
@@ -752,10 +753,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 20.07,
-            "first_sentence_p95": 29.86,
-            "total_p50": 20.07,
-            "total_p95": 29.86
+            "first_sentence_p50": 28.96,
+            "first_sentence_p95": 38.23,
+            "total_p50": 28.96,
+            "total_p95": 38.23
           },
           "cost_per_100_usd": 0.0
         },
@@ -781,10 +782,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 31.93,
-            "first_sentence_p95": 46.21,
-            "total_p50": 31.93,
-            "total_p95": 46.21
+            "first_sentence_p50": 28.98,
+            "first_sentence_p95": 65.63,
+            "total_p50": 28.98,
+            "total_p95": 65.63
           },
           "cost_per_100_usd": 0.0
         },
@@ -810,10 +811,10 @@
             "wrong_abstain_rate": 0.087
           },
           "latency_ms": {
-            "first_sentence_p50": 14.9,
-            "first_sentence_p95": 25.59,
-            "total_p50": 14.9,
-            "total_p95": 25.59
+            "first_sentence_p50": 22.18,
+            "first_sentence_p95": 33.0,
+            "total_p50": 22.18,
+            "total_p95": 33.0
           },
           "cost_per_100_usd": 0.0
         },
@@ -839,10 +840,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 12.42,
-            "first_sentence_p95": 21.66,
-            "total_p50": 12.42,
-            "total_p95": 21.66
+            "first_sentence_p50": 11.84,
+            "first_sentence_p95": 25.33,
+            "total_p50": 11.84,
+            "total_p95": 25.33
           },
           "cost_per_100_usd": 0.0
         }
@@ -869,14 +870,14 @@
           "wrong_abstain_rate": 0.148
         },
         "latency_ms": {
-          "first_sentence_p50": 15.36,
-          "first_sentence_p95": 37.75,
-          "total_p50": 15.36,
-          "total_p95": 37.75
+          "first_sentence_p50": 21.33,
+          "first_sentence_p95": 38.69,
+          "total_p50": 21.33,
+          "total_p95": 38.69
         },
         "cost_per_100_usd": 0.0
       },
-      "seconds": 10.7
+      "seconds": 14.6
     },
     {
       "name": "vector only",
@@ -905,7 +906,7 @@
         "retrieval": {
           "recall@5": 0.978,
           "recall@10": 0.981,
-          "mrr": 0.901
+          "mrr": 0.905
         },
         "answer": {
           "correct_rate": 0.575,
@@ -920,10 +921,10 @@
           "wrong_abstain_rate": 0.144
         },
         "latency_ms": {
-          "first_sentence_p50": 23.54,
-          "first_sentence_p95": 35.42,
-          "total_p50": 23.54,
-          "total_p95": 35.42
+          "first_sentence_p50": 24.53,
+          "first_sentence_p95": 36.55,
+          "total_p50": 24.53,
+          "total_p95": 36.55
         },
         "cost_per_100_usd": 0.0
       },
@@ -950,10 +951,10 @@
             "wrong_abstain_rate": 0.025
           },
           "latency_ms": {
-            "first_sentence_p50": 22.26,
-            "first_sentence_p95": 33.45,
-            "total_p50": 22.26,
-            "total_p95": 33.45
+            "first_sentence_p50": 23.92,
+            "first_sentence_p95": 33.4,
+            "total_p50": 23.92,
+            "total_p95": 33.4
           },
           "cost_per_100_usd": 0.0
         },
@@ -964,7 +965,7 @@
           "retrieval": {
             "recall@5": 1.0,
             "recall@10": 1.0,
-            "mrr": 0.861
+            "mrr": 0.874
           },
           "answer": {
             "correct_rate": 0.425,
@@ -979,10 +980,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 23.78,
-            "first_sentence_p95": 34.42,
-            "total_p50": 23.78,
-            "total_p95": 34.42
+            "first_sentence_p50": 24.57,
+            "first_sentence_p95": 39.96,
+            "total_p50": 24.57,
+            "total_p95": 39.96
           },
           "cost_per_100_usd": 0.0
         },
@@ -993,7 +994,7 @@
           "retrieval": {
             "recall@5": 0.95,
             "recall@10": 0.95,
-            "mrr": 0.885
+            "mrr": 0.89
           },
           "answer": {
             "correct_rate": 0.625,
@@ -1008,10 +1009,10 @@
             "wrong_abstain_rate": 0.075
           },
           "latency_ms": {
-            "first_sentence_p50": 24.01,
-            "first_sentence_p95": 35.06,
-            "total_p50": 24.01,
-            "total_p95": 35.06
+            "first_sentence_p50": 23.31,
+            "first_sentence_p95": 36.42,
+            "total_p50": 23.31,
+            "total_p95": 36.42
           },
           "cost_per_100_usd": 0.0
         },
@@ -1037,10 +1038,10 @@
             "wrong_abstain_rate": 0.1
           },
           "latency_ms": {
-            "first_sentence_p50": 24.44,
-            "first_sentence_p95": 36.01,
-            "total_p50": 24.44,
-            "total_p95": 36.01
+            "first_sentence_p50": 25.18,
+            "first_sentence_p95": 35.13,
+            "total_p50": 25.18,
+            "total_p95": 35.13
           },
           "cost_per_100_usd": 0.0
         }
@@ -1068,10 +1069,10 @@
             "wrong_abstain_rate": 0.062
           },
           "latency_ms": {
-            "first_sentence_p50": 27.58,
-            "first_sentence_p95": 31.26,
-            "total_p50": 27.58,
-            "total_p95": 31.26
+            "first_sentence_p50": 30.34,
+            "first_sentence_p95": 35.0,
+            "total_p50": 30.34,
+            "total_p95": 35.0
           },
           "cost_per_100_usd": 0.0
         },
@@ -1097,10 +1098,10 @@
             "wrong_abstain_rate": 0.417
           },
           "latency_ms": {
-            "first_sentence_p50": 22.52,
-            "first_sentence_p95": 46.02,
-            "total_p50": 22.52,
-            "total_p95": 46.02
+            "first_sentence_p50": 20.04,
+            "first_sentence_p95": 34.57,
+            "total_p50": 20.04,
+            "total_p95": 34.57
           },
           "cost_per_100_usd": 0.0
         },
@@ -1126,10 +1127,10 @@
             "wrong_abstain_rate": 0.167
           },
           "latency_ms": {
-            "first_sentence_p50": 22.36,
-            "first_sentence_p95": 29.39,
-            "total_p50": 22.36,
-            "total_p95": 29.39
+            "first_sentence_p50": 23.96,
+            "first_sentence_p95": 39.15,
+            "total_p50": 23.96,
+            "total_p95": 39.15
           },
           "cost_per_100_usd": 0.0
         },
@@ -1140,7 +1141,7 @@
           "retrieval": {
             "recall@5": 1.0,
             "recall@10": 1.0,
-            "mrr": 0.729
+            "mrr": 0.74
           },
           "answer": {
             "correct_rate": 0.312,
@@ -1155,10 +1156,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 22.08,
-            "first_sentence_p95": 31.64,
-            "total_p50": 22.08,
-            "total_p95": 31.64
+            "first_sentence_p50": 28.87,
+            "first_sentence_p95": 40.86,
+            "total_p50": 28.87,
+            "total_p95": 40.86
           },
           "cost_per_100_usd": 0.0
         },
@@ -1184,10 +1185,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 33.84,
-            "first_sentence_p95": 48.21,
-            "total_p50": 33.84,
-            "total_p95": 48.21
+            "first_sentence_p50": 29.37,
+            "first_sentence_p95": 44.18,
+            "total_p50": 29.37,
+            "total_p95": 44.18
           },
           "cost_per_100_usd": 0.0
         },
@@ -1198,7 +1199,7 @@
           "retrieval": {
             "recall@5": 0.963,
             "recall@10": 0.963,
-            "mrr": 0.881
+            "mrr": 0.887
           },
           "answer": {
             "correct_rate": 0.75,
@@ -1213,10 +1214,10 @@
             "wrong_abstain_rate": 0.087
           },
           "latency_ms": {
-            "first_sentence_p50": 25.38,
-            "first_sentence_p95": 33.99,
-            "total_p50": 25.38,
-            "total_p95": 33.99
+            "first_sentence_p50": 24.21,
+            "first_sentence_p95": 34.07,
+            "total_p50": 24.21,
+            "total_p95": 34.07
           },
           "cost_per_100_usd": 0.0
         },
@@ -1242,10 +1243,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 16.72,
-            "first_sentence_p95": 26.09,
-            "total_p50": 16.72,
-            "total_p95": 26.09
+            "first_sentence_p50": 18.55,
+            "first_sentence_p95": 33.25,
+            "total_p50": 18.55,
+            "total_p95": 33.25
           },
           "cost_per_100_usd": 0.0
         }
@@ -1257,7 +1258,7 @@
         "retrieval": {
           "recall@5": 0.977,
           "recall@10": 0.987,
-          "mrr": 0.885
+          "mrr": 0.889
         },
         "answer": {
           "correct_rate": 0.606,
@@ -1272,43 +1273,43 @@
           "wrong_abstain_rate": 0.148
         },
         "latency_ms": {
-          "first_sentence_p50": 23.68,
-          "first_sentence_p95": 38.88,
-          "total_p50": 23.68,
-          "total_p95": 38.88
+          "first_sentence_p50": 24.53,
+          "first_sentence_p95": 41.33,
+          "total_p50": 24.53,
+          "total_p95": 41.33
         },
         "cost_per_100_usd": 0.0
       },
-      "seconds": 12.4
+      "seconds": 13.4
     },
     {
       "name": "no reranker",
       "config": "hybrid onnx:e5-small rerank=none rewrite=on",
       "threshold_from_dev": 0.3,
       "dev_sweep": {
-        "0.3": 0.736,
-        "0.35": 0.703,
-        "0.4": 0.663,
+        "0.3": 0.742,
+        "0.35": 0.709,
+        "0.4": 0.669,
         "0.45": 0.668,
         "0.5": 0.711,
         "0.55": 0.691,
         "0.6": 0.684,
         "0.65": 0.677,
-        "0.7": 0.658,
-        "0.75": 0.658,
-        "0.8": 0.631,
-        "0.85": 0.612,
-        "0.9": 0.612,
-        "0.95": 0.612
+        "0.7": 0.651,
+        "0.75": 0.651,
+        "0.8": 0.625,
+        "0.85": 0.606,
+        "0.9": 0.606,
+        "0.95": 0.606
       },
       "test": {
         "n": 212,
         "answerable": 160,
         "unanswerable": 52,
         "retrieval": {
-          "recall@5": 0.959,
+          "recall@5": 0.953,
           "recall@10": 0.981,
-          "mrr": 0.889
+          "mrr": 0.891
         },
         "answer": {
           "correct_rate": 0.588,
@@ -1323,10 +1324,10 @@
           "wrong_abstain_rate": 0.15
         },
         "latency_ms": {
-          "first_sentence_p50": 27.54,
-          "first_sentence_p95": 44.96,
-          "total_p50": 27.54,
-          "total_p95": 44.96
+          "first_sentence_p50": 16.85,
+          "first_sentence_p95": 24.69,
+          "total_p50": 16.85,
+          "total_p95": 24.69
         },
         "cost_per_100_usd": 0.0
       },
@@ -1338,7 +1339,7 @@
           "retrieval": {
             "recall@5": 0.988,
             "recall@10": 1.0,
-            "mrr": 0.95
+            "mrr": 0.946
           },
           "answer": {
             "correct_rate": 0.65,
@@ -1353,10 +1354,10 @@
             "wrong_abstain_rate": 0.025
           },
           "latency_ms": {
-            "first_sentence_p50": 27.71,
-            "first_sentence_p95": 44.89,
-            "total_p50": 27.71,
-            "total_p95": 44.89
+            "first_sentence_p50": 16.77,
+            "first_sentence_p95": 23.32,
+            "total_p50": 16.77,
+            "total_p95": 23.32
           },
           "cost_per_100_usd": 0.0
         },
@@ -1365,9 +1366,9 @@
           "answerable": 40,
           "unanswerable": 13,
           "retrieval": {
-            "recall@5": 0.975,
+            "recall@5": 0.95,
             "recall@10": 1.0,
-            "mrr": 0.846
+            "mrr": 0.857
           },
           "answer": {
             "correct_rate": 0.45,
@@ -1382,10 +1383,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 26.88,
-            "first_sentence_p95": 44.87,
-            "total_p50": 26.88,
-            "total_p95": 44.87
+            "first_sentence_p50": 15.7,
+            "first_sentence_p95": 25.3,
+            "total_p50": 15.7,
+            "total_p95": 25.3
           },
           "cost_per_100_usd": 0.0
         },
@@ -1411,10 +1412,10 @@
             "wrong_abstain_rate": 0.1
           },
           "latency_ms": {
-            "first_sentence_p50": 26.12,
-            "first_sentence_p95": 45.43,
-            "total_p50": 26.12,
-            "total_p95": 45.43
+            "first_sentence_p50": 17.21,
+            "first_sentence_p95": 25.5,
+            "total_p50": 17.21,
+            "total_p95": 25.5
           },
           "cost_per_100_usd": 0.0
         },
@@ -1425,7 +1426,7 @@
           "retrieval": {
             "recall@5": 0.95,
             "recall@10": 0.975,
-            "mrr": 0.896
+            "mrr": 0.895
           },
           "answer": {
             "correct_rate": 0.625,
@@ -1440,10 +1441,10 @@
             "wrong_abstain_rate": 0.1
           },
           "latency_ms": {
-            "first_sentence_p50": 28.41,
-            "first_sentence_p95": 42.71,
-            "total_p50": 28.41,
-            "total_p95": 42.71
+            "first_sentence_p50": 17.9,
+            "first_sentence_p95": 23.24,
+            "total_p50": 17.9,
+            "total_p95": 23.24
           },
           "cost_per_100_usd": 0.0
         }
@@ -1471,10 +1472,10 @@
             "wrong_abstain_rate": 0.062
           },
           "latency_ms": {
-            "first_sentence_p50": 37.15,
-            "first_sentence_p95": 46.44,
-            "total_p50": 37.15,
-            "total_p95": 46.44
+            "first_sentence_p50": 21.38,
+            "first_sentence_p95": 27.54,
+            "total_p50": 21.38,
+            "total_p95": 27.54
           },
           "cost_per_100_usd": 0.0
         },
@@ -1500,10 +1501,10 @@
             "wrong_abstain_rate": 0.5
           },
           "latency_ms": {
-            "first_sentence_p50": 26.92,
-            "first_sentence_p95": 43.37,
-            "total_p50": 26.92,
-            "total_p95": 43.37
+            "first_sentence_p50": 12.74,
+            "first_sentence_p95": 20.2,
+            "total_p50": 12.74,
+            "total_p95": 20.2
           },
           "cost_per_100_usd": 0.0
         },
@@ -1529,10 +1530,10 @@
             "wrong_abstain_rate": 0.167
           },
           "latency_ms": {
-            "first_sentence_p50": 23.76,
-            "first_sentence_p95": 38.22,
-            "total_p50": 23.76,
-            "total_p95": 38.22
+            "first_sentence_p50": 14.28,
+            "first_sentence_p95": 26.02,
+            "total_p50": 14.28,
+            "total_p95": 26.02
           },
           "cost_per_100_usd": 0.0
         },
@@ -1543,7 +1544,7 @@
           "retrieval": {
             "recall@5": 0.812,
             "recall@10": 1.0,
-            "mrr": 0.777
+            "mrr": 0.765
           },
           "answer": {
             "correct_rate": 0.312,
@@ -1558,10 +1559,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 34.98,
-            "first_sentence_p95": 45.47,
-            "total_p50": 34.98,
-            "total_p95": 45.47
+            "first_sentence_p50": 17.66,
+            "first_sentence_p95": 24.39,
+            "total_p50": 17.66,
+            "total_p95": 24.39
           },
           "cost_per_100_usd": 0.0
         },
@@ -1587,10 +1588,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 43.28,
-            "first_sentence_p95": 51.37,
-            "total_p50": 43.28,
-            "total_p95": 51.37
+            "first_sentence_p50": 20.72,
+            "first_sentence_p95": 26.95,
+            "total_p50": 20.72,
+            "total_p95": 26.95
           },
           "cost_per_100_usd": 0.0
         },
@@ -1599,9 +1600,9 @@
           "answerable": 80,
           "unanswerable": 0,
           "retrieval": {
-            "recall@5": 0.963,
+            "recall@5": 0.95,
             "recall@10": 0.963,
-            "mrr": 0.887
+            "mrr": 0.893
           },
           "answer": {
             "correct_rate": 0.787,
@@ -1616,10 +1617,10 @@
             "wrong_abstain_rate": 0.087
           },
           "latency_ms": {
-            "first_sentence_p50": 25.74,
-            "first_sentence_p95": 37.8,
-            "total_p50": 25.74,
-            "total_p95": 37.8
+            "first_sentence_p50": 18.41,
+            "first_sentence_p95": 24.2,
+            "total_p50": 18.41,
+            "total_p95": 24.2
           },
           "cost_per_100_usd": 0.0
         },
@@ -1645,10 +1646,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 22.2,
-            "first_sentence_p95": 35.89,
-            "total_p50": 22.2,
-            "total_p95": 35.89
+            "first_sentence_p50": 11.14,
+            "first_sentence_p95": 19.88,
+            "total_p50": 11.14,
+            "total_p95": 19.88
           },
           "cost_per_100_usd": 0.0
         }
@@ -1658,16 +1659,16 @@
         "answerable": 236,
         "unanswerable": 72,
         "retrieval": {
-          "recall@5": 0.962,
+          "recall@5": 0.958,
           "recall@10": 0.987,
-          "mrr": 0.881
+          "mrr": 0.884
         },
         "answer": {
-          "correct_rate": 0.614,
-          "correct_when_answered": 0.729,
+          "correct_rate": 0.619,
+          "correct_when_answered": 0.734,
           "faithfulness": 1.0,
-          "citation_precision": 0.819,
-          "citation_recall": 0.859,
+          "citation_precision": 0.82,
+          "citation_recall": 0.857,
           "current_rule_accuracy": 0.958
         },
         "abstention": {
@@ -1675,14 +1676,14 @@
           "wrong_abstain_rate": 0.157
         },
         "latency_ms": {
-          "first_sentence_p50": 27.79,
-          "first_sentence_p95": 51.98,
-          "total_p50": 27.79,
-          "total_p95": 51.98
+          "first_sentence_p50": 17.34,
+          "first_sentence_p95": 27.96,
+          "total_p50": 17.34,
+          "total_p95": 27.96
         },
         "cost_per_100_usd": 0.0
       },
-      "seconds": 18.9
+      "seconds": 10.6
     },
     {
       "name": "no query rewrite",
@@ -1711,7 +1712,7 @@
         "retrieval": {
           "recall@5": 0.894,
           "recall@10": 0.966,
-          "mrr": 0.812
+          "mrr": 0.815
         },
         "answer": {
           "correct_rate": 0.394,
@@ -1726,10 +1727,10 @@
           "wrong_abstain_rate": 0.419
         },
         "latency_ms": {
-          "first_sentence_p50": 25.98,
-          "first_sentence_p95": 39.08,
-          "total_p50": 25.98,
-          "total_p95": 39.08
+          "first_sentence_p50": 16.45,
+          "first_sentence_p95": 26.18,
+          "total_p50": 16.45,
+          "total_p95": 26.18
         },
         "cost_per_100_usd": 0.0
       },
@@ -1756,10 +1757,10 @@
             "wrong_abstain_rate": 0.15
           },
           "latency_ms": {
-            "first_sentence_p50": 26.52,
-            "first_sentence_p95": 34.31,
-            "total_p50": 26.52,
-            "total_p95": 34.31
+            "first_sentence_p50": 17.08,
+            "first_sentence_p95": 28.43,
+            "total_p50": 17.08,
+            "total_p95": 28.43
           },
           "cost_per_100_usd": 0.0
         },
@@ -1770,7 +1771,7 @@
           "retrieval": {
             "recall@5": 0.738,
             "recall@10": 0.975,
-            "mrr": 0.572
+            "mrr": 0.587
           },
           "answer": {
             "correct_rate": 0.05,
@@ -1785,10 +1786,10 @@
             "wrong_abstain_rate": 0.875
           },
           "latency_ms": {
-            "first_sentence_p50": 26.27,
-            "first_sentence_p95": 39.94,
-            "total_p50": 26.27,
-            "total_p95": 39.94
+            "first_sentence_p50": 15.88,
+            "first_sentence_p95": 24.61,
+            "total_p50": 15.88,
+            "total_p95": 24.61
           },
           "cost_per_100_usd": 0.0
         },
@@ -1799,7 +1800,7 @@
           "retrieval": {
             "recall@5": 0.938,
             "recall@10": 0.938,
-            "mrr": 0.887
+            "mrr": 0.883
           },
           "answer": {
             "correct_rate": 0.45,
@@ -1814,10 +1815,10 @@
             "wrong_abstain_rate": 0.35
           },
           "latency_ms": {
-            "first_sentence_p50": 23.85,
-            "first_sentence_p95": 37.14,
-            "total_p50": 23.85,
-            "total_p95": 37.14
+            "first_sentence_p50": 16.35,
+            "first_sentence_p95": 23.48,
+            "total_p50": 16.35,
+            "total_p95": 23.48
           },
           "cost_per_100_usd": 0.0
         },
@@ -1843,10 +1844,10 @@
             "wrong_abstain_rate": 0.3
           },
           "latency_ms": {
-            "first_sentence_p50": 27.44,
-            "first_sentence_p95": 38.38,
-            "total_p50": 27.44,
-            "total_p95": 38.38
+            "first_sentence_p50": 16.5,
+            "first_sentence_p95": 26.39,
+            "total_p50": 16.5,
+            "total_p95": 26.39
           },
           "cost_per_100_usd": 0.0
         }
@@ -1874,10 +1875,10 @@
             "wrong_abstain_rate": 0.188
           },
           "latency_ms": {
-            "first_sentence_p50": 25.56,
-            "first_sentence_p95": 38.77,
-            "total_p50": 25.56,
-            "total_p95": 38.77
+            "first_sentence_p50": 17.67,
+            "first_sentence_p95": 26.59,
+            "total_p50": 17.67,
+            "total_p95": 26.59
           },
           "cost_per_100_usd": 0.0
         },
@@ -1903,10 +1904,10 @@
             "wrong_abstain_rate": 0.667
           },
           "latency_ms": {
-            "first_sentence_p50": 26.17,
-            "first_sentence_p95": 38.22,
-            "total_p50": 26.17,
-            "total_p95": 38.22
+            "first_sentence_p50": 14.61,
+            "first_sentence_p95": 26.43,
+            "total_p50": 14.61,
+            "total_p95": 26.43
           },
           "cost_per_100_usd": 0.0
         },
@@ -1932,10 +1933,10 @@
             "wrong_abstain_rate": 0.458
           },
           "latency_ms": {
-            "first_sentence_p50": 28.78,
-            "first_sentence_p95": 36.39,
-            "total_p50": 28.78,
-            "total_p95": 36.39
+            "first_sentence_p50": 15.6,
+            "first_sentence_p95": 22.2,
+            "total_p50": 15.6,
+            "total_p95": 22.2
           },
           "cost_per_100_usd": 0.0
         },
@@ -1946,7 +1947,7 @@
           "retrieval": {
             "recall@5": 0.812,
             "recall@10": 1.0,
-            "mrr": 0.64
+            "mrr": 0.631
           },
           "answer": {
             "correct_rate": 0.062,
@@ -1961,10 +1962,10 @@
             "wrong_abstain_rate": 0.812
           },
           "latency_ms": {
-            "first_sentence_p50": 26.08,
-            "first_sentence_p95": 37.61,
-            "total_p50": 26.08,
-            "total_p95": 37.61
+            "first_sentence_p50": 17.34,
+            "first_sentence_p95": 35.03,
+            "total_p50": 17.34,
+            "total_p95": 35.03
           },
           "cost_per_100_usd": 0.0
         },
@@ -1990,10 +1991,10 @@
             "wrong_abstain_rate": 0.5
           },
           "latency_ms": {
-            "first_sentence_p50": 25.72,
-            "first_sentence_p95": 31.92,
-            "total_p50": 25.72,
-            "total_p95": 31.92
+            "first_sentence_p50": 17.28,
+            "first_sentence_p95": 20.76,
+            "total_p50": 17.28,
+            "total_p95": 20.76
           },
           "cost_per_100_usd": 0.0
         },
@@ -2004,7 +2005,7 @@
           "retrieval": {
             "recall@5": 0.875,
             "recall@10": 0.95,
-            "mrr": 0.792
+            "mrr": 0.799
           },
           "answer": {
             "correct_rate": 0.575,
@@ -2019,10 +2020,10 @@
             "wrong_abstain_rate": 0.325
           },
           "latency_ms": {
-            "first_sentence_p50": 28.57,
-            "first_sentence_p95": 40.83,
-            "total_p50": 28.57,
-            "total_p95": 40.83
+            "first_sentence_p50": 18.16,
+            "first_sentence_p95": 26.77,
+            "total_p50": 18.16,
+            "total_p95": 26.77
           },
           "cost_per_100_usd": 0.0
         },
@@ -2048,10 +2049,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 18.04,
-            "first_sentence_p95": 33.08,
-            "total_p50": 18.04,
-            "total_p95": 33.08
+            "first_sentence_p50": 13.84,
+            "first_sentence_p95": 20.78,
+            "total_p50": 13.84,
+            "total_p95": 20.78
           },
           "cost_per_100_usd": 0.0
         }
@@ -2063,7 +2064,7 @@
         "retrieval": {
           "recall@5": 0.896,
           "recall@10": 0.97,
-          "mrr": 0.783
+          "mrr": 0.785
         },
         "answer": {
           "correct_rate": 0.415,
@@ -2078,23 +2079,23 @@
           "wrong_abstain_rate": 0.428
         },
         "latency_ms": {
-          "first_sentence_p50": 27.36,
-          "first_sentence_p95": 42.28,
-          "total_p50": 27.36,
-          "total_p95": 42.28
+          "first_sentence_p50": 16.37,
+          "first_sentence_p95": 25.0,
+          "total_p50": 16.37,
+          "total_p95": 25.0
         },
         "cost_per_100_usd": 0.0
       },
-      "seconds": 10.3
+      "seconds": 7.5
     },
     {
       "name": "no freshness",
       "config": "hybrid onnx:e5-small rerank=lexical rewrite=on",
       "threshold_from_dev": 0.3,
       "dev_sweep": {
-        "0.3": 0.729,
-        "0.35": 0.696,
-        "0.4": 0.657,
+        "0.3": 0.736,
+        "0.35": 0.703,
+        "0.4": 0.663,
         "0.45": 0.668,
         "0.5": 0.711,
         "0.55": 0.684,
@@ -2114,7 +2115,7 @@
         "retrieval": {
           "recall@5": 0.969,
           "recall@10": 0.978,
-          "mrr": 0.914
+          "mrr": 0.917
         },
         "answer": {
           "correct_rate": 0.556,
@@ -2129,10 +2130,10 @@
           "wrong_abstain_rate": 0.144
         },
         "latency_ms": {
-          "first_sentence_p50": 25.96,
-          "first_sentence_p95": 48.01,
-          "total_p50": 25.96,
-          "total_p95": 48.01
+          "first_sentence_p50": 23.92,
+          "first_sentence_p95": 37.09,
+          "total_p50": 23.92,
+          "total_p95": 37.09
         },
         "cost_per_100_usd": 0.0
       },
@@ -2159,10 +2160,10 @@
             "wrong_abstain_rate": 0.025
           },
           "latency_ms": {
-            "first_sentence_p50": 24.8,
-            "first_sentence_p95": 44.38,
-            "total_p50": 24.8,
-            "total_p95": 44.38
+            "first_sentence_p50": 23.71,
+            "first_sentence_p95": 33.97,
+            "total_p50": 23.71,
+            "total_p95": 33.97
           },
           "cost_per_100_usd": 0.0
         },
@@ -2173,7 +2174,7 @@
           "retrieval": {
             "recall@5": 0.975,
             "recall@10": 1.0,
-            "mrr": 0.863
+            "mrr": 0.874
           },
           "answer": {
             "correct_rate": 0.375,
@@ -2188,10 +2189,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 23.59,
-            "first_sentence_p95": 51.06,
-            "total_p50": 23.59,
-            "total_p95": 51.06
+            "first_sentence_p50": 22.56,
+            "first_sentence_p95": 40.46,
+            "total_p50": 22.56,
+            "total_p95": 40.46
           },
           "cost_per_100_usd": 0.0
         },
@@ -2217,10 +2218,10 @@
             "wrong_abstain_rate": 0.075
           },
           "latency_ms": {
-            "first_sentence_p50": 26.41,
-            "first_sentence_p95": 45.56,
-            "total_p50": 26.41,
-            "total_p95": 45.56
+            "first_sentence_p50": 24.91,
+            "first_sentence_p95": 34.43,
+            "total_p50": 24.91,
+            "total_p95": 34.43
           },
           "cost_per_100_usd": 0.0
         },
@@ -2246,10 +2247,10 @@
             "wrong_abstain_rate": 0.1
           },
           "latency_ms": {
-            "first_sentence_p50": 28.3,
-            "first_sentence_p95": 47.92,
-            "total_p50": 28.3,
-            "total_p95": 47.92
+            "first_sentence_p50": 23.96,
+            "first_sentence_p95": 37.68,
+            "total_p50": 23.96,
+            "total_p95": 37.68
           },
           "cost_per_100_usd": 0.0
         }
@@ -2277,10 +2278,10 @@
             "wrong_abstain_rate": 0.062
           },
           "latency_ms": {
-            "first_sentence_p50": 26.19,
-            "first_sentence_p95": 42.88,
-            "total_p50": 26.19,
-            "total_p95": 42.88
+            "first_sentence_p50": 27.75,
+            "first_sentence_p95": 35.36,
+            "total_p50": 27.75,
+            "total_p95": 35.36
           },
           "cost_per_100_usd": 0.0
         },
@@ -2306,10 +2307,10 @@
             "wrong_abstain_rate": 0.417
           },
           "latency_ms": {
-            "first_sentence_p50": 23.4,
-            "first_sentence_p95": 31.05,
-            "total_p50": 23.4,
-            "total_p95": 31.05
+            "first_sentence_p50": 20.65,
+            "first_sentence_p95": 27.74,
+            "total_p50": 20.65,
+            "total_p95": 27.74
           },
           "cost_per_100_usd": 0.0
         },
@@ -2335,10 +2336,10 @@
             "wrong_abstain_rate": 0.167
           },
           "latency_ms": {
-            "first_sentence_p50": 25.24,
-            "first_sentence_p95": 42.27,
-            "total_p50": 25.24,
-            "total_p95": 42.27
+            "first_sentence_p50": 24.07,
+            "first_sentence_p95": 33.01,
+            "total_p50": 24.07,
+            "total_p95": 33.01
           },
           "cost_per_100_usd": 0.0
         },
@@ -2364,10 +2365,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 27.15,
-            "first_sentence_p95": 62.05,
-            "total_p50": 27.15,
-            "total_p95": 62.05
+            "first_sentence_p50": 25.1,
+            "first_sentence_p95": 33.0,
+            "total_p50": 25.1,
+            "total_p95": 33.0
           },
           "cost_per_100_usd": 0.0
         },
@@ -2393,10 +2394,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 32.67,
-            "first_sentence_p95": 49.12,
-            "total_p50": 32.67,
-            "total_p95": 49.12
+            "first_sentence_p50": 33.83,
+            "first_sentence_p95": 54.99,
+            "total_p50": 33.83,
+            "total_p95": 54.99
           },
           "cost_per_100_usd": 0.0
         },
@@ -2407,7 +2408,7 @@
           "retrieval": {
             "recall@5": 0.963,
             "recall@10": 0.963,
-            "mrr": 0.885
+            "mrr": 0.89
           },
           "answer": {
             "correct_rate": 0.75,
@@ -2422,10 +2423,10 @@
             "wrong_abstain_rate": 0.087
           },
           "latency_ms": {
-            "first_sentence_p50": 32.46,
-            "first_sentence_p95": 47.08,
-            "total_p50": 32.46,
-            "total_p95": 47.08
+            "first_sentence_p50": 26.02,
+            "first_sentence_p95": 39.0,
+            "total_p50": 26.02,
+            "total_p95": 39.0
           },
           "cost_per_100_usd": 0.0
         },
@@ -2451,10 +2452,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 16.07,
-            "first_sentence_p95": 26.53,
-            "total_p50": 16.07,
-            "total_p95": 26.53
+            "first_sentence_p50": 17.07,
+            "first_sentence_p95": 26.58,
+            "total_p50": 17.07,
+            "total_p95": 26.58
           },
           "cost_per_100_usd": 0.0
         }
@@ -2466,14 +2467,14 @@
         "retrieval": {
           "recall@5": 0.97,
           "recall@10": 0.985,
-          "mrr": 0.909
+          "mrr": 0.913
         },
         "answer": {
-          "correct_rate": 0.589,
-          "correct_when_answered": 0.692,
+          "correct_rate": 0.593,
+          "correct_when_answered": 0.697,
           "faithfulness": 1.0,
-          "citation_precision": 0.811,
-          "citation_recall": 0.792,
+          "citation_precision": 0.813,
+          "citation_recall": 0.794,
           "current_rule_accuracy": 0.75
         },
         "abstention": {
@@ -2481,14 +2482,14 @@
           "wrong_abstain_rate": 0.148
         },
         "latency_ms": {
-          "first_sentence_p50": 24.16,
-          "first_sentence_p95": 42.78,
-          "total_p50": 24.16,
-          "total_p95": 42.78
+          "first_sentence_p50": 23.54,
+          "first_sentence_p95": 38.07,
+          "total_p50": 23.54,
+          "total_p95": 38.07
         },
         "cost_per_100_usd": 0.0
       },
-      "seconds": 13.3
+      "seconds": 12.9
     },
     {
       "name": "cross-encoder reranker",
@@ -2496,8 +2497,8 @@
       "threshold_from_dev": 0.3,
       "dev_sweep": {
         "0.3": 0.723,
-        "0.35": 0.69,
-        "0.4": 0.657,
+        "0.35": 0.696,
+        "0.4": 0.663,
         "0.45": 0.668,
         "0.5": 0.711,
         "0.55": 0.691,
@@ -2517,13 +2518,13 @@
         "retrieval": {
           "recall@5": 0.975,
           "recall@10": 0.988,
-          "mrr": 0.922
+          "mrr": 0.925
         },
         "answer": {
           "correct_rate": 0.594,
           "correct_when_answered": 0.709,
           "faithfulness": 1.0,
-          "citation_precision": 0.837,
+          "citation_precision": 0.841,
           "citation_recall": 0.869,
           "current_rule_accuracy": 0.938
         },
@@ -2532,10 +2533,10 @@
           "wrong_abstain_rate": 0.163
         },
         "latency_ms": {
-          "first_sentence_p50": 1184.74,
-          "first_sentence_p95": 2521.1,
-          "total_p50": 1184.74,
-          "total_p95": 2521.1
+          "first_sentence_p50": 1114.85,
+          "first_sentence_p95": 2718.69,
+          "total_p50": 1114.85,
+          "total_p95": 2718.69
         },
         "cost_per_100_usd": 0.0
       },
@@ -2553,7 +2554,7 @@
             "correct_rate": 0.65,
             "correct_when_answered": 0.667,
             "faithfulness": 1.0,
-            "citation_precision": 0.846,
+            "citation_precision": 0.859,
             "citation_recall": 0.897,
             "current_rule_accuracy": 1.0
           },
@@ -2562,10 +2563,10 @@
             "wrong_abstain_rate": 0.025
           },
           "latency_ms": {
-            "first_sentence_p50": 1130.44,
-            "first_sentence_p95": 2994.7,
-            "total_p50": 1130.44,
-            "total_p95": 2994.7
+            "first_sentence_p50": 1105.31,
+            "first_sentence_p95": 2522.47,
+            "total_p50": 1105.31,
+            "total_p95": 2522.47
           },
           "cost_per_100_usd": 0.0
         },
@@ -2591,10 +2592,10 @@
             "wrong_abstain_rate": 0.4
           },
           "latency_ms": {
-            "first_sentence_p50": 1217.47,
-            "first_sentence_p95": 2403.19,
-            "total_p50": 1217.47,
-            "total_p95": 2403.19
+            "first_sentence_p50": 1163.06,
+            "first_sentence_p95": 2412.2,
+            "total_p50": 1163.06,
+            "total_p95": 2412.2
           },
           "cost_per_100_usd": 0.0
         },
@@ -2605,7 +2606,7 @@
           "retrieval": {
             "recall@5": 0.925,
             "recall@10": 0.95,
-            "mrr": 0.857
+            "mrr": 0.868
           },
           "answer": {
             "correct_rate": 0.625,
@@ -2620,10 +2621,10 @@
             "wrong_abstain_rate": 0.1
           },
           "latency_ms": {
-            "first_sentence_p50": 1227.47,
-            "first_sentence_p95": 2632.83,
-            "total_p50": 1227.47,
-            "total_p95": 2632.83
+            "first_sentence_p50": 1068.84,
+            "first_sentence_p95": 2951.01,
+            "total_p50": 1068.84,
+            "total_p95": 2951.01
           },
           "cost_per_100_usd": 0.0
         },
@@ -2649,10 +2650,10 @@
             "wrong_abstain_rate": 0.125
           },
           "latency_ms": {
-            "first_sentence_p50": 1100.03,
-            "first_sentence_p95": 2415.77,
-            "total_p50": 1100.03,
-            "total_p95": 2415.77
+            "first_sentence_p50": 1133.4,
+            "first_sentence_p95": 2862.62,
+            "total_p50": 1133.4,
+            "total_p95": 2862.62
           },
           "cost_per_100_usd": 0.0
         }
@@ -2680,10 +2681,10 @@
             "wrong_abstain_rate": 0.062
           },
           "latency_ms": {
-            "first_sentence_p50": 1199.18,
-            "first_sentence_p95": 2250.7,
-            "total_p50": 1199.18,
-            "total_p95": 2250.7
+            "first_sentence_p50": 1758.04,
+            "first_sentence_p95": 3493.53,
+            "total_p50": 1758.04,
+            "total_p95": 3493.53
           },
           "cost_per_100_usd": 0.0
         },
@@ -2709,10 +2710,10 @@
             "wrong_abstain_rate": 0.5
           },
           "latency_ms": {
-            "first_sentence_p50": 1005.51,
-            "first_sentence_p95": 1327.3,
-            "total_p50": 1005.51,
-            "total_p95": 1327.3
+            "first_sentence_p50": 1022.04,
+            "first_sentence_p95": 1276.81,
+            "total_p50": 1022.04,
+            "total_p95": 1276.81
           },
           "cost_per_100_usd": 0.0
         },
@@ -2738,10 +2739,10 @@
             "wrong_abstain_rate": 0.167
           },
           "latency_ms": {
-            "first_sentence_p50": 1685.16,
-            "first_sentence_p95": 2563.38,
-            "total_p50": 1685.16,
-            "total_p95": 2563.38
+            "first_sentence_p50": 1149.21,
+            "first_sentence_p95": 2523.99,
+            "total_p50": 1149.21,
+            "total_p95": 2523.99
           },
           "cost_per_100_usd": 0.0
         },
@@ -2767,10 +2768,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 1198.16,
-            "first_sentence_p95": 2118.38,
-            "total_p50": 1198.16,
-            "total_p95": 2118.38
+            "first_sentence_p50": 1232.9,
+            "first_sentence_p95": 2411.64,
+            "total_p50": 1232.9,
+            "total_p95": 2411.64
           },
           "cost_per_100_usd": 0.0
         },
@@ -2796,10 +2797,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 1459.24,
-            "first_sentence_p95": 2893.67,
-            "total_p50": 1459.24,
-            "total_p95": 2893.67
+            "first_sentence_p50": 1310.04,
+            "first_sentence_p95": 3604.69,
+            "total_p50": 1310.04,
+            "total_p95": 3604.69
           },
           "cost_per_100_usd": 0.0
         },
@@ -2810,13 +2811,13 @@
           "retrieval": {
             "recall@5": 0.963,
             "recall@10": 0.975,
-            "mrr": 0.916
+            "mrr": 0.921
           },
           "answer": {
             "correct_rate": 0.787,
             "correct_when_answered": 0.887,
             "faithfulness": 1.0,
-            "citation_precision": 0.878,
+            "citation_precision": 0.885,
             "citation_recall": 0.944,
             "current_rule_accuracy": null
           },
@@ -2825,10 +2826,10 @@
             "wrong_abstain_rate": 0.113
           },
           "latency_ms": {
-            "first_sentence_p50": 1392.79,
-            "first_sentence_p95": 2609.81,
-            "total_p50": 1392.79,
-            "total_p95": 2609.81
+            "first_sentence_p50": 1232.75,
+            "first_sentence_p95": 2462.8,
+            "total_p50": 1232.75,
+            "total_p95": 2462.8
           },
           "cost_per_100_usd": 0.0
         },
@@ -2854,10 +2855,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 1012.72,
-            "first_sentence_p95": 1204.51,
-            "total_p50": 1012.72,
-            "total_p95": 1204.51
+            "first_sentence_p50": 972.08,
+            "first_sentence_p95": 1060.51,
+            "total_p50": 972.08,
+            "total_p95": 1060.51
           },
           "cost_per_100_usd": 0.0
         }
@@ -2867,15 +2868,15 @@
         "answerable": 236,
         "unanswerable": 72,
         "retrieval": {
-          "recall@5": 0.977,
+          "recall@5": 0.975,
           "recall@10": 0.992,
-          "mrr": 0.906
+          "mrr": 0.909
         },
         "answer": {
           "correct_rate": 0.61,
           "correct_when_answered": 0.727,
           "faithfulness": 1.0,
-          "citation_precision": 0.812,
+          "citation_precision": 0.815,
           "citation_recall": 0.854,
           "current_rule_accuracy": 0.958
         },
@@ -2884,14 +2885,14 @@
           "wrong_abstain_rate": 0.161
         },
         "latency_ms": {
-          "first_sentence_p50": 1190.6,
-          "first_sentence_p95": 2469.68,
-          "total_p50": 1190.6,
-          "total_p95": 2469.68
+          "first_sentence_p50": 1162.12,
+          "first_sentence_p95": 2644.67,
+          "total_p50": 1162.12,
+          "total_p95": 2644.67
         },
         "cost_per_100_usd": 0.0
       },
-      "seconds": 443.7
+      "seconds": 461.9
     },
     {
       "name": "embedder hashing",
@@ -2935,10 +2936,10 @@
           "wrong_abstain_rate": 0.144
         },
         "latency_ms": {
-          "first_sentence_p50": 13.81,
-          "first_sentence_p95": 22.83,
-          "total_p50": 13.81,
-          "total_p95": 22.83
+          "first_sentence_p50": 17.6,
+          "first_sentence_p95": 28.61,
+          "total_p50": 17.6,
+          "total_p95": 28.61
         },
         "cost_per_100_usd": 0.0
       },
@@ -2965,10 +2966,10 @@
             "wrong_abstain_rate": 0.025
           },
           "latency_ms": {
-            "first_sentence_p50": 14.13,
-            "first_sentence_p95": 22.62,
-            "total_p50": 14.13,
-            "total_p95": 22.62
+            "first_sentence_p50": 18.71,
+            "first_sentence_p95": 29.1,
+            "total_p50": 18.71,
+            "total_p95": 29.1
           },
           "cost_per_100_usd": 0.0
         },
@@ -2994,10 +2995,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 12.97,
-            "first_sentence_p95": 22.53,
-            "total_p50": 12.97,
-            "total_p95": 22.53
+            "first_sentence_p50": 15.82,
+            "first_sentence_p95": 27.11,
+            "total_p50": 15.82,
+            "total_p95": 27.11
           },
           "cost_per_100_usd": 0.0
         },
@@ -3023,10 +3024,10 @@
             "wrong_abstain_rate": 0.075
           },
           "latency_ms": {
-            "first_sentence_p50": 13.68,
-            "first_sentence_p95": 21.32,
-            "total_p50": 13.68,
-            "total_p95": 21.32
+            "first_sentence_p50": 17.24,
+            "first_sentence_p95": 27.3,
+            "total_p50": 17.24,
+            "total_p95": 27.3
           },
           "cost_per_100_usd": 0.0
         },
@@ -3052,10 +3053,10 @@
             "wrong_abstain_rate": 0.1
           },
           "latency_ms": {
-            "first_sentence_p50": 14.48,
-            "first_sentence_p95": 23.93,
-            "total_p50": 14.48,
-            "total_p95": 23.93
+            "first_sentence_p50": 18.25,
+            "first_sentence_p95": 26.78,
+            "total_p50": 18.25,
+            "total_p95": 26.78
           },
           "cost_per_100_usd": 0.0
         }
@@ -3083,10 +3084,10 @@
             "wrong_abstain_rate": 0.062
           },
           "latency_ms": {
-            "first_sentence_p50": 15.88,
-            "first_sentence_p95": 24.24,
-            "total_p50": 15.88,
-            "total_p95": 24.24
+            "first_sentence_p50": 21.86,
+            "first_sentence_p95": 25.98,
+            "total_p50": 21.86,
+            "total_p95": 25.98
           },
           "cost_per_100_usd": 0.0
         },
@@ -3112,10 +3113,10 @@
             "wrong_abstain_rate": 0.417
           },
           "latency_ms": {
-            "first_sentence_p50": 11.99,
-            "first_sentence_p95": 22.5,
-            "total_p50": 11.99,
-            "total_p95": 22.5
+            "first_sentence_p50": 14.6,
+            "first_sentence_p95": 24.66,
+            "total_p50": 14.6,
+            "total_p95": 24.66
           },
           "cost_per_100_usd": 0.0
         },
@@ -3141,10 +3142,10 @@
             "wrong_abstain_rate": 0.167
           },
           "latency_ms": {
-            "first_sentence_p50": 12.8,
-            "first_sentence_p95": 19.42,
-            "total_p50": 12.8,
-            "total_p95": 19.42
+            "first_sentence_p50": 17.02,
+            "first_sentence_p95": 26.43,
+            "total_p50": 17.02,
+            "total_p95": 26.43
           },
           "cost_per_100_usd": 0.0
         },
@@ -3170,10 +3171,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 14.33,
-            "first_sentence_p95": 23.39,
-            "total_p50": 14.33,
-            "total_p95": 23.39
+            "first_sentence_p50": 19.5,
+            "first_sentence_p95": 29.08,
+            "total_p50": 19.5,
+            "total_p95": 29.08
           },
           "cost_per_100_usd": 0.0
         },
@@ -3199,10 +3200,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 17.94,
-            "first_sentence_p95": 29.34,
-            "total_p50": 17.94,
-            "total_p95": 29.34
+            "first_sentence_p50": 23.59,
+            "first_sentence_p95": 32.99,
+            "total_p50": 23.59,
+            "total_p95": 32.99
           },
           "cost_per_100_usd": 0.0
         },
@@ -3228,10 +3229,10 @@
             "wrong_abstain_rate": 0.087
           },
           "latency_ms": {
-            "first_sentence_p50": 14.85,
-            "first_sentence_p95": 22.54,
-            "total_p50": 14.85,
-            "total_p95": 22.54
+            "first_sentence_p50": 19.11,
+            "first_sentence_p95": 32.1,
+            "total_p50": 19.11,
+            "total_p95": 32.1
           },
           "cost_per_100_usd": 0.0
         },
@@ -3257,10 +3258,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 8.27,
-            "first_sentence_p95": 16.45,
-            "total_p50": 8.27,
-            "total_p95": 16.45
+            "first_sentence_p50": 11.05,
+            "first_sentence_p95": 20.11,
+            "total_p50": 11.05,
+            "total_p95": 20.11
           },
           "cost_per_100_usd": 0.0
         }
@@ -3287,14 +3288,14 @@
           "wrong_abstain_rate": 0.148
         },
         "latency_ms": {
-          "first_sentence_p50": 14.53,
-          "first_sentence_p95": 25.95,
-          "total_p50": 14.53,
-          "total_p95": 25.95
+          "first_sentence_p50": 17.74,
+          "first_sentence_p95": 31.05,
+          "total_p50": 17.74,
+          "total_p95": 31.05
         },
         "cost_per_100_usd": 0.0
       },
-      "seconds": 9.4
+      "seconds": 11.2
     },
     {
       "name": "vector only, embedder hashing",
@@ -3338,10 +3339,10 @@
           "wrong_abstain_rate": 0.144
         },
         "latency_ms": {
-          "first_sentence_p50": 16.07,
-          "first_sentence_p95": 32.4,
-          "total_p50": 16.07,
-          "total_p95": 32.4
+          "first_sentence_p50": 16.65,
+          "first_sentence_p95": 27.97,
+          "total_p50": 16.65,
+          "total_p95": 27.97
         },
         "cost_per_100_usd": 0.0
       },
@@ -3368,10 +3369,10 @@
             "wrong_abstain_rate": 0.025
           },
           "latency_ms": {
-            "first_sentence_p50": 16.53,
-            "first_sentence_p95": 30.75,
-            "total_p50": 16.53,
-            "total_p95": 30.75
+            "first_sentence_p50": 17.7,
+            "first_sentence_p95": 25.06,
+            "total_p50": 17.7,
+            "total_p95": 25.06
           },
           "cost_per_100_usd": 0.0
         },
@@ -3397,10 +3398,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 11.63,
-            "first_sentence_p95": 31.17,
-            "total_p50": 11.63,
-            "total_p95": 31.17
+            "first_sentence_p50": 14.55,
+            "first_sentence_p95": 28.52,
+            "total_p50": 14.55,
+            "total_p95": 28.52
           },
           "cost_per_100_usd": 0.0
         },
@@ -3426,10 +3427,10 @@
             "wrong_abstain_rate": 0.075
           },
           "latency_ms": {
-            "first_sentence_p50": 16.01,
-            "first_sentence_p95": 30.94,
-            "total_p50": 16.01,
-            "total_p95": 30.94
+            "first_sentence_p50": 16.51,
+            "first_sentence_p95": 30.74,
+            "total_p50": 16.51,
+            "total_p95": 30.74
           },
           "cost_per_100_usd": 0.0
         },
@@ -3455,10 +3456,10 @@
             "wrong_abstain_rate": 0.1
           },
           "latency_ms": {
-            "first_sentence_p50": 17.18,
-            "first_sentence_p95": 31.66,
-            "total_p50": 17.18,
-            "total_p95": 31.66
+            "first_sentence_p50": 16.67,
+            "first_sentence_p95": 27.35,
+            "total_p50": 16.67,
+            "total_p95": 27.35
           },
           "cost_per_100_usd": 0.0
         }
@@ -3486,10 +3487,10 @@
             "wrong_abstain_rate": 0.062
           },
           "latency_ms": {
-            "first_sentence_p50": 16.66,
-            "first_sentence_p95": 29.31,
-            "total_p50": 16.66,
-            "total_p95": 29.31
+            "first_sentence_p50": 21.48,
+            "first_sentence_p95": 29.6,
+            "total_p50": 21.48,
+            "total_p95": 29.6
           },
           "cost_per_100_usd": 0.0
         },
@@ -3515,10 +3516,10 @@
             "wrong_abstain_rate": 0.417
           },
           "latency_ms": {
-            "first_sentence_p50": 13.89,
-            "first_sentence_p95": 24.74,
-            "total_p50": 13.89,
-            "total_p95": 24.74
+            "first_sentence_p50": 13.11,
+            "first_sentence_p95": 25.43,
+            "total_p50": 13.11,
+            "total_p95": 25.43
           },
           "cost_per_100_usd": 0.0
         },
@@ -3544,10 +3545,10 @@
             "wrong_abstain_rate": 0.167
           },
           "latency_ms": {
-            "first_sentence_p50": 15.94,
-            "first_sentence_p95": 31.71,
-            "total_p50": 15.94,
-            "total_p95": 31.71
+            "first_sentence_p50": 16.68,
+            "first_sentence_p95": 28.44,
+            "total_p50": 16.68,
+            "total_p95": 28.44
           },
           "cost_per_100_usd": 0.0
         },
@@ -3573,10 +3574,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 15.71,
-            "first_sentence_p95": 31.73,
-            "total_p50": 15.71,
-            "total_p95": 31.73
+            "first_sentence_p50": 17.29,
+            "first_sentence_p95": 28.68,
+            "total_p50": 17.29,
+            "total_p95": 28.68
           },
           "cost_per_100_usd": 0.0
         },
@@ -3602,10 +3603,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 20.53,
-            "first_sentence_p95": 35.13,
-            "total_p50": 20.53,
-            "total_p95": 35.13
+            "first_sentence_p50": 22.25,
+            "first_sentence_p95": 33.09,
+            "total_p50": 22.25,
+            "total_p95": 33.09
           },
           "cost_per_100_usd": 0.0
         },
@@ -3631,10 +3632,10 @@
             "wrong_abstain_rate": 0.087
           },
           "latency_ms": {
-            "first_sentence_p50": 17.41,
-            "first_sentence_p95": 32.34,
-            "total_p50": 17.41,
-            "total_p95": 32.34
+            "first_sentence_p50": 18.36,
+            "first_sentence_p95": 25.92,
+            "total_p50": 18.36,
+            "total_p95": 25.92
           },
           "cost_per_100_usd": 0.0
         },
@@ -3660,10 +3661,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 9.54,
-            "first_sentence_p95": 19.67,
-            "total_p50": 9.54,
-            "total_p95": 19.67
+            "first_sentence_p50": 9.86,
+            "first_sentence_p95": 18.89,
+            "total_p50": 9.86,
+            "total_p95": 18.89
           },
           "cost_per_100_usd": 0.0
         }
@@ -3690,14 +3691,14 @@
           "wrong_abstain_rate": 0.153
         },
         "latency_ms": {
-          "first_sentence_p50": 15.75,
-          "first_sentence_p95": 37.85,
-          "total_p50": 15.75,
-          "total_p95": 37.85
+          "first_sentence_p50": 17.49,
+          "first_sentence_p95": 35.55,
+          "total_p50": 17.49,
+          "total_p95": 35.55
         },
         "cost_per_100_usd": 0.0
       },
-      "seconds": 11.3
+      "seconds": 11.7
     },
     {
       "name": "embedder onnx:minilm-l12",
@@ -3705,7 +3706,7 @@
       "threshold_from_dev": 0.3,
       "dev_sweep": {
         "0.3": 0.716,
-        "0.35": 0.696,
+        "0.35": 0.703,
         "0.4": 0.663,
         "0.45": 0.668,
         "0.5": 0.711,
@@ -3726,7 +3727,7 @@
         "retrieval": {
           "recall@5": 0.953,
           "recall@10": 0.966,
-          "mrr": 0.889
+          "mrr": 0.885
         },
         "answer": {
           "correct_rate": 0.575,
@@ -3741,10 +3742,10 @@
           "wrong_abstain_rate": 0.144
         },
         "latency_ms": {
-          "first_sentence_p50": 29.01,
-          "first_sentence_p95": 55.65,
-          "total_p50": 29.01,
-          "total_p95": 55.65
+          "first_sentence_p50": 29.44,
+          "first_sentence_p95": 49.38,
+          "total_p50": 29.44,
+          "total_p95": 49.38
         },
         "cost_per_100_usd": 0.0
       },
@@ -3756,7 +3757,7 @@
           "retrieval": {
             "recall@5": 0.988,
             "recall@10": 0.988,
-            "mrr": 0.95
+            "mrr": 0.938
           },
           "answer": {
             "correct_rate": 0.675,
@@ -3771,10 +3772,10 @@
             "wrong_abstain_rate": 0.025
           },
           "latency_ms": {
-            "first_sentence_p50": 27.58,
-            "first_sentence_p95": 53.49,
-            "total_p50": 27.58,
-            "total_p95": 53.49
+            "first_sentence_p50": 28.46,
+            "first_sentence_p95": 47.67,
+            "total_p50": 28.46,
+            "total_p95": 47.67
           },
           "cost_per_100_usd": 0.0
         },
@@ -3800,10 +3801,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 29.27,
-            "first_sentence_p95": 52.84,
-            "total_p50": 29.27,
-            "total_p95": 52.84
+            "first_sentence_p50": 29.51,
+            "first_sentence_p95": 49.98,
+            "total_p50": 29.51,
+            "total_p95": 49.98
           },
           "cost_per_100_usd": 0.0
         },
@@ -3829,10 +3830,10 @@
             "wrong_abstain_rate": 0.075
           },
           "latency_ms": {
-            "first_sentence_p50": 30.02,
-            "first_sentence_p95": 64.66,
-            "total_p50": 30.02,
-            "total_p95": 64.66
+            "first_sentence_p50": 30.12,
+            "first_sentence_p95": 49.37,
+            "total_p50": 30.12,
+            "total_p95": 49.37
           },
           "cost_per_100_usd": 0.0
         },
@@ -3858,10 +3859,10 @@
             "wrong_abstain_rate": 0.1
           },
           "latency_ms": {
-            "first_sentence_p50": 28.17,
-            "first_sentence_p95": 53.95,
-            "total_p50": 28.17,
-            "total_p95": 53.95
+            "first_sentence_p50": 30.57,
+            "first_sentence_p95": 45.73,
+            "total_p50": 30.57,
+            "total_p95": 45.73
           },
           "cost_per_100_usd": 0.0
         }
@@ -3889,10 +3890,10 @@
             "wrong_abstain_rate": 0.062
           },
           "latency_ms": {
-            "first_sentence_p50": 30.05,
-            "first_sentence_p95": 47.79,
-            "total_p50": 30.05,
-            "total_p95": 47.79
+            "first_sentence_p50": 44.66,
+            "first_sentence_p95": 62.88,
+            "total_p50": 44.66,
+            "total_p95": 62.88
           },
           "cost_per_100_usd": 0.0
         },
@@ -3918,10 +3919,10 @@
             "wrong_abstain_rate": 0.417
           },
           "latency_ms": {
-            "first_sentence_p50": 20.97,
-            "first_sentence_p95": 33.14,
-            "total_p50": 20.97,
-            "total_p95": 33.14
+            "first_sentence_p50": 23.75,
+            "first_sentence_p95": 35.13,
+            "total_p50": 23.75,
+            "total_p95": 35.13
           },
           "cost_per_100_usd": 0.0
         },
@@ -3947,10 +3948,10 @@
             "wrong_abstain_rate": 0.167
           },
           "latency_ms": {
-            "first_sentence_p50": 29.94,
-            "first_sentence_p95": 49.93,
-            "total_p50": 29.94,
-            "total_p95": 49.93
+            "first_sentence_p50": 33.15,
+            "first_sentence_p95": 43.27,
+            "total_p50": 33.15,
+            "total_p95": 43.27
           },
           "cost_per_100_usd": 0.0
         },
@@ -3976,10 +3977,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 25.64,
-            "first_sentence_p95": 39.35,
-            "total_p50": 25.64,
-            "total_p95": 39.35
+            "first_sentence_p50": 30.14,
+            "first_sentence_p95": 49.55,
+            "total_p50": 30.14,
+            "total_p95": 49.55
           },
           "cost_per_100_usd": 0.0
         },
@@ -4005,10 +4006,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 28.83,
-            "first_sentence_p95": 47.58,
-            "total_p50": 28.83,
-            "total_p95": 47.58
+            "first_sentence_p50": 32.01,
+            "first_sentence_p95": 48.72,
+            "total_p50": 32.01,
+            "total_p95": 48.72
           },
           "cost_per_100_usd": 0.0
         },
@@ -4019,7 +4020,7 @@
           "retrieval": {
             "recall@5": 0.925,
             "recall@10": 0.938,
-            "mrr": 0.861
+            "mrr": 0.854
           },
           "answer": {
             "correct_rate": 0.75,
@@ -4034,10 +4035,10 @@
             "wrong_abstain_rate": 0.087
           },
           "latency_ms": {
-            "first_sentence_p50": 40.4,
-            "first_sentence_p95": 62.36,
-            "total_p50": 40.4,
-            "total_p95": 62.36
+            "first_sentence_p50": 31.16,
+            "first_sentence_p95": 45.04,
+            "total_p50": 31.16,
+            "total_p95": 45.04
           },
           "cost_per_100_usd": 0.0
         },
@@ -4063,10 +4064,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 18.8,
-            "first_sentence_p95": 28.68,
-            "total_p50": 18.8,
-            "total_p95": 28.68
+            "first_sentence_p50": 22.14,
+            "first_sentence_p95": 36.29,
+            "total_p50": 22.14,
+            "total_p95": 36.29
           },
           "cost_per_100_usd": 0.0
         }
@@ -4078,13 +4079,13 @@
         "retrieval": {
           "recall@5": 0.958,
           "recall@10": 0.977,
-          "mrr": 0.869
+          "mrr": 0.866
         },
         "answer": {
           "correct_rate": 0.593,
           "correct_when_answered": 0.697,
           "faithfulness": 1.0,
-          "citation_precision": 0.783,
+          "citation_precision": 0.779,
           "citation_recall": 0.826,
           "current_rule_accuracy": 0.958
         },
@@ -4093,14 +4094,14 @@
           "wrong_abstain_rate": 0.148
         },
         "latency_ms": {
-          "first_sentence_p50": 27.75,
-          "first_sentence_p95": 49.49,
-          "total_p50": 27.75,
-          "total_p95": 49.49
+          "first_sentence_p50": 30.99,
+          "first_sentence_p95": 54.45,
+          "total_p50": 30.99,
+          "total_p95": 54.45
         },
         "cost_per_100_usd": 0.0
       },
-      "seconds": 16.8
+      "seconds": 16.3
     },
     {
       "name": "vector only, embedder onnx:minilm-l12",
@@ -4133,21 +4134,21 @@
         },
         "answer": {
           "correct_rate": 0.569,
-          "correct_when_answered": 0.674,
+          "correct_when_answered": 0.679,
           "faithfulness": 1.0,
-          "citation_precision": 0.817,
-          "citation_recall": 0.852,
+          "citation_precision": 0.816,
+          "citation_recall": 0.854,
           "current_rule_accuracy": 0.938
         },
         "abstention": {
           "correct_abstain_rate": 0.615,
-          "wrong_abstain_rate": 0.156
+          "wrong_abstain_rate": 0.163
         },
         "latency_ms": {
-          "first_sentence_p50": 21.27,
-          "first_sentence_p95": 37.86,
-          "total_p50": 21.27,
-          "total_p95": 37.86
+          "first_sentence_p50": 28.99,
+          "first_sentence_p95": 49.72,
+          "total_p50": 28.99,
+          "total_p95": 49.72
         },
         "cost_per_100_usd": 0.0
       },
@@ -4174,10 +4175,10 @@
             "wrong_abstain_rate": 0.05
           },
           "latency_ms": {
-            "first_sentence_p50": 20.32,
-            "first_sentence_p95": 31.68,
-            "total_p50": 20.32,
-            "total_p95": 31.68
+            "first_sentence_p50": 26.54,
+            "first_sentence_p95": 42.7,
+            "total_p50": 26.54,
+            "total_p95": 42.7
           },
           "cost_per_100_usd": 0.0
         },
@@ -4203,10 +4204,10 @@
             "wrong_abstain_rate": 0.4
           },
           "latency_ms": {
-            "first_sentence_p50": 21.67,
-            "first_sentence_p95": 40.21,
-            "total_p50": 21.67,
-            "total_p95": 40.21
+            "first_sentence_p50": 28.75,
+            "first_sentence_p95": 53.45,
+            "total_p50": 28.75,
+            "total_p95": 53.45
           },
           "cost_per_100_usd": 0.0
         },
@@ -4221,21 +4222,21 @@
           },
           "answer": {
             "correct_rate": 0.6,
-            "correct_when_answered": 0.649,
+            "correct_when_answered": 0.667,
             "faithfulness": 1.0,
-            "citation_precision": 0.824,
-            "citation_recall": 0.811,
+            "citation_precision": 0.819,
+            "citation_recall": 0.819,
             "current_rule_accuracy": 1.0
           },
           "abstention": {
             "correct_abstain_rate": 0.692,
-            "wrong_abstain_rate": 0.075
+            "wrong_abstain_rate": 0.1
           },
           "latency_ms": {
-            "first_sentence_p50": 21.41,
-            "first_sentence_p95": 40.96,
-            "total_p50": 21.41,
-            "total_p95": 40.96
+            "first_sentence_p50": 31.23,
+            "first_sentence_p95": 51.24,
+            "total_p50": 31.23,
+            "total_p95": 51.24
           },
           "cost_per_100_usd": 0.0
         },
@@ -4261,10 +4262,10 @@
             "wrong_abstain_rate": 0.1
           },
           "latency_ms": {
-            "first_sentence_p50": 21.8,
-            "first_sentence_p95": 36.34,
-            "total_p50": 21.8,
-            "total_p95": 36.34
+            "first_sentence_p50": 30.2,
+            "first_sentence_p95": 51.29,
+            "total_p50": 30.2,
+            "total_p95": 51.29
           },
           "cost_per_100_usd": 0.0
         }
@@ -4292,10 +4293,10 @@
             "wrong_abstain_rate": 0.062
           },
           "latency_ms": {
-            "first_sentence_p50": 24.67,
-            "first_sentence_p95": 38.04,
-            "total_p50": 24.67,
-            "total_p95": 38.04
+            "first_sentence_p50": 33.37,
+            "first_sentence_p95": 38.84,
+            "total_p50": 33.37,
+            "total_p95": 38.84
           },
           "cost_per_100_usd": 0.0
         },
@@ -4312,19 +4313,19 @@
             "correct_rate": 0.0,
             "correct_when_answered": 0.0,
             "faithfulness": 1.0,
-            "citation_precision": 0.905,
-            "citation_recall": 0.714,
+            "citation_precision": 0.889,
+            "citation_recall": 0.75,
             "current_rule_accuracy": null
           },
           "abstention": {
             "correct_abstain_rate": 0.0,
-            "wrong_abstain_rate": 0.417
+            "wrong_abstain_rate": 0.5
           },
           "latency_ms": {
-            "first_sentence_p50": 18.54,
-            "first_sentence_p95": 24.16,
-            "total_p50": 18.54,
-            "total_p95": 24.16
+            "first_sentence_p50": 31.95,
+            "first_sentence_p95": 50.66,
+            "total_p50": 31.95,
+            "total_p95": 50.66
           },
           "cost_per_100_usd": 0.0
         },
@@ -4350,10 +4351,10 @@
             "wrong_abstain_rate": 0.167
           },
           "latency_ms": {
-            "first_sentence_p50": 17.76,
-            "first_sentence_p95": 63.49,
-            "total_p50": 17.76,
-            "total_p95": 63.49
+            "first_sentence_p50": 25.82,
+            "first_sentence_p95": 51.2,
+            "total_p50": 25.82,
+            "total_p95": 51.2
           },
           "cost_per_100_usd": 0.0
         },
@@ -4379,10 +4380,10 @@
             "wrong_abstain_rate": 0.375
           },
           "latency_ms": {
-            "first_sentence_p50": 25.29,
-            "first_sentence_p95": 31.54,
-            "total_p50": 25.29,
-            "total_p95": 31.54
+            "first_sentence_p50": 35.58,
+            "first_sentence_p95": 45.15,
+            "total_p50": 35.58,
+            "total_p95": 45.15
           },
           "cost_per_100_usd": 0.0
         },
@@ -4408,10 +4409,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 24.02,
-            "first_sentence_p95": 37.42,
-            "total_p50": 24.02,
-            "total_p95": 37.42
+            "first_sentence_p50": 45.17,
+            "first_sentence_p95": 58.31,
+            "total_p50": 45.17,
+            "total_p95": 58.31
           },
           "cost_per_100_usd": 0.0
         },
@@ -4437,10 +4438,10 @@
             "wrong_abstain_rate": 0.113
           },
           "latency_ms": {
-            "first_sentence_p50": 22.53,
-            "first_sentence_p95": 37.85,
-            "total_p50": 22.53,
-            "total_p95": 37.85
+            "first_sentence_p50": 31.38,
+            "first_sentence_p95": 47.78,
+            "total_p50": 31.38,
+            "total_p95": 47.78
           },
           "cost_per_100_usd": 0.0
         },
@@ -4466,10 +4467,10 @@
             "wrong_abstain_rate": 0.0
           },
           "latency_ms": {
-            "first_sentence_p50": 15.75,
-            "first_sentence_p95": 36.43,
-            "total_p50": 15.75,
-            "total_p95": 36.43
+            "first_sentence_p50": 18.57,
+            "first_sentence_p95": 32.54,
+            "total_p50": 18.57,
+            "total_p95": 32.54
           },
           "cost_per_100_usd": 0.0
         }
@@ -4479,31 +4480,31 @@
         "answerable": 236,
         "unanswerable": 72,
         "retrieval": {
-          "recall@5": 0.928,
+          "recall@5": 0.926,
           "recall@10": 0.939,
           "mrr": 0.856
         },
         "answer": {
           "correct_rate": 0.581,
-          "correct_when_answered": 0.692,
+          "correct_when_answered": 0.695,
           "faithfulness": 1.0,
-          "citation_precision": 0.791,
-          "citation_recall": 0.823,
+          "citation_precision": 0.79,
+          "citation_recall": 0.825,
           "current_rule_accuracy": 0.958
         },
         "abstention": {
           "correct_abstain_rate": 0.667,
-          "wrong_abstain_rate": 0.161
+          "wrong_abstain_rate": 0.165
         },
         "latency_ms": {
-          "first_sentence_p50": 22.32,
-          "first_sentence_p95": 45.97,
-          "total_p50": 22.32,
-          "total_p95": 45.97
+          "first_sentence_p50": 29.62,
+          "first_sentence_p95": 51.82,
+          "total_p50": 29.62,
+          "total_p95": 51.82
         },
         "cost_per_100_usd": 0.0
       },
-      "seconds": 12.2
+      "seconds": 15.4
     }
   ],
   "cache_replay": {
@@ -4539,7 +4540,7 @@
         "handbook-2025#graduation"
       ],
       "correct": true,
-      "total_ms": 42.37
+      "total_ms": 4320.73
     },
     {
       "id": "semesters.bn",
@@ -4563,7 +4564,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 27.45
+      "total_ms": 88.08
     },
     {
       "id": "semesters.banglish",
@@ -4577,8 +4578,8 @@
       ],
       "top_sections": [
         "handbook-2025#academic-calendar",
-        "handbook-2025#graduation",
         "transfer-2023#limits",
+        "handbook-2025#graduation",
         "notice-probation-2026#change",
         "handbook-2025#probation"
       ],
@@ -4589,7 +4590,7 @@
         "handbook-2025#academic-calendar"
       ],
       "correct": true,
-      "total_ms": 36.67
+      "total_ms": 61.29
     },
     {
       "id": "semesters.mixed",
@@ -4615,7 +4616,7 @@
         "handbook-2025#academic-calendar"
       ],
       "correct": true,
-      "total_ms": 32.01
+      "total_ms": 72.53
     },
     {
       "id": "weeks.en",
@@ -4642,7 +4643,7 @@
         "fees-2025#installments"
       ],
       "correct": true,
-      "total_ms": 31.27
+      "total_ms": 61.79
     },
     {
       "id": "weeks.bn",
@@ -4670,7 +4671,7 @@
         "handbook-2025#academic-calendar"
       ],
       "correct": true,
-      "total_ms": 31.95
+      "total_ms": 1072.53
     },
     {
       "id": "weeks.banglish",
@@ -4697,7 +4698,7 @@
         "fees-2025#installments"
       ],
       "correct": true,
-      "total_ms": 42.58
+      "total_ms": 76.6
     },
     {
       "id": "weeks.mixed",
@@ -4724,7 +4725,7 @@
         "fees-2025#installments"
       ],
       "correct": true,
-      "total_ms": 40.07
+      "total_ms": 102.84
     },
     {
       "id": "max-load.en",
@@ -4750,7 +4751,7 @@
         "handbook-2025#credit-load"
       ],
       "correct": false,
-      "total_ms": 43.4
+      "total_ms": 115.66
     },
     {
       "id": "max-load.bn",
@@ -4776,7 +4777,7 @@
         "handbook-2025#credit-load"
       ],
       "correct": false,
-      "total_ms": 42.93
+      "total_ms": 91.64
     },
     {
       "id": "max-load.banglish",
@@ -4797,12 +4798,12 @@
       ],
       "support": 0.519,
       "abstained": false,
-      "answer": "In the Summer semester the maximum load is 12 credits for every student. A regular undergraduate student must take at least 9 credits and at most 15 credits in a semester.",
+      "answer": "A regular undergraduate student must take at least 9 credits and at most 15 credits in a semester. In the Summer semester the maximum load is 12 credits for every student.",
       "citations": [
         "handbook-2025#credit-load"
       ],
       "correct": true,
-      "total_ms": 60.7
+      "total_ms": 46.24
     },
     {
       "id": "max-load.mixed",
@@ -4823,12 +4824,12 @@
       ],
       "support": 0.519,
       "abstained": false,
-      "answer": "In the Summer semester the maximum load is 12 credits for every student. A regular undergraduate student must take at least 9 credits and at most 15 credits in a semester.",
+      "answer": "A regular undergraduate student must take at least 9 credits and at most 15 credits in a semester. In the Summer semester the maximum load is 12 credits for every student.",
       "citations": [
         "handbook-2025#credit-load"
       ],
       "correct": true,
-      "total_ms": 30.96
+      "total_ms": 37.04
     },
     {
       "id": "min-load.en",
@@ -4854,7 +4855,7 @@
         "handbook-2025#credit-load"
       ],
       "correct": true,
-      "total_ms": 33.13
+      "total_ms": 43.49
     },
     {
       "id": "min-load.bn",
@@ -4881,7 +4882,7 @@
         "fees-2025#waivers"
       ],
       "correct": true,
-      "total_ms": 29.16
+      "total_ms": 33.49
     },
     {
       "id": "min-load.banglish",
@@ -4907,7 +4908,7 @@
         "handbook-2025#credit-load"
       ],
       "correct": true,
-      "total_ms": 32.12
+      "total_ms": 36.02
     },
     {
       "id": "min-load.mixed",
@@ -4933,7 +4934,7 @@
         "handbook-2025#credit-load"
       ],
       "correct": true,
-      "total_ms": 39.82
+      "total_ms": 48.85
     },
     {
       "id": "overload.en",
@@ -4959,7 +4960,7 @@
         "handbook-2025#credit-load"
       ],
       "correct": true,
-      "total_ms": 42.03
+      "total_ms": 40.09
     },
     {
       "id": "overload.bn",
@@ -4983,7 +4984,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 33.41
+      "total_ms": 50.52
     },
     {
       "id": "overload.banglish",
@@ -5009,7 +5010,7 @@
         "handbook-2025#credit-load"
       ],
       "correct": true,
-      "total_ms": 56.11
+      "total_ms": 82.57
     },
     {
       "id": "overload.mixed",
@@ -5035,7 +5036,7 @@
         "handbook-2025#credit-load"
       ],
       "correct": true,
-      "total_ms": 41.17
+      "total_ms": 34.31
     },
     {
       "id": "summer-load.en",
@@ -5061,7 +5062,7 @@
         "handbook-2025#credit-load"
       ],
       "correct": true,
-      "total_ms": 41.38
+      "total_ms": 43.86
     },
     {
       "id": "summer-load.bn",
@@ -5082,13 +5083,13 @@
       ],
       "support": 0.501,
       "abstained": false,
-      "answer": "In the Summer semester the maximum load is 12 credits for every student. একজন শিক্ষার্থী একসাথে সর্বোচ্চ 4টি বই 14 দিনের জন্য ধার নিতে পারবে।",
+      "answer": "একজন শিক্ষার্থী একসাথে সর্বোচ্চ 4টি বই 14 দিনের জন্য ধার নিতে পারবে। In the Summer semester the maximum load is 12 credits for every student.",
       "citations": [
-        "handbook-2025#credit-load",
-        "notice-library-2025#borrowing"
+        "notice-library-2025#borrowing",
+        "handbook-2025#credit-load"
       ],
       "correct": true,
-      "total_ms": 51.21
+      "total_ms": 62.01
     },
     {
       "id": "summer-load.banglish",
@@ -5114,7 +5115,7 @@
         "handbook-2025#credit-load"
       ],
       "correct": true,
-      "total_ms": 51.77
+      "total_ms": 127.74
     },
     {
       "id": "summer-load.mixed",
@@ -5140,7 +5141,7 @@
         "handbook-2025#credit-load"
       ],
       "correct": true,
-      "total_ms": 64.49
+      "total_ms": 65.02
     },
     {
       "id": "attendance.en",
@@ -5166,7 +5167,7 @@
         "handbook-2025#attendance"
       ],
       "correct": true,
-      "total_ms": 53.94
+      "total_ms": 35.92
     },
     {
       "id": "attendance.bn",
@@ -5192,7 +5193,7 @@
         "handbook-2025#attendance"
       ],
       "correct": true,
-      "total_ms": 42.62
+      "total_ms": 39.97
     },
     {
       "id": "attendance.banglish",
@@ -5209,7 +5210,7 @@
         "fees-2025#waivers",
         "grading-2024#passing-grade",
         "convocation-2025#distinctions",
-        "handbook-2025#credit-load"
+        "cse-outlines#cse110"
       ],
       "support": 1.0,
       "abstained": false,
@@ -5218,7 +5219,7 @@
         "handbook-2025#attendance"
       ],
       "correct": true,
-      "total_ms": 49.37
+      "total_ms": 55.21
     },
     {
       "id": "attendance.mixed",
@@ -5244,7 +5245,7 @@
         "handbook-2025#attendance"
       ],
       "correct": true,
-      "total_ms": 44.25
+      "total_ms": 72.44
     },
     {
       "id": "w-cgpa.en",
@@ -5271,7 +5272,7 @@
         "notice-withdrawal-2026#change"
       ],
       "correct": true,
-      "total_ms": 46.45
+      "total_ms": 49.19
     },
     {
       "id": "w-cgpa.bn",
@@ -5297,7 +5298,7 @@
         "grading-2024#grades-without-grade-points"
       ],
       "correct": false,
-      "total_ms": 51.36
+      "total_ms": 57.07
     },
     {
       "id": "w-cgpa.banglish",
@@ -5324,7 +5325,7 @@
         "notice-withdrawal-2026#change"
       ],
       "correct": true,
-      "total_ms": 36.98
+      "total_ms": 37.75
     },
     {
       "id": "w-cgpa.mixed",
@@ -5352,7 +5353,7 @@
         "transfer-2023#effect-on-cgpa"
       ],
       "correct": true,
-      "total_ms": 39.55
+      "total_ms": 39.87
     },
     {
       "id": "retake-eligible.en",
@@ -5380,7 +5381,7 @@
         "fees-2025#retake-fee"
       ],
       "correct": true,
-      "total_ms": 30.13
+      "total_ms": 34.2
     },
     {
       "id": "retake-eligible.bn",
@@ -5406,7 +5407,7 @@
         "handbook-2025#retake"
       ],
       "correct": true,
-      "total_ms": 31.53
+      "total_ms": 35.9
     },
     {
       "id": "retake-eligible.banglish",
@@ -5432,7 +5433,7 @@
         "handbook-2025#retake"
       ],
       "correct": true,
-      "total_ms": 38.51
+      "total_ms": 35.88
     },
     {
       "id": "retake-eligible.mixed",
@@ -5458,7 +5459,7 @@
         "handbook-2025#retake"
       ],
       "correct": true,
-      "total_ms": 40.83
+      "total_ms": 35.41
     },
     {
       "id": "retake-times.en",
@@ -5484,7 +5485,7 @@
         "handbook-2025#retake"
       ],
       "correct": true,
-      "total_ms": 24.78
+      "total_ms": 28.3
     },
     {
       "id": "retake-times.bn",
@@ -5508,7 +5509,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 34.87
+      "total_ms": 32.44
     },
     {
       "id": "retake-times.banglish",
@@ -5534,7 +5535,7 @@
         "handbook-2025#retake"
       ],
       "correct": true,
-      "total_ms": 41.09
+      "total_ms": 29.56
     },
     {
       "id": "retake-times.mixed",
@@ -5558,7 +5559,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 31.75
+      "total_ms": 23.13
     },
     {
       "id": "retake-best.en",
@@ -5585,7 +5586,7 @@
         "grading-2024#gpa-and-cgpa"
       ],
       "correct": true,
-      "total_ms": 50.33
+      "total_ms": 43.29
     },
     {
       "id": "retake-best.bn",
@@ -5611,7 +5612,7 @@
         "handbook-2025#retake"
       ],
       "correct": false,
-      "total_ms": 27.11
+      "total_ms": 39.76
     },
     {
       "id": "retake-best.banglish",
@@ -5637,7 +5638,7 @@
         "handbook-2025#retake"
       ],
       "correct": false,
-      "total_ms": 32.85
+      "total_ms": 37.53
     },
     {
       "id": "retake-best.mixed",
@@ -5664,7 +5665,7 @@
         "grading-2024#gpa-and-cgpa"
       ],
       "correct": true,
-      "total_ms": 27.91
+      "total_ms": 44.87
     },
     {
       "id": "incomplete-time.en",
@@ -5688,7 +5689,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 42.98
+      "total_ms": 27.35
     },
     {
       "id": "incomplete-time.bn",
@@ -5712,7 +5713,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 35.66
+      "total_ms": 37.46
     },
     {
       "id": "incomplete-time.banglish",
@@ -5740,7 +5741,7 @@
         "fees-2025#installments"
       ],
       "correct": false,
-      "total_ms": 48.45
+      "total_ms": 60.85
     },
     {
       "id": "incomplete-time.mixed",
@@ -5766,7 +5767,7 @@
         "handbook-2025#incomplete"
       ],
       "correct": true,
-      "total_ms": 47.34
+      "total_ms": 45.0
     },
     {
       "id": "incomplete-f.en",
@@ -5792,7 +5793,7 @@
         "handbook-2025#incomplete"
       ],
       "correct": false,
-      "total_ms": 37.74
+      "total_ms": 42.25
     },
     {
       "id": "incomplete-f.bn",
@@ -5816,7 +5817,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 21.68
+      "total_ms": 29.89
     },
     {
       "id": "incomplete-f.banglish",
@@ -5842,7 +5843,7 @@
         "handbook-2025#incomplete"
       ],
       "correct": false,
-      "total_ms": 42.53
+      "total_ms": 57.68
     },
     {
       "id": "incomplete-f.mixed",
@@ -5868,7 +5869,7 @@
         "handbook-2025#incomplete"
       ],
       "correct": false,
-      "total_ms": 28.72
+      "total_ms": 62.84
     },
     {
       "id": "probation-trigger.en",
@@ -5889,13 +5890,13 @@
       ],
       "support": 1.0,
       "abstained": false,
-      "answer": "A student whose CGPA falls below 2.00 at the end of a semester is placed on academic probation. With effect from Spring 2026, a student on academic probation may take at most 10 credits in a semester, so that a 3 credit course can be taken together with a 1 credit lab.",
+      "answer": "With effect from Spring 2026, a student on academic probation may take at most 10 credits in a semester, so that a 3 credit course can be taken together with a 1 credit lab. A student whose CGPA falls below 2.00 at the end of a semester is placed on academic probation.",
       "citations": [
-        "handbook-2025#probation",
-        "notice-probation-2026#change"
+        "notice-probation-2026#change",
+        "handbook-2025#probation"
       ],
       "correct": true,
-      "total_ms": 26.53
+      "total_ms": 63.98
     },
     {
       "id": "probation-trigger.bn",
@@ -5921,7 +5922,7 @@
         "notice-library-2025#borrowing"
       ],
       "correct": false,
-      "total_ms": 27.12
+      "total_ms": 34.28
     },
     {
       "id": "probation-trigger.banglish",
@@ -5948,7 +5949,7 @@
         "handbook-2025#probation"
       ],
       "correct": false,
-      "total_ms": 26.19
+      "total_ms": 28.15
     },
     {
       "id": "probation-trigger.mixed",
@@ -5975,7 +5976,7 @@
         "handbook-2025#probation"
       ],
       "correct": false,
-      "total_ms": 39.06
+      "total_ms": 45.52
     },
     {
       "id": "dismissal.en",
@@ -5996,13 +5997,13 @@
       ],
       "support": 0.808,
       "abstained": false,
-      "answer": "A student who remains on probation for three consecutive semesters is dismissed from the university. With effect from Spring 2026, a student on academic probation may take at most 10 credits in a semester, so that a 3 credit course can be taken together with a 1 credit lab.",
+      "answer": "With effect from Spring 2026, a student on academic probation may take at most 10 credits in a semester, so that a 3 credit course can be taken together with a 1 credit lab. A student who remains on probation for three consecutive semesters is dismissed from the university.",
       "citations": [
-        "handbook-2025#probation",
-        "notice-probation-2026#change"
+        "notice-probation-2026#change",
+        "handbook-2025#probation"
       ],
       "correct": true,
-      "total_ms": 59.84
+      "total_ms": 46.07
     },
     {
       "id": "dismissal.bn",
@@ -6018,8 +6019,8 @@
         "notice-probation-2026#change",
         "handbook-2025#probation",
         "notice-probation-2026#intro",
-        "handbook-2025#incomplete",
-        "notice-withdrawal-2026#change"
+        "notice-withdrawal-2026#change",
+        "handbook-2025#course-withdrawal"
       ],
       "support": 0.358,
       "abstained": false,
@@ -6029,7 +6030,7 @@
         "handbook-2025#probation"
       ],
       "correct": true,
-      "total_ms": 50.25
+      "total_ms": 54.57
     },
     {
       "id": "dismissal.banglish",
@@ -6056,7 +6057,7 @@
         "handbook-2025#probation"
       ],
       "correct": true,
-      "total_ms": 50.49
+      "total_ms": 57.6
     },
     {
       "id": "dismissal.mixed",
@@ -6080,7 +6081,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 49.15
+      "total_ms": 49.94
     },
     {
       "id": "deans-list.en",
@@ -6106,7 +6107,7 @@
         "handbook-2025#deans-list"
       ],
       "correct": true,
-      "total_ms": 40.5
+      "total_ms": 34.26
     },
     {
       "id": "deans-list.bn",
@@ -6119,18 +6120,18 @@
         "handbook-2025#deans-list"
       ],
       "top_sections": [
-        "notice-convocation-fee-2026#intro",
         "handbook-2025#deans-list",
+        "notice-convocation-fee-2026#intro",
         "notice-library-2025#intro",
         "notice-library-2025#borrowing",
-        "notice-probation-2026#intro"
+        "handbook-2025#intro"
       ],
       "support": 0.0,
       "abstained": true,
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 30.02
+      "total_ms": 22.0
     },
     {
       "id": "deans-list.banglish",
@@ -6156,7 +6157,7 @@
         "handbook-2025#deans-list"
       ],
       "correct": true,
-      "total_ms": 32.17
+      "total_ms": 39.02
     },
     {
       "id": "deans-list.mixed",
@@ -6182,7 +6183,7 @@
         "handbook-2025#deans-list"
       ],
       "correct": true,
-      "total_ms": 29.61
+      "total_ms": 34.23
     },
     {
       "id": "integrity-first.en",
@@ -6208,7 +6209,7 @@
         "handbook-2025#academic-integrity"
       ],
       "correct": false,
-      "total_ms": 22.74
+      "total_ms": 31.79
     },
     {
       "id": "integrity-first.bn",
@@ -6232,7 +6233,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 26.25
+      "total_ms": 31.99
     },
     {
       "id": "integrity-first.banglish",
@@ -6256,7 +6257,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 39.12
+      "total_ms": 42.2
     },
     {
       "id": "integrity-first.mixed",
@@ -6280,7 +6281,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 44.37
+      "total_ms": 41.48
     },
     {
       "id": "degree-credits.en",
@@ -6306,7 +6307,7 @@
         "handbook-2025#graduation"
       ],
       "correct": true,
-      "total_ms": 43.86
+      "total_ms": 54.36
     },
     {
       "id": "degree-credits.bn",
@@ -6330,7 +6331,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 35.82
+      "total_ms": 50.42
     },
     {
       "id": "degree-credits.banglish",
@@ -6355,7 +6356,7 @@
         "cse-outlines#cse220"
       ],
       "correct": false,
-      "total_ms": 29.99
+      "total_ms": 36.81
     },
     {
       "id": "degree-credits.mixed",
@@ -6381,7 +6382,7 @@
         "cse-outlines#cse221"
       ],
       "correct": false,
-      "total_ms": 23.21
+      "total_ms": 29.32
     },
     {
       "id": "max-years.en",
@@ -6407,7 +6408,7 @@
         "handbook-2025#graduation"
       ],
       "correct": true,
-      "total_ms": 18.5
+      "total_ms": 30.82
     },
     {
       "id": "max-years.bn",
@@ -6424,14 +6425,14 @@
         "notice-library-2025#borrowing",
         "notice-convocation-fee-2026#change",
         "convocation-2025#registration",
-        "handbook-2025#graduation"
+        "transfer-2023#limits"
       ],
       "support": 0.189,
       "abstained": true,
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 19.29
+      "total_ms": 29.16
     },
     {
       "id": "max-years.banglish",
@@ -6459,7 +6460,7 @@
         "handbook-2025#course-withdrawal"
       ],
       "correct": false,
-      "total_ms": 20.82
+      "total_ms": 48.72
     },
     {
       "id": "max-years.mixed",
@@ -6485,7 +6486,7 @@
         "convocation-2025#eligibility"
       ],
       "correct": false,
-      "total_ms": 15.89
+      "total_ms": 26.81
     },
     {
       "id": "grade-a.en",
@@ -6512,7 +6513,7 @@
         "grading-2024#grades-without-grade-points"
       ],
       "correct": false,
-      "total_ms": 21.41
+      "total_ms": 27.56
     },
     {
       "id": "grade-a.bn",
@@ -6526,9 +6527,9 @@
       ],
       "top_sections": [
         "grading-2024#letter-grades-and-grade-points",
-        "grading-2024#passing-grade",
         "grading-2024#grade-appeals",
         "grading-2024#grades-without-grade-points",
+        "grading-2024#passing-grade",
         "grading-2024#gpa-and-cgpa"
       ],
       "support": 0.137,
@@ -6536,7 +6537,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 34.06
+      "total_ms": 23.18
     },
     {
       "id": "grade-a.banglish",
@@ -6562,7 +6563,7 @@
         "grading-2024#letter-grades-and-grade-points"
       ],
       "correct": true,
-      "total_ms": 18.78
+      "total_ms": 28.76
     },
     {
       "id": "grade-a.mixed",
@@ -6588,7 +6589,7 @@
         "grading-2024#letter-grades-and-grade-points"
       ],
       "correct": true,
-      "total_ms": 26.24
+      "total_ms": 28.41
     },
     {
       "id": "grade-f.en",
@@ -6614,7 +6615,7 @@
         "grading-2024#letter-grades-and-grade-points"
       ],
       "correct": true,
-      "total_ms": 33.02
+      "total_ms": 53.2
     },
     {
       "id": "grade-f.bn",
@@ -6640,7 +6641,7 @@
         "grading-2024#letter-grades-and-grade-points"
       ],
       "correct": true,
-      "total_ms": 25.06
+      "total_ms": 61.88
     },
     {
       "id": "grade-f.banglish",
@@ -6666,7 +6667,7 @@
         "grading-2024#letter-grades-and-grade-points"
       ],
       "correct": true,
-      "total_ms": 25.02
+      "total_ms": 56.33
     },
     {
       "id": "grade-f.mixed",
@@ -6692,7 +6693,7 @@
         "grading-2024#letter-grades-and-grade-points"
       ],
       "correct": true,
-      "total_ms": 32.39
+      "total_ms": 48.75
     },
     {
       "id": "appeal-time.en",
@@ -6718,7 +6719,7 @@
         "grading-2024#grade-appeals"
       ],
       "correct": true,
-      "total_ms": 35.87
+      "total_ms": 57.85
     },
     {
       "id": "appeal-time.bn",
@@ -6744,7 +6745,7 @@
         "grading-2024#grade-appeals"
       ],
       "correct": true,
-      "total_ms": 40.31
+      "total_ms": 47.72
     },
     {
       "id": "appeal-time.banglish",
@@ -6759,9 +6760,9 @@
       "top_sections": [
         "grading-2024#grade-appeals",
         "notice-library-2025#borrowing",
-        "fees-2025#refund",
         "notice-convocation-fee-2026#change",
-        "convocation-2025#registration"
+        "convocation-2025#registration",
+        "fees-2025#refund"
       ],
       "support": 1.0,
       "abstained": false,
@@ -6770,7 +6771,7 @@
         "grading-2024#grade-appeals"
       ],
       "correct": true,
-      "total_ms": 35.65
+      "total_ms": 41.93
     },
     {
       "id": "appeal-time.mixed",
@@ -6796,7 +6797,7 @@
         "grading-2024#grade-appeals"
       ],
       "correct": true,
-      "total_ms": 41.86
+      "total_ms": 55.51
     },
     {
       "id": "appeal-fee.en",
@@ -6822,7 +6823,7 @@
         "grading-2024#grade-appeals"
       ],
       "correct": true,
-      "total_ms": 31.17
+      "total_ms": 63.37
     },
     {
       "id": "appeal-fee.bn",
@@ -6848,7 +6849,7 @@
         "grading-2024#grade-appeals"
       ],
       "correct": true,
-      "total_ms": 36.85
+      "total_ms": 51.96
     },
     {
       "id": "appeal-fee.banglish",
@@ -6874,7 +6875,7 @@
         "grading-2024#grade-appeals"
       ],
       "correct": true,
-      "total_ms": 43.7
+      "total_ms": 51.94
     },
     {
       "id": "appeal-fee.mixed",
@@ -6900,7 +6901,7 @@
         "grading-2024#grade-appeals"
       ],
       "correct": true,
-      "total_ms": 40.87
+      "total_ms": 48.26
     },
     {
       "id": "passing-grade.en",
@@ -6926,7 +6927,7 @@
         "grading-2024#passing-grade"
       ],
       "correct": true,
-      "total_ms": 42.83
+      "total_ms": 52.37
     },
     {
       "id": "passing-grade.bn",
@@ -6952,7 +6953,7 @@
         "grading-2024#passing-grade"
       ],
       "correct": true,
-      "total_ms": 33.17
+      "total_ms": 82.32
     },
     {
       "id": "passing-grade.banglish",
@@ -6978,7 +6979,7 @@
         "grading-2024#passing-grade"
       ],
       "correct": true,
-      "total_ms": 39.82
+      "total_ms": 50.71
     },
     {
       "id": "passing-grade.mixed",
@@ -7004,7 +7005,7 @@
         "grading-2024#passing-grade"
       ],
       "correct": true,
-      "total_ms": 32.1
+      "total_ms": 49.66
     },
     {
       "id": "tuition.en",
@@ -7030,7 +7031,7 @@
         "fees-2025#tuition"
       ],
       "correct": true,
-      "total_ms": 25.55
+      "total_ms": 36.68
     },
     {
       "id": "tuition.bn",
@@ -7056,7 +7057,7 @@
         "notice-library-2025#borrowing"
       ],
       "correct": false,
-      "total_ms": 28.01
+      "total_ms": 52.86
     },
     {
       "id": "tuition.banglish",
@@ -7082,7 +7083,7 @@
         "fees-2025#tuition"
       ],
       "correct": true,
-      "total_ms": 36.19
+      "total_ms": 40.22
     },
     {
       "id": "tuition.mixed",
@@ -7108,7 +7109,7 @@
         "notice-library-2025#borrowing"
       ],
       "correct": false,
-      "total_ms": 28.62
+      "total_ms": 40.3
     },
     {
       "id": "installment.en",
@@ -7134,7 +7135,7 @@
         "fees-2025#installments"
       ],
       "correct": true,
-      "total_ms": 37.3
+      "total_ms": 43.19
     },
     {
       "id": "installment.bn",
@@ -7150,19 +7151,19 @@
         "notice-convocation-fee-2026#change",
         "convocation-2025#registration",
         "fees-2025#installments",
-        "notice-retake-fee-2026#change",
-        "fees-2025#retake-fee"
+        "fees-2025#waivers",
+        "notice-retake-fee-2026#change"
       ],
       "support": 0.369,
       "abstained": false,
-      "answer": "Semester fees may be paid in two installments: 60 percent before the first day of classes and the remaining 40 percent by the end of week 8. রেজিস্ট্রেশনের শেষ সময় সমাবর্তনের 30 দিন আগে, এই নিয়ম অপরিবর্তিত থাকবে।",
+      "answer": "রেজিস্ট্রেশনের শেষ সময় সমাবর্তনের 30 দিন আগে, এই নিয়ম অপরিবর্তিত থাকবে। Semester fees may be paid in two installments: 60 percent before the first day of classes and the remaining 40 percent by the end of week 8.",
       "citations": [
-        "fees-2025#installments",
         "notice-convocation-fee-2026#change",
-        "convocation-2025#registration"
+        "convocation-2025#registration",
+        "fees-2025#installments"
       ],
       "correct": true,
-      "total_ms": 35.28
+      "total_ms": 49.53
     },
     {
       "id": "installment.banglish",
@@ -7188,7 +7189,7 @@
         "fees-2025#installments"
       ],
       "correct": true,
-      "total_ms": 35.57
+      "total_ms": 53.01
     },
     {
       "id": "installment.mixed",
@@ -7214,7 +7215,7 @@
         "fees-2025#installments"
       ],
       "correct": true,
-      "total_ms": 24.99
+      "total_ms": 37.34
     },
     {
       "id": "late-registration.en",
@@ -7240,7 +7241,7 @@
         "fees-2025#late-registration"
       ],
       "correct": true,
-      "total_ms": 25.36
+      "total_ms": 33.75
     },
     {
       "id": "late-registration.bn",
@@ -7266,7 +7267,7 @@
         "notice-library-2025#borrowing"
       ],
       "correct": false,
-      "total_ms": 28.1
+      "total_ms": 61.35
     },
     {
       "id": "late-registration.banglish",
@@ -7292,7 +7293,7 @@
         "fees-2025#late-registration"
       ],
       "correct": true,
-      "total_ms": 24.73
+      "total_ms": 51.7
     },
     {
       "id": "late-registration.mixed",
@@ -7318,7 +7319,7 @@
         "fees-2025#late-registration"
       ],
       "correct": true,
-      "total_ms": 20.79
+      "total_ms": 50.87
     },
     {
       "id": "refund-week2.en",
@@ -7346,7 +7347,7 @@
         "fees-2025#refund"
       ],
       "correct": false,
-      "total_ms": 32.64
+      "total_ms": 72.5
     },
     {
       "id": "refund-week2.bn",
@@ -7373,7 +7374,7 @@
         "fees-2025#refund"
       ],
       "correct": true,
-      "total_ms": 32.9
+      "total_ms": 74.69
     },
     {
       "id": "refund-week2.banglish",
@@ -7400,7 +7401,7 @@
         "fees-2025#refund"
       ],
       "correct": true,
-      "total_ms": 34.75
+      "total_ms": 90.91
     },
     {
       "id": "refund-week2.mixed",
@@ -7426,7 +7427,7 @@
         "fees-2025#refund"
       ],
       "correct": true,
-      "total_ms": 35.77
+      "total_ms": 59.33
     },
     {
       "id": "waiver-4.en",
@@ -7452,7 +7453,7 @@
         "fees-2025#waivers"
       ],
       "correct": true,
-      "total_ms": 27.9
+      "total_ms": 60.91
     },
     {
       "id": "waiver-4.bn",
@@ -7478,7 +7479,7 @@
         "fees-2025#waivers"
       ],
       "correct": true,
-      "total_ms": 31.72
+      "total_ms": 60.46
     },
     {
       "id": "waiver-4.banglish",
@@ -7493,9 +7494,9 @@
       "top_sections": [
         "fees-2025#waivers",
         "grading-2024#gpa-and-cgpa",
+        "grading-2024#grades-without-grade-points",
         "notice-withdrawal-2026#change",
-        "handbook-2025#course-withdrawal",
-        "grading-2024#grades-without-grade-points"
+        "handbook-2025#course-withdrawal"
       ],
       "support": 0.624,
       "abstained": false,
@@ -7504,7 +7505,7 @@
         "fees-2025#waivers"
       ],
       "correct": true,
-      "total_ms": 24.75
+      "total_ms": 58.07
     },
     {
       "id": "waiver-4.mixed",
@@ -7530,7 +7531,7 @@
         "fees-2025#waivers"
       ],
       "correct": true,
-      "total_ms": 27.28
+      "total_ms": 62.29
     },
     {
       "id": "transfer-max.en",
@@ -7557,7 +7558,7 @@
         "transfer-2023#limits"
       ],
       "correct": true,
-      "total_ms": 17.93
+      "total_ms": 37.67
     },
     {
       "id": "transfer-max.bn",
@@ -7581,7 +7582,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 21.47
+      "total_ms": 28.81
     },
     {
       "id": "transfer-max.banglish",
@@ -7607,7 +7608,7 @@
         "transfer-2023#who-may-transfer-credits"
       ],
       "correct": false,
-      "total_ms": 22.55
+      "total_ms": 34.6
     },
     {
       "id": "transfer-max.mixed",
@@ -7633,7 +7634,7 @@
         "transfer-2023#who-may-transfer-credits"
       ],
       "correct": false,
-      "total_ms": 21.31
+      "total_ms": 37.87
     },
     {
       "id": "transfer-grade.en",
@@ -7659,7 +7660,7 @@
         "transfer-2023#effect-on-cgpa"
       ],
       "correct": false,
-      "total_ms": 24.57
+      "total_ms": 36.94
     },
     {
       "id": "transfer-grade.bn",
@@ -7686,7 +7687,7 @@
         "grading-2024#passing-grade"
       ],
       "correct": true,
-      "total_ms": 33.56
+      "total_ms": 56.54
     },
     {
       "id": "transfer-grade.banglish",
@@ -7712,7 +7713,7 @@
         "handbook-2025#deans-list"
       ],
       "correct": true,
-      "total_ms": 37.13
+      "total_ms": 59.39
     },
     {
       "id": "transfer-grade.mixed",
@@ -7738,7 +7739,7 @@
         "handbook-2025#deans-list"
       ],
       "correct": true,
-      "total_ms": 24.02
+      "total_ms": 46.55
     },
     {
       "id": "guests.en",
@@ -7764,7 +7765,7 @@
         "convocation-2025#guests"
       ],
       "correct": true,
-      "total_ms": 23.62
+      "total_ms": 44.43
     },
     {
       "id": "guests.bn",
@@ -7788,7 +7789,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 16.82
+      "total_ms": 28.51
     },
     {
       "id": "guests.banglish",
@@ -7814,7 +7815,7 @@
         "convocation-2025#guests"
       ],
       "correct": true,
-      "total_ms": 18.82
+      "total_ms": 36.04
     },
     {
       "id": "guests.mixed",
@@ -7840,7 +7841,7 @@
         "convocation-2025#guests"
       ],
       "correct": true,
-      "total_ms": 24.78
+      "total_ms": 45.21
     },
     {
       "id": "highest-distinction.en",
@@ -7866,7 +7867,7 @@
         "convocation-2025#distinctions"
       ],
       "correct": true,
-      "total_ms": 23.94
+      "total_ms": 46.97
     },
     {
       "id": "highest-distinction.bn",
@@ -7892,7 +7893,7 @@
         "convocation-2025#distinctions"
       ],
       "correct": true,
-      "total_ms": 26.97
+      "total_ms": 48.62
     },
     {
       "id": "highest-distinction.banglish",
@@ -7907,9 +7908,9 @@
       "top_sections": [
         "convocation-2025#distinctions",
         "grading-2024#gpa-and-cgpa",
-        "handbook-2025#retake",
         "notice-probation-2026#change",
-        "handbook-2025#probation"
+        "handbook-2025#probation",
+        "handbook-2025#retake"
       ],
       "support": 0.665,
       "abstained": false,
@@ -7918,7 +7919,7 @@
         "convocation-2025#distinctions"
       ],
       "correct": true,
-      "total_ms": 29.14
+      "total_ms": 37.18
     },
     {
       "id": "highest-distinction.mixed",
@@ -7944,7 +7945,7 @@
         "convocation-2025#distinctions"
       ],
       "correct": true,
-      "total_ms": 27.61
+      "total_ms": 41.86
     },
     {
       "id": "cse220-prereq.en",
@@ -7969,7 +7970,7 @@
         "cse-outlines#cse221"
       ],
       "correct": false,
-      "total_ms": 18.44
+      "total_ms": 23.22
     },
     {
       "id": "cse220-prereq.bn",
@@ -7994,7 +7995,7 @@
         "cse-outlines#cse221"
       ],
       "correct": false,
-      "total_ms": 20.96
+      "total_ms": 23.84
     },
     {
       "id": "cse220-prereq.banglish",
@@ -8019,7 +8020,7 @@
         "cse-outlines#cse221"
       ],
       "correct": false,
-      "total_ms": 18.31
+      "total_ms": 26.16
     },
     {
       "id": "cse220-prereq.mixed",
@@ -8045,7 +8046,7 @@
         "cse-outlines#cse221"
       ],
       "correct": false,
-      "total_ms": 17.85
+      "total_ms": 29.47
     },
     {
       "id": "library-books.en",
@@ -8071,7 +8072,7 @@
         "notice-library-2025#borrowing"
       ],
       "correct": true,
-      "total_ms": 24.9
+      "total_ms": 41.09
     },
     {
       "id": "library-books.bn",
@@ -8097,7 +8098,7 @@
         "notice-library-2025#borrowing"
       ],
       "correct": true,
-      "total_ms": 34.84
+      "total_ms": 43.22
     },
     {
       "id": "library-books.banglish",
@@ -8123,7 +8124,7 @@
         "notice-library-2025#borrowing"
       ],
       "correct": true,
-      "total_ms": 23.69
+      "total_ms": 48.73
     },
     {
       "id": "library-books.mixed",
@@ -8149,7 +8150,7 @@
         "notice-library-2025#borrowing"
       ],
       "correct": true,
-      "total_ms": 29.84
+      "total_ms": 54.23
     },
     {
       "id": "library-hours.en",
@@ -8175,7 +8176,7 @@
         "notice-library-2025#hours"
       ],
       "correct": true,
-      "total_ms": 42.89
+      "total_ms": 60.14
     },
     {
       "id": "library-hours.bn",
@@ -8201,7 +8202,7 @@
         "notice-library-2025#hours"
       ],
       "correct": true,
-      "total_ms": 41.82
+      "total_ms": 69.5
     },
     {
       "id": "library-hours.banglish",
@@ -8227,7 +8228,7 @@
         "notice-library-2025#hours"
       ],
       "correct": true,
-      "total_ms": 29.19
+      "total_ms": 62.53
     },
     {
       "id": "library-hours.mixed",
@@ -8253,7 +8254,7 @@
         "notice-library-2025#hours"
       ],
       "correct": true,
-      "total_ms": 55.91
+      "total_ms": 58.38
     },
     {
       "id": "clubs.en",
@@ -8279,7 +8280,7 @@
         "notice-club-fair-2026#registration"
       ],
       "correct": true,
-      "total_ms": 19.44
+      "total_ms": 25.06
     },
     {
       "id": "clubs.bn",
@@ -8303,7 +8304,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 17.14
+      "total_ms": 18.46
     },
     {
       "id": "clubs.banglish",
@@ -8329,7 +8330,7 @@
         "notice-club-fair-2026#registration"
       ],
       "correct": true,
-      "total_ms": 16.11
+      "total_ms": 20.86
     },
     {
       "id": "clubs.mixed",
@@ -8355,7 +8356,7 @@
         "notice-club-fair-2026#registration"
       ],
       "correct": true,
-      "total_ms": 19.46
+      "total_ms": 30.93
     },
     {
       "id": "ch-probation.en",
@@ -8383,7 +8384,7 @@
         "handbook-2025#probation"
       ],
       "correct": true,
-      "total_ms": 21.31
+      "total_ms": 36.61
     },
     {
       "id": "ch-probation.bn",
@@ -8411,7 +8412,7 @@
         "handbook-2025#probation"
       ],
       "correct": true,
-      "total_ms": 29.32
+      "total_ms": 35.06
     },
     {
       "id": "ch-probation.banglish",
@@ -8439,7 +8440,7 @@
         "handbook-2025#probation"
       ],
       "correct": true,
-      "total_ms": 22.87
+      "total_ms": 29.56
     },
     {
       "id": "ch-probation.mixed",
@@ -8467,7 +8468,7 @@
         "handbook-2025#probation"
       ],
       "correct": true,
-      "total_ms": 28.64
+      "total_ms": 35.11
     },
     {
       "id": "ch-probation-lab.en",
@@ -8495,7 +8496,7 @@
         "handbook-2025#probation"
       ],
       "correct": true,
-      "total_ms": 37.36
+      "total_ms": 49.48
     },
     {
       "id": "ch-probation-lab.bn",
@@ -8520,7 +8521,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 23.5
+      "total_ms": 35.01
     },
     {
       "id": "ch-probation-lab.banglish",
@@ -8548,7 +8549,7 @@
         "handbook-2025#probation"
       ],
       "correct": true,
-      "total_ms": 29.4
+      "total_ms": 41.88
     },
     {
       "id": "ch-probation-lab.mixed",
@@ -8576,7 +8577,7 @@
         "handbook-2025#probation"
       ],
       "correct": true,
-      "total_ms": 31.27
+      "total_ms": 40.73
     },
     {
       "id": "ch-retake-fee.en",
@@ -8598,13 +8599,13 @@
       ],
       "support": 1.0,
       "abstained": false,
-      "answer": "This replaces the retake fee of 50 percent in Section 2 of the Fee Rules 2025. From the Summer 2026 semester, a student retaking a course pays 40 percent of the regular tuition per credit for that course.",
+      "answer": "From the Summer 2026 semester, a student retaking a course pays 40 percent of the regular tuition per credit for that course. This replaces the retake fee of 50 percent in Section 2 of the Fee Rules 2025.",
       "citations": [
         "notice-retake-fee-2026#change",
         "fees-2025#retake-fee"
       ],
       "correct": true,
-      "total_ms": 20.19
+      "total_ms": 27.67
     },
     {
       "id": "ch-retake-fee.bn",
@@ -8626,13 +8627,13 @@
       ],
       "support": 1.0,
       "abstained": false,
-      "answer": "This replaces the retake fee of 50 percent in Section 2 of the Fee Rules 2025. From the Summer 2026 semester, a student retaking a course pays 40 percent of the regular tuition per credit for that course.",
+      "answer": "From the Summer 2026 semester, a student retaking a course pays 40 percent of the regular tuition per credit for that course. This replaces the retake fee of 50 percent in Section 2 of the Fee Rules 2025.",
       "citations": [
         "notice-retake-fee-2026#change",
         "fees-2025#retake-fee"
       ],
       "correct": true,
-      "total_ms": 24.07
+      "total_ms": 31.04
     },
     {
       "id": "ch-retake-fee.banglish",
@@ -8654,13 +8655,13 @@
       ],
       "support": 1.0,
       "abstained": false,
-      "answer": "This replaces the retake fee of 50 percent in Section 2 of the Fee Rules 2025. From the Summer 2026 semester, a student retaking a course pays 40 percent of the regular tuition per credit for that course.",
+      "answer": "From the Summer 2026 semester, a student retaking a course pays 40 percent of the regular tuition per credit for that course. This replaces the retake fee of 50 percent in Section 2 of the Fee Rules 2025.",
       "citations": [
         "notice-retake-fee-2026#change",
         "fees-2025#retake-fee"
       ],
       "correct": true,
-      "total_ms": 23.16
+      "total_ms": 35.49
     },
     {
       "id": "ch-retake-fee.mixed",
@@ -8688,7 +8689,7 @@
         "fees-2025#retake-fee"
       ],
       "correct": true,
-      "total_ms": 23.95
+      "total_ms": 31.15
     },
     {
       "id": "ch-retake-fee-old.en",
@@ -8716,7 +8717,7 @@
         "fees-2025#retake-fee"
       ],
       "correct": true,
-      "total_ms": 30.15
+      "total_ms": 39.36
     },
     {
       "id": "ch-retake-fee-old.bn",
@@ -8744,7 +8745,7 @@
         "fees-2025#retake-fee"
       ],
       "correct": true,
-      "total_ms": 30.17
+      "total_ms": 43.22
     },
     {
       "id": "ch-retake-fee-old.banglish",
@@ -8772,7 +8773,7 @@
         "fees-2025#retake-fee"
       ],
       "correct": true,
-      "total_ms": 29.62
+      "total_ms": 45.5
     },
     {
       "id": "ch-retake-fee-old.mixed",
@@ -8800,7 +8801,7 @@
         "fees-2025#retake-fee"
       ],
       "correct": true,
-      "total_ms": 33.57
+      "total_ms": 57.16
     },
     {
       "id": "ch-withdraw.en",
@@ -8828,7 +8829,7 @@
         "handbook-2025#course-withdrawal"
       ],
       "correct": true,
-      "total_ms": 26.6
+      "total_ms": 59.75
     },
     {
       "id": "ch-withdraw.bn",
@@ -8856,7 +8857,7 @@
         "handbook-2025#course-withdrawal"
       ],
       "correct": true,
-      "total_ms": 28.96
+      "total_ms": 68.72
     },
     {
       "id": "ch-withdraw.banglish",
@@ -8884,7 +8885,7 @@
         "handbook-2025#course-withdrawal"
       ],
       "correct": true,
-      "total_ms": 30.19
+      "total_ms": 42.73
     },
     {
       "id": "ch-withdraw.mixed",
@@ -8912,7 +8913,7 @@
         "handbook-2025#course-withdrawal"
       ],
       "correct": true,
-      "total_ms": 30.95
+      "total_ms": 41.98
     },
     {
       "id": "ch-convocation.en",
@@ -8942,7 +8943,7 @@
         "notice-convocation-fee-2026#change"
       ],
       "correct": true,
-      "total_ms": 28.32
+      "total_ms": 35.53
     },
     {
       "id": "ch-convocation.bn",
@@ -8972,7 +8973,7 @@
         "notice-convocation-fee-2026#change"
       ],
       "correct": true,
-      "total_ms": 31.17
+      "total_ms": 40.67
     },
     {
       "id": "ch-convocation.banglish",
@@ -9002,7 +9003,7 @@
         "notice-convocation-fee-2026#change"
       ],
       "correct": true,
-      "total_ms": 27.59
+      "total_ms": 34.69
     },
     {
       "id": "ch-convocation.mixed",
@@ -9032,7 +9033,7 @@
         "notice-convocation-fee-2026#change"
       ],
       "correct": true,
-      "total_ms": 29.32
+      "total_ms": 41.71
     },
     {
       "id": "mp-retake-cost.en",
@@ -9060,7 +9061,7 @@
         "fees-2025#retake-fee"
       ],
       "correct": false,
-      "total_ms": 27.65
+      "total_ms": 44.3
     },
     {
       "id": "mp-retake-cost.bn",
@@ -9089,7 +9090,7 @@
         "notice-library-2025#borrowing"
       ],
       "correct": false,
-      "total_ms": 34.4
+      "total_ms": 81.33
     },
     {
       "id": "mp-retake-cost.banglish",
@@ -9117,7 +9118,7 @@
         "fees-2025#retake-fee"
       ],
       "correct": false,
-      "total_ms": 32.71
+      "total_ms": 53.64
     },
     {
       "id": "mp-retake-cost.mixed",
@@ -9145,7 +9146,7 @@
         "fees-2025#retake-fee"
       ],
       "correct": false,
-      "total_ms": 32.44
+      "total_ms": 51.05
     },
     {
       "id": "mp-withdraw-week2.en",
@@ -9174,7 +9175,7 @@
         "fees-2025#refund"
       ],
       "correct": false,
-      "total_ms": 34.99
+      "total_ms": 73.41
     },
     {
       "id": "mp-withdraw-week2.bn",
@@ -9196,14 +9197,14 @@
       ],
       "support": 0.365,
       "abstained": false,
-      "answer": "When the course is dropped: During week 1 or week 2; Tuition refunded: 50 percent Starting from Fall 2026, students may withdraw from a course until the end of week 11 of the semester.",
+      "answer": "Starting from Fall 2026, students may withdraw from a course until the end of week 11 of the semester. When the course is dropped: During week 1 or week 2; Tuition refunded: 50 percent",
       "citations": [
-        "fees-2025#refund",
         "notice-withdrawal-2026#change",
-        "handbook-2025#course-withdrawal"
+        "handbook-2025#course-withdrawal",
+        "fees-2025#refund"
       ],
       "correct": false,
-      "total_ms": 48.41
+      "total_ms": 99.17
     },
     {
       "id": "mp-withdraw-week2.banglish",
@@ -9231,7 +9232,7 @@
         "fees-2025#refund"
       ],
       "correct": false,
-      "total_ms": 52.78
+      "total_ms": 95.7
     },
     {
       "id": "mp-withdraw-week2.mixed",
@@ -9259,7 +9260,7 @@
         "fees-2025#refund"
       ],
       "correct": false,
-      "total_ms": 33.25
+      "total_ms": 58.69
     },
     {
       "id": "mp-cgpa-2.en",
@@ -9286,7 +9287,7 @@
         "handbook-2025#graduation"
       ],
       "correct": true,
-      "total_ms": 25.8
+      "total_ms": 45.5
     },
     {
       "id": "mp-cgpa-2.bn",
@@ -9314,7 +9315,7 @@
         "convocation-2025#distinctions"
       ],
       "correct": true,
-      "total_ms": 26.86
+      "total_ms": 51.92
     },
     {
       "id": "mp-cgpa-2.banglish",
@@ -9328,20 +9329,21 @@
         "handbook-2025#probation"
       ],
       "top_sections": [
-        "convocation-2025#distinctions",
         "handbook-2025#graduation",
-        "handbook-2025#retake",
+        "convocation-2025#distinctions",
         "transfer-2023#effect-on-cgpa",
+        "handbook-2025#retake",
         "grading-2024#gpa-and-cgpa"
       ],
       "support": 0.429,
       "abstained": false,
-      "answer": "A graduate with a CGPA of 3.90 or above graduates with Highest Distinction. A graduate with a CGPA from 3.75 to 3.89 graduates with High Distinction.",
+      "answer": "To graduate, a student must earn all required credits with a minimum CGPA of 2.00 and must finish within 7 academic years from first enrolment. A graduate with a CGPA of 3.90 or above graduates with Highest Distinction.",
       "citations": [
+        "handbook-2025#graduation",
         "convocation-2025#distinctions"
       ],
-      "correct": false,
-      "total_ms": 30.19
+      "correct": true,
+      "total_ms": 35.37
     },
     {
       "id": "mp-cgpa-2.mixed",
@@ -9369,7 +9371,7 @@
         "convocation-2025#distinctions"
       ],
       "correct": true,
-      "total_ms": 33.52
+      "total_ms": 49.99
     },
     {
       "id": "mp-not-in-cgpa.en",
@@ -9396,7 +9398,7 @@
         "transfer-2023#effect-on-cgpa"
       ],
       "correct": true,
-      "total_ms": 27.41
+      "total_ms": 34.87
     },
     {
       "id": "mp-not-in-cgpa.bn",
@@ -9421,7 +9423,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 17.99
+      "total_ms": 27.6
     },
     {
       "id": "mp-not-in-cgpa.banglish",
@@ -9448,7 +9450,7 @@
         "transfer-2023#effect-on-cgpa"
       ],
       "correct": true,
-      "total_ms": 24.67
+      "total_ms": 39.12
     },
     {
       "id": "mp-not-in-cgpa.mixed",
@@ -9475,7 +9477,7 @@
         "transfer-2023#effect-on-cgpa"
       ],
       "correct": true,
-      "total_ms": 28.03
+      "total_ms": 41.82
     },
     {
       "id": "mp-cse220.en",
@@ -9501,7 +9503,7 @@
         "cse-outlines#cse220"
       ],
       "correct": false,
-      "total_ms": 18.48
+      "total_ms": 31.96
     },
     {
       "id": "mp-cse220.bn",
@@ -9527,7 +9529,7 @@
         "cse-outlines#cse220"
       ],
       "correct": false,
-      "total_ms": 22.42
+      "total_ms": 33.49
     },
     {
       "id": "mp-cse220.banglish",
@@ -9554,7 +9556,7 @@
         "cse-outlines#cse220"
       ],
       "correct": false,
-      "total_ms": 19.72
+      "total_ms": 34.98
     },
     {
       "id": "mp-cse220.mixed",
@@ -9580,7 +9582,7 @@
         "cse-outlines#cse220"
       ],
       "correct": false,
-      "total_ms": 24.92
+      "total_ms": 32.58
     },
     {
       "id": "cmp-final.en",
@@ -9605,7 +9607,7 @@
         "cse-outlines#cse220"
       ],
       "correct": false,
-      "total_ms": 17.18
+      "total_ms": 25.0
     },
     {
       "id": "cmp-final.bn",
@@ -9628,7 +9630,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 16.19
+      "total_ms": 24.38
     },
     {
       "id": "cmp-final.banglish",
@@ -9653,7 +9655,7 @@
         "cse-outlines#cse220"
       ],
       "correct": false,
-      "total_ms": 21.54
+      "total_ms": 36.08
     },
     {
       "id": "cmp-final.mixed",
@@ -9676,7 +9678,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 18.7
+      "total_ms": 25.32
     },
     {
       "id": "cmp-fines.en",
@@ -9703,7 +9705,7 @@
         "fees-2025#late-registration"
       ],
       "correct": false,
-      "total_ms": 38.02
+      "total_ms": 46.03
     },
     {
       "id": "cmp-fines.bn",
@@ -9730,7 +9732,7 @@
         "notice-library-2025#borrowing"
       ],
       "correct": false,
-      "total_ms": 52.19
+      "total_ms": 60.22
     },
     {
       "id": "cmp-fines.banglish",
@@ -9757,7 +9759,7 @@
         "fees-2025#late-registration"
       ],
       "correct": false,
-      "total_ms": 41.71
+      "total_ms": 51.38
     },
     {
       "id": "cmp-fines.mixed",
@@ -9784,7 +9786,7 @@
         "fees-2025#late-registration"
       ],
       "correct": false,
-      "total_ms": 45.61
+      "total_ms": 64.3
     },
     {
       "id": "cmp-distinction.en",
@@ -9801,7 +9803,7 @@
         "fees-2025#waivers",
         "notice-library-2025#borrowing",
         "grading-2024#passing-grade",
-        "handbook-2025#attendance"
+        "notice-probation-2026#change"
       ],
       "support": 0.568,
       "abstained": false,
@@ -9810,7 +9812,7 @@
         "convocation-2025#distinctions"
       ],
       "correct": true,
-      "total_ms": 23.43
+      "total_ms": 49.71
     },
     {
       "id": "cmp-distinction.bn",
@@ -9834,7 +9836,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 20.94
+      "total_ms": 44.46
     },
     {
       "id": "cmp-distinction.banglish",
@@ -9860,7 +9862,7 @@
         "convocation-2025#distinctions"
       ],
       "correct": true,
-      "total_ms": 26.42
+      "total_ms": 35.25
     },
     {
       "id": "cmp-distinction.mixed",
@@ -9877,7 +9879,7 @@
         "notice-library-2025#borrowing",
         "notice-convocation-fee-2026#english-summary",
         "convocation-2025#registration",
-        "handbook-2025#attendance"
+        "notice-library-2025#hours"
       ],
       "support": 0.538,
       "abstained": false,
@@ -9886,7 +9888,7 @@
         "convocation-2025#distinctions"
       ],
       "correct": true,
-      "total_ms": 25.69
+      "total_ms": 37.59
     },
     {
       "id": "cmp-summer.en",
@@ -9912,7 +9914,7 @@
         "handbook-2025#credit-load"
       ],
       "correct": false,
-      "total_ms": 23.89
+      "total_ms": 49.82
     },
     {
       "id": "cmp-summer.bn",
@@ -9936,7 +9938,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 25.56
+      "total_ms": 29.68
     },
     {
       "id": "cmp-summer.banglish",
@@ -9962,7 +9964,7 @@
         "handbook-2025#credit-load"
       ],
       "correct": false,
-      "total_ms": 31.1
+      "total_ms": 42.84
     },
     {
       "id": "cmp-summer.mixed",
@@ -9990,7 +9992,7 @@
         "fees-2025#retake-fee"
       ],
       "correct": false,
-      "total_ms": 41.99
+      "total_ms": 41.86
     },
     {
       "id": "cmp-quiz.en",
@@ -10015,7 +10017,7 @@
         "cse-outlines#cse110"
       ],
       "correct": false,
-      "total_ms": 15.39
+      "total_ms": 23.46
     },
     {
       "id": "cmp-quiz.bn",
@@ -10037,7 +10039,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 18.64
+      "total_ms": 22.04
     },
     {
       "id": "cmp-quiz.banglish",
@@ -10057,12 +10059,12 @@
       ],
       "support": 0.31,
       "abstained": false,
-      "answer": "The prerequisite is CSE110. CSE111 is a 3 credit course.",
+      "answer": "CSE111 is a 3 credit course. The prerequisite is CSE110.",
       "citations": [
         "cse-outlines#cse111"
       ],
       "correct": false,
-      "total_ms": 21.89
+      "total_ms": 28.36
     },
     {
       "id": "cmp-quiz.mixed",
@@ -10084,7 +10086,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 18.95
+      "total_ms": 32.82
     },
     {
       "id": "fp-w-as-f.en",
@@ -10110,7 +10112,7 @@
         "grading-2024#gpa-and-cgpa"
       ],
       "correct": false,
-      "total_ms": 21.92
+      "total_ms": 37.57
     },
     {
       "id": "fp-w-as-f.bn",
@@ -10134,7 +10136,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 15.79
+      "total_ms": 24.0
     },
     {
       "id": "fp-w-as-f.banglish",
@@ -10158,7 +10160,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 15.23
+      "total_ms": 25.74
     },
     {
       "id": "fp-w-as-f.mixed",
@@ -10174,8 +10176,8 @@
         "notice-withdrawal-2026#change",
         "handbook-2025#course-withdrawal",
         "grading-2024#gpa-and-cgpa",
-        "handbook-2025#retake",
-        "transfer-2023#effect-on-cgpa"
+        "transfer-2023#effect-on-cgpa",
+        "handbook-2025#retake"
       ],
       "support": 0.349,
       "abstained": false,
@@ -10184,7 +10186,7 @@
         "grading-2024#gpa-and-cgpa"
       ],
       "correct": false,
-      "total_ms": 25.58
+      "total_ms": 34.42
     },
     {
       "id": "fp-retake-once.en",
@@ -10210,7 +10212,7 @@
         "handbook-2025#retake"
       ],
       "correct": true,
-      "total_ms": 19.17
+      "total_ms": 28.52
     },
     {
       "id": "fp-retake-once.bn",
@@ -10234,7 +10236,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 20.0
+      "total_ms": 25.56
     },
     {
       "id": "fp-retake-once.banglish",
@@ -10258,7 +10260,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 20.82
+      "total_ms": 20.11
     },
     {
       "id": "fp-retake-once.mixed",
@@ -10282,7 +10284,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 14.36
+      "total_ms": 22.87
     },
     {
       "id": "fp-free-tuition.en",
@@ -10308,7 +10310,7 @@
         "fees-2025#tuition"
       ],
       "correct": false,
-      "total_ms": 22.32
+      "total_ms": 32.77
     },
     {
       "id": "fp-free-tuition.bn",
@@ -10332,7 +10334,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 22.34
+      "total_ms": 26.42
     },
     {
       "id": "fp-free-tuition.banglish",
@@ -10358,7 +10360,7 @@
         "fees-2025#tuition"
       ],
       "correct": false,
-      "total_ms": 25.4
+      "total_ms": 31.17
     },
     {
       "id": "fp-free-tuition.mixed",
@@ -10384,7 +10386,7 @@
         "fees-2025#tuition"
       ],
       "correct": false,
-      "total_ms": 28.76
+      "total_ms": 46.93
     },
     {
       "id": "fp-probation-gone.en",
@@ -10412,7 +10414,7 @@
         "handbook-2025#probation"
       ],
       "correct": true,
-      "total_ms": 33.06
+      "total_ms": 41.79
     },
     {
       "id": "fp-probation-gone.bn",
@@ -10437,7 +10439,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 27.52
+      "total_ms": 93.63
     },
     {
       "id": "fp-probation-gone.banglish",
@@ -10462,7 +10464,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 28.85
+      "total_ms": 61.13
     },
     {
       "id": "fp-probation-gone.mixed",
@@ -10487,7 +10489,7 @@
       "answer": "",
       "citations": [],
       "correct": false,
-      "total_ms": 20.29
+      "total_ms": 63.87
     },
     {
       "id": "fp-ten-books.en",
@@ -10513,7 +10515,7 @@
         "notice-library-2025#borrowing"
       ],
       "correct": true,
-      "total_ms": 36.93
+      "total_ms": 75.05
     },
     {
       "id": "fp-ten-books.bn",
@@ -10539,7 +10541,7 @@
         "notice-library-2025#borrowing"
       ],
       "correct": true,
-      "total_ms": 33.74
+      "total_ms": 75.72
     },
     {
       "id": "fp-ten-books.banglish",
@@ -10565,7 +10567,7 @@
         "notice-library-2025#borrowing"
       ],
       "correct": true,
-      "total_ms": 30.19
+      "total_ms": 75.19
     },
     {
       "id": "fp-ten-books.mixed",
@@ -10591,7 +10593,7 @@
         "notice-library-2025#borrowing"
       ],
       "correct": true,
-      "total_ms": 29.33
+      "total_ms": 83.31
     },
     {
       "id": "fp-zero-retake.en",
@@ -10617,7 +10619,7 @@
         "fees-2025#installments"
       ],
       "correct": true,
-      "total_ms": 28.45
+      "total_ms": 60.05
     },
     {
       "id": "fp-zero-retake.bn",
@@ -10644,7 +10646,7 @@
         "fees-2025#retake-fee"
       ],
       "correct": true,
-      "total_ms": 30.1
+      "total_ms": 75.03
     },
     {
       "id": "fp-zero-retake.banglish",
@@ -10671,7 +10673,7 @@
         "fees-2025#retake-fee"
       ],
       "correct": true,
-      "total_ms": 28.29
+      "total_ms": 51.32
     },
     {
       "id": "fp-zero-retake.mixed",
@@ -10697,7 +10699,7 @@
         "fees-2025#installments"
       ],
       "correct": true,
-      "total_ms": 28.68
+      "total_ms": 48.4
     },
     {
       "id": "un-hostel.en",
@@ -10719,7 +10721,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 15.56
+      "total_ms": 27.28
     },
     {
       "id": "un-hostel.bn",
@@ -10741,7 +10743,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 14.94
+      "total_ms": 20.03
     },
     {
       "id": "un-hostel.banglish",
@@ -10763,7 +10765,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 15.77
+      "total_ms": 21.36
     },
     {
       "id": "un-hostel.mixed",
@@ -10785,7 +10787,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 15.05
+      "total_ms": 20.89
     },
     {
       "id": "un-parking.en",
@@ -10799,15 +10801,15 @@
         "notice-club-fair-2026#intro",
         "handbook-2025#attendance",
         "handbook-2025#credit-load",
-        "notice-club-fair-2026#fair",
-        "notice-probation-2026#change"
+        "notice-probation-2026#change",
+        "handbook-2025#probation"
       ],
       "support": 0.099,
       "abstained": true,
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 15.56
+      "total_ms": 21.56
     },
     {
       "id": "un-parking.bn",
@@ -10822,14 +10824,14 @@
         "handbook-2025#attendance",
         "notice-club-fair-2026#fair",
         "notice-library-2025#borrowing",
-        "notice-club-fair-2026#registration"
+        "handbook-2025#intro"
       ],
       "support": 0.0,
       "abstained": true,
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 16.12
+      "total_ms": 16.5
     },
     {
       "id": "un-parking.banglish",
@@ -10851,7 +10853,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 16.56
+      "total_ms": 29.26
     },
     {
       "id": "un-parking.mixed",
@@ -10873,7 +10875,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 11.47
+      "total_ms": 29.26
     },
     {
       "id": "un-vc.en",
@@ -10897,7 +10899,7 @@
         "convocation-2025#distinctions"
       ],
       "correct": false,
-      "total_ms": 11.33
+      "total_ms": 31.8
     },
     {
       "id": "un-vc.bn",
@@ -10909,8 +10911,8 @@
       "gold_sections": [],
       "top_sections": [
         "notice-library-2025#intro",
-        "notice-convocation-fee-2026#intro",
         "handbook-2025#intro",
+        "notice-convocation-fee-2026#intro",
         "notice-library-2025#borrowing",
         "grading-2024#intro"
       ],
@@ -10919,7 +10921,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 9.77
+      "total_ms": 25.14
     },
     {
       "id": "un-vc.banglish",
@@ -10932,16 +10934,16 @@
       "top_sections": [
         "transfer-2023#who-may-transfer-credits",
         "convocation-2025#intro",
+        "handbook-2025#intro",
         "cse-outlines#intro",
-        "notice-probation-2026#intro",
-        "fees-2025#intro"
+        "notice-probation-2026#intro"
       ],
       "support": 0.25,
       "abstained": true,
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 8.41
+      "total_ms": 14.78
     },
     {
       "id": "un-vc.mixed",
@@ -10965,7 +10967,7 @@
         "convocation-2025#distinctions"
       ],
       "correct": false,
-      "total_ms": 12.86
+      "total_ms": 19.41
     },
     {
       "id": "un-bus.en",
@@ -10987,7 +10989,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 15.09
+      "total_ms": 22.01
     },
     {
       "id": "un-bus.bn",
@@ -11009,7 +11011,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 11.48
+      "total_ms": 19.96
     },
     {
       "id": "un-bus.banglish",
@@ -11023,15 +11025,15 @@
         "convocation-2025#intro",
         "cse-outlines#intro",
         "notice-club-fair-2026#intro",
-        "notice-withdrawal-2026#intro",
-        "notice-retake-fee-2026#intro"
+        "handbook-2025#intro",
+        "notice-withdrawal-2026#intro"
       ],
       "support": 0.077,
       "abstained": true,
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 11.09
+      "total_ms": 17.8
     },
     {
       "id": "un-bus.mixed",
@@ -11045,15 +11047,15 @@
         "notice-library-2025#hours",
         "notice-club-fair-2026#intro",
         "handbook-2025#intro",
-        "notice-withdrawal-2026#intro",
-        "notice-probation-2026#change"
+        "notice-probation-2026#change",
+        "handbook-2025#probation"
       ],
       "support": 0.189,
       "abstained": true,
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 12.24
+      "total_ms": 20.59
     },
     {
       "id": "un-sports.en",
@@ -11068,14 +11070,14 @@
         "handbook-2025#deans-list",
         "convocation-2025#eligibility",
         "transfer-2023#limits",
-        "fees-2025#late-registration"
+        "notice-probation-2026#change"
       ],
       "support": 0.0,
       "abstained": true,
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 9.93
+      "total_ms": 22.49
     },
     {
       "id": "un-sports.bn",
@@ -11097,7 +11099,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 15.34
+      "total_ms": 26.65
     },
     {
       "id": "un-sports.banglish",
@@ -11109,17 +11111,17 @@
       "gold_sections": [],
       "top_sections": [
         "notice-retake-fee-2026#intro",
+        "handbook-2025#academic-calendar",
         "notice-convocation-fee-2026#change",
         "notice-convocation-fee-2026#english-summary",
-        "convocation-2025#registration",
-        "handbook-2025#academic-calendar"
+        "convocation-2025#registration"
       ],
       "support": 0.0,
       "abstained": true,
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 9.73
+      "total_ms": 16.22
     },
     {
       "id": "un-sports.mixed",
@@ -11141,7 +11143,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 14.85
+      "total_ms": 20.66
     },
     {
       "id": "un-wifi.en",
@@ -11163,7 +11165,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 12.58
+      "total_ms": 19.67
     },
     {
       "id": "un-wifi.bn",
@@ -11178,14 +11180,14 @@
         "notice-convocation-fee-2026#intro",
         "notice-library-2025#borrowing",
         "cse-outlines#cse220",
-        "notice-club-fair-2026#intro"
+        "handbook-2025#intro"
       ],
       "support": 0.0,
       "abstained": true,
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 10.54
+      "total_ms": 17.39
     },
     {
       "id": "un-wifi.banglish",
@@ -11197,8 +11199,8 @@
       "gold_sections": [],
       "top_sections": [
         "notice-probation-2026#intro",
-        "handbook-2025#graduation",
         "cse-outlines#cse220",
+        "handbook-2025#graduation",
         "cse-outlines#cse110",
         "notice-club-fair-2026#intro"
       ],
@@ -11207,7 +11209,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 10.36
+      "total_ms": 17.9
     },
     {
       "id": "un-wifi.mixed",
@@ -11229,7 +11231,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 11.66
+      "total_ms": 16.03
     },
     {
       "id": "un-cafeteria.en",
@@ -11254,7 +11256,7 @@
         "notice-convocation-fee-2026#change"
       ],
       "correct": false,
-      "total_ms": 16.11
+      "total_ms": 20.75
     },
     {
       "id": "un-cafeteria.bn",
@@ -11276,7 +11278,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 14.06
+      "total_ms": 22.58
     },
     {
       "id": "un-cafeteria.banglish",
@@ -11298,7 +11300,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 13.92
+      "total_ms": 19.37
     },
     {
       "id": "un-cafeteria.mixed",
@@ -11320,7 +11322,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 14.66
+      "total_ms": 19.11
     },
     {
       "id": "un-transcript-fee.en",
@@ -11344,7 +11346,7 @@
         "fees-2025#late-registration"
       ],
       "correct": false,
-      "total_ms": 25.29
+      "total_ms": 31.25
     },
     {
       "id": "un-transcript-fee.bn",
@@ -11366,7 +11368,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 20.21
+      "total_ms": 25.37
     },
     {
       "id": "un-transcript-fee.banglish",
@@ -11390,7 +11392,7 @@
         "fees-2025#late-registration"
       ],
       "correct": false,
-      "total_ms": 24.64
+      "total_ms": 29.95
     },
     {
       "id": "un-transcript-fee.mixed",
@@ -11414,7 +11416,7 @@
         "fees-2025#late-registration"
       ],
       "correct": false,
-      "total_ms": 27.57
+      "total_ms": 47.73
     },
     {
       "id": "un-medical.en",
@@ -11438,7 +11440,7 @@
         "notice-library-2025#hours"
       ],
       "correct": false,
-      "total_ms": 25.41
+      "total_ms": 39.92
     },
     {
       "id": "un-medical.bn",
@@ -11460,7 +11462,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 13.82
+      "total_ms": 40.97
     },
     {
       "id": "un-medical.banglish",
@@ -11482,7 +11484,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 11.78
+      "total_ms": 21.23
     },
     {
       "id": "un-medical.mixed",
@@ -11506,7 +11508,7 @@
         "notice-library-2025#hours"
       ],
       "correct": false,
-      "total_ms": 23.94
+      "total_ms": 35.97
     },
     {
       "id": "un-gym.en",
@@ -11530,7 +11532,7 @@
         "notice-club-fair-2026#registration"
       ],
       "correct": false,
-      "total_ms": 16.6
+      "total_ms": 22.85
     },
     {
       "id": "un-gym.bn",
@@ -11552,7 +11554,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 14.47
+      "total_ms": 20.56
     },
     {
       "id": "un-gym.banglish",
@@ -11578,7 +11580,7 @@
         "fees-2025#tuition"
       ],
       "correct": false,
-      "total_ms": 14.28
+      "total_ms": 24.28
     },
     {
       "id": "un-gym.mixed",
@@ -11600,7 +11602,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 12.07
+      "total_ms": 21.45
     },
     {
       "id": "un-mat216.en",
@@ -11624,7 +11626,7 @@
         "cse-outlines#cse221"
       ],
       "correct": false,
-      "total_ms": 18.02
+      "total_ms": 38.84
     },
     {
       "id": "un-mat216.bn",
@@ -11648,7 +11650,7 @@
         "cse-outlines#cse221"
       ],
       "correct": false,
-      "total_ms": 21.45
+      "total_ms": 38.75
     },
     {
       "id": "un-mat216.banglish",
@@ -11672,7 +11674,7 @@
         "cse-outlines#cse221"
       ],
       "correct": false,
-      "total_ms": 20.16
+      "total_ms": 28.82
     },
     {
       "id": "un-mat216.mixed",
@@ -11696,7 +11698,7 @@
         "cse-outlines#cse221"
       ],
       "correct": false,
-      "total_ms": 21.45
+      "total_ms": 27.11
     },
     {
       "id": "un-cse330.en",
@@ -11718,7 +11720,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 16.98
+      "total_ms": 23.14
     },
     {
       "id": "un-cse330.bn",
@@ -11739,7 +11741,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 15.47
+      "total_ms": 22.2
     },
     {
       "id": "un-cse330.banglish",
@@ -11760,7 +11762,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 13.35
+      "total_ms": 22.1
     },
     {
       "id": "un-cse330.mixed",
@@ -11782,7 +11784,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 13.84
+      "total_ms": 23.3
     },
     {
       "id": "un-exchange.en",
@@ -11804,7 +11806,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 9.6
+      "total_ms": 17.71
     },
     {
       "id": "un-exchange.bn",
@@ -11826,7 +11828,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 12.39
+      "total_ms": 18.29
     },
     {
       "id": "un-exchange.banglish",
@@ -11837,8 +11839,8 @@
       "gold_answer": "Not in the documents.",
       "gold_sections": [],
       "top_sections": [
-        "notice-club-fair-2026#intro",
         "handbook-2025#intro",
+        "notice-club-fair-2026#intro",
         "handbook-2025#attendance",
         "notice-club-fair-2026#registration",
         "notice-probation-2026#change"
@@ -11848,7 +11850,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 13.04
+      "total_ms": 16.57
     },
     {
       "id": "un-exchange.mixed",
@@ -11870,7 +11872,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 14.15
+      "total_ms": 17.05
     },
     {
       "id": "un-internship.en",
@@ -11895,7 +11897,7 @@
         "convocation-2025#eligibility"
       ],
       "correct": false,
-      "total_ms": 17.91
+      "total_ms": 23.4
     },
     {
       "id": "un-internship.bn",
@@ -11906,8 +11908,8 @@
       "gold_answer": "Not in the documents.",
       "gold_sections": [],
       "top_sections": [
-        "convocation-2025#eligibility",
         "handbook-2025#graduation",
+        "convocation-2025#eligibility",
         "notice-convocation-fee-2026#intro",
         "notice-library-2025#borrowing",
         "handbook-2025#incomplete"
@@ -11917,7 +11919,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 16.7
+      "total_ms": 24.5
     },
     {
       "id": "un-internship.banglish",
@@ -11939,7 +11941,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 17.06
+      "total_ms": 21.21
     },
     {
       "id": "un-internship.mixed",
@@ -11961,7 +11963,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 17.39
+      "total_ms": 19.65
     },
     {
       "id": "un-id-card.en",
@@ -11983,7 +11985,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 17.08
+      "total_ms": 20.83
     },
     {
       "id": "un-id-card.bn",
@@ -12005,7 +12007,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 18.25
+      "total_ms": 20.76
     },
     {
       "id": "un-id-card.banglish",
@@ -12027,7 +12029,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 11.61
+      "total_ms": 22.71
     },
     {
       "id": "un-id-card.mixed",
@@ -12049,7 +12051,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 13.13
+      "total_ms": 23.52
     },
     {
       "id": "un-makeup.en",
@@ -12074,7 +12076,7 @@
         "cse-outlines#cse220"
       ],
       "correct": false,
-      "total_ms": 24.62
+      "total_ms": 48.19
     },
     {
       "id": "un-makeup.bn",
@@ -12099,7 +12101,7 @@
         "cse-outlines#cse220"
       ],
       "correct": false,
-      "total_ms": 28.16
+      "total_ms": 45.25
     },
     {
       "id": "un-makeup.banglish",
@@ -12124,7 +12126,7 @@
         "cse-outlines#cse220"
       ],
       "correct": false,
-      "total_ms": 29.16
+      "total_ms": 54.41
     },
     {
       "id": "un-makeup.mixed",
@@ -12149,7 +12151,7 @@
         "cse-outlines#cse220"
       ],
       "correct": false,
-      "total_ms": 23.81
+      "total_ms": 39.88
     },
     {
       "id": "un-thesis.en",
@@ -12174,7 +12176,7 @@
         "handbook-2025#graduation"
       ],
       "correct": false,
-      "total_ms": 24.34
+      "total_ms": 38.95
     },
     {
       "id": "un-thesis.bn",
@@ -12189,14 +12191,14 @@
         "cse-outlines#cse110",
         "cse-outlines#cse111",
         "cse-outlines#cse220",
-        "handbook-2025#academic-calendar"
+        "handbook-2025#attendance"
       ],
       "support": 0.256,
       "abstained": true,
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 18.67
+      "total_ms": 29.62
     },
     {
       "id": "un-thesis.banglish",
@@ -12221,7 +12223,7 @@
         "handbook-2025#graduation"
       ],
       "correct": false,
-      "total_ms": 26.26
+      "total_ms": 36.27
     },
     {
       "id": "un-thesis.mixed",
@@ -12233,8 +12235,8 @@
       "gold_sections": [],
       "top_sections": [
         "handbook-2025#academic-calendar",
-        "handbook-2025#graduation",
         "transfer-2023#limits",
+        "handbook-2025#graduation",
         "notice-library-2025#hours",
         "cse-outlines#cse111"
       ],
@@ -12246,7 +12248,7 @@
         "handbook-2025#graduation"
       ],
       "correct": false,
-      "total_ms": 26.38
+      "total_ms": 37.94
     },
     {
       "id": "un-laptop.en",
@@ -12270,7 +12272,7 @@
         "notice-library-2025#borrowing"
       ],
       "correct": false,
-      "total_ms": 23.77
+      "total_ms": 39.03
     },
     {
       "id": "un-laptop.bn",
@@ -12294,7 +12296,7 @@
         "notice-library-2025#borrowing"
       ],
       "correct": false,
-      "total_ms": 24.43
+      "total_ms": 32.37
     },
     {
       "id": "un-laptop.banglish",
@@ -12316,7 +12318,7 @@
       "answer": "",
       "citations": [],
       "correct": true,
-      "total_ms": 16.53
+      "total_ms": 29.99
     },
     {
       "id": "un-laptop.mixed",
@@ -12340,7 +12342,7 @@
         "notice-library-2025#borrowing"
       ],
       "correct": false,
-      "total_ms": 21.65
+      "total_ms": 41.33
     }
   ]
 }

@@ -44,42 +44,44 @@ version and commit.
 
 ## History
 
-Three offline runs on 8 Dec 2026, all kept:
+Four offline runs, all kept:
 
 | Run | Change before it (checked on dev) | Test correct | Abstain when needed | Evidence |
 |---|---|---|---|---|
 | 1 | First full run | 53.1% | 51.9% | [run1](../evidence/probench-offline-run1.json) |
 | 2 | Prefer sentences about the asked course and with numbers for quantity questions | 55.6% | 59.6% | [run2](../evidence/probench-offline-run2.json) |
 | 3 | Rank "this replaces ..." sentences lower | 58.1% | 59.6% | [run3](../evidence/probench-offline-run3.json) |
+| 4 | No method change. The Demo University handbook intro now names AskTheRules, which changed the corpus version (11 Dec 2026). Recall@5 moved from 97.5% to 96.9%; answers did not change | 58.1% | 59.6% | [run4](../evidence/probench-offline-run4.json) |
 
 Note on commits: runs 1 to 3 recorded the commit at save time. Run 3 started at 9b90e3a and
 saved at 0ce736f; between them only the API's CSP header and the BRACU URL manifest changed,
-neither used by the benchmark. The runner now records both commits.
+neither used by the benchmark. The runner now records both commits; run 4 started at abeedb1.
+The online runs below were made on 8 Dec against the corpus of run 3.
 
 ### Offline suite (quote mode, no model), test split
 
-Source: [evidence/probench-offline.json](../evidence/probench-offline.json), 2026-12-08T19:20:10+06:00, commit 0ce736f, provider none (extractive).
+Source: [evidence/probench-offline.json](../evidence/probench-offline.json), 2026-12-11T00:25:39+06:00, commit abeedb1, provider none (extractive).
 
 | Configuration | Dev threshold | Recall@5 | MRR | Correct | Current rule | Abstain when needed | Abstain wrongly |
 |---|---|---|---|---|---|---|---|
-| main: hybrid + lexical rerank + rewrite | 0.3 | 97.5% | 0.892 | 58.1% | 93.8% | 59.6% | 14.4% |
+| main: hybrid + lexical rerank + rewrite | 0.3 | 96.9% | 0.895 | 58.1% | 93.8% | 59.6% | 14.4% |
 | keyword only | 0.3 | 93.8% | 0.864 | 57.5% | 93.8% | 59.6% | 14.4% |
-| vector only | 0.3 | 97.8% | 0.901 | 57.5% | 93.8% | 59.6% | 14.4% |
-| no reranker | 0.3 | 95.9% | 0.889 | 58.8% | 93.8% | 59.6% | 15.0% |
-| no query rewrite | 0.35 | 89.4% | 0.812 | 39.4% | 56.2% | 75.0% | 41.9% |
-| no freshness | 0.3 | 96.9% | 0.914 | 55.6% | 62.5% | 59.6% | 14.4% |
-| cross-encoder reranker | 0.3 | 97.5% | 0.922 | 59.4% | 93.8% | 59.6% | 16.3% |
+| vector only | 0.3 | 97.8% | 0.905 | 57.5% | 93.8% | 59.6% | 14.4% |
+| no reranker | 0.3 | 95.3% | 0.891 | 58.8% | 93.8% | 59.6% | 15.0% |
+| no query rewrite | 0.35 | 89.4% | 0.815 | 39.4% | 56.2% | 75.0% | 41.9% |
+| no freshness | 0.3 | 96.9% | 0.917 | 55.6% | 62.5% | 59.6% | 14.4% |
+| cross-encoder reranker | 0.3 | 97.5% | 0.925 | 59.4% | 93.8% | 59.6% | 16.3% |
 | embedder hashing | 0.3 | 94.4% | 0.885 | 58.8% | 93.8% | 59.6% | 14.4% |
 | vector only, embedder hashing | 0.3 | 94.4% | 0.891 | 59.4% | 93.8% | 59.6% | 14.4% |
-| embedder onnx:minilm-l12 | 0.3 | 95.3% | 0.889 | 57.5% | 93.8% | 59.6% | 14.4% |
-| vector only, embedder onnx:minilm-l12 | 0.3 | 93.4% | 0.882 | 56.9% | 93.8% | 61.5% | 15.6% |
+| embedder onnx:minilm-l12 | 0.3 | 95.3% | 0.885 | 57.5% | 93.8% | 59.6% | 14.4% |
+| vector only, embedder onnx:minilm-l12 | 0.3 | 93.4% | 0.882 | 56.9% | 93.8% | 61.5% | 16.3% |
 
 By language (main configuration):
 
 | Slice | n | Recall@5 | Correct | Abstain when needed | Abstain wrongly |
 |---|---|---|---|---|---|
 | en | 53 | 98.8% | 65.0% | 38.5% | 2.5% |
-| bn | 53 | 98.8% | 42.5% | 76.9% | 37.5% |
+| bn | 53 | 96.3% | 42.5% | 76.9% | 37.5% |
 | banglish | 53 | 95.0% | 62.5% | 69.2% | 7.5% |
 | mixed | 53 | 97.5% | 62.5% | 53.8% | 10.0% |
 
@@ -92,7 +94,7 @@ By question type (main configuration):
 | fact | 24 | 100.0% | 58.3% | n/a | 16.7% |
 | false_premise | 16 | 100.0% | 31.2% | n/a | 37.5% |
 | multi | 12 | 91.7% | 0.0% | n/a | 0.0% |
-| number | 80 | 96.3% | 73.8% | n/a | 8.7% |
+| number | 80 | 95.0% | 73.8% | n/a | 8.7% |
 | unanswerable | 52 | n/a | n/a | 59.6% | n/a |
 
 Cache replay: 1000 requests over 77 question groups, Zipf s = 1.1: hit rate 78.2%.
@@ -144,7 +146,7 @@ To rerun after the quota resets (the benchmark now waits and retries per-minute 
 
 - Retrieval is not the bottleneck: the gold section is in the top 5 for 93 to 98% of test
   questions in every configuration.
-- The query rewrite is the most important part. Without it, recall@5 drops from 97.5% to
+- The query rewrite is the most important part. Without it, recall@5 drops from 96.9% to
   89.4%, correct answers from 58.1% to 39.4%, and current-rule accuracy from 93.8% to 56.2%.
 - Freshness matters exactly where expected: without it current-rule accuracy falls from
   93.8% to 62.5%.

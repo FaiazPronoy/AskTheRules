@@ -42,8 +42,8 @@ the older one.
 
 ## What the ablations say
 
-See [benchmark.md](benchmark.md). In short, on this small corpus (run 3, test split):
+See [benchmark.md](benchmark.md). In short, on this small corpus (run 4, test split):
 retrieval is strong in every mode (recall@5 0.934 to 0.978); the query rewrite matters most
-(turning it off drops correct answers from 0.581 to 0.394 and recall@5 from 0.975 to
+(turning it off drops correct answers from 0.581 to 0.394 and recall@5 from 0.969 to
 0.894); the cross-encoder is slightly ahead on correct answers (0.594 against 0.581) but
-took 444 s for the suite against 15 s, so the lexical reranker stays the default.
+took 462 s for the suite against 30 s, so the lexical reranker stays the default.

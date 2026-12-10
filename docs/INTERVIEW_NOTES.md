@@ -14,7 +14,7 @@ benchmark measures my corpus, not the messy real one. The real URLs sit in
 
 A wrong confident answer about a fee or a deadline costs a student more than "the documents
 do not say this". ProBench is 23% unanswerable, and both sides are reported: abstain when it
-should (0.596 on test, run 3) and abstain when it should not (0.144). The threshold is tuned
+should (0.596 on test, run 4) and abstain when it should not (0.144). The threshold is tuned
 on dev only. The weak number here is the honest headline: offline support scoring separates
 answerable from unanswerable questions only moderately.
 
@@ -45,7 +45,7 @@ rules. It is the single biggest lever in the ablations (correct answers 0.581 wi
 "Newest document wins" is wrong when a notice changes one section of a handbook. The
 manifest declares which section a notice amends and from when; retrieval puts the notice in
 front of that section and the answer names both. Cost: someone has to declare amendments on
-upload. Turning freshness off drops current-rule accuracy from 0.938 to 0.625 (run 3, test).
+upload. Turning freshness off drops current-rule accuracy from 0.938 to 0.625 (run 4, test).
 
 ## 7. A line protocol for generation instead of JSON
 

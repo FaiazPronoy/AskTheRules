@@ -112,11 +112,11 @@ Scoring is rule-based: an answer is correct when it states every required fact (
 must match), and an unanswerable question is correct only if the system abstains.
 
 Headline, quote mode (no model), test split, 212 questions
-([evidence/probench-offline.json](evidence/probench-offline.json); run 3, started at commit 9b90e3a):
+([evidence/probench-offline.json](evidence/probench-offline.json); run 4, commit abeedb1):
 
 | Metric | Main | Query rewrite off | Freshness off |
 |---|---|---|---|
-| Gold section in top 5 | 97.5% | 89.4% | 96.9% |
+| Gold section in top 5 | 96.9% | 89.4% | 96.9% |
 | Correct (answerable) | 58.1% | 39.4% | 55.6% |
 | Current rule used | 93.8% | 56.2% | 62.5% |
 | Abstains when it should | 59.6% | 75.0% | 59.6% |
