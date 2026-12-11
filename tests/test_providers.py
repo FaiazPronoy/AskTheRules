@@ -11,13 +11,16 @@ from asktherules.providers.llm import GeminiLLM, LLMError, RateLimited, _error_s
 
 def body(quota: str, delay: str | None = "12s") -> bytes:
     details: list[dict[str, object]] = [
-        {"@type": "type.googleapis.com/google.rpc.QuotaFailure",
-         "violations": [{"quotaId": quota}]},
+        {
+            "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+            "violations": [{"quotaId": quota}],
+        },
     ]
     if delay:
         details.append({"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": delay})
-    return json.dumps({"error": {"code": 429, "message": "You exceeded your current quota",
-                                 "details": details}}).encode()
+    return json.dumps(
+        {"error": {"code": 429, "message": "You exceeded your current quota", "details": details}}
+    ).encode()
 
 
 def test_error_summary_keeps_quota_and_delay() -> None:

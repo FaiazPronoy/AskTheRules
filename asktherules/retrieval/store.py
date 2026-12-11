@@ -242,9 +242,7 @@ class SQLiteStore:
         self._meta_cache = None
 
     @staticmethod
-    def _document_row(
-        c: sqlite3.Connection, meta: DocumentMeta, title: str, version: int
-    ) -> None:
+    def _document_row(c: sqlite3.Connection, meta: DocumentMeta, title: str, version: int) -> None:
         amends = json.dumps([{"doc": a.doc, "section": a.section} for a in meta.amends])
         c.execute(
             """INSERT INTO documents VALUES (?,?,?,?,?,?,?,?,?,?)

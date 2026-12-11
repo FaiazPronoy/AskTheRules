@@ -52,8 +52,13 @@ def verify(store: SQLiteStore, questions: list[Question]) -> dict[str, Any]:
     }
 
 
-def write_review_sample(store: SQLiteStore, questions: list[Question], seed: int,
-                        path: Path = ROOT / "bench" / "review_sample.csv", n: int = 100) -> Path:
+def write_review_sample(
+    store: SQLiteStore,
+    questions: list[Question],
+    seed: int,
+    path: Path = ROOT / "bench" / "review_sample.csv",
+    n: int = 100,
+) -> Path:
     """A stratified sample for a human to check: 25 per language from the test split.
     It quotes at most 300 characters of the gold passage, from the fictional corpus."""
     rng = random.Random(seed)
@@ -63,14 +68,37 @@ def write_review_sample(store: SQLiteStore, questions: list[Question], seed: int
         sample += rng.sample(pool, min(n // 4, len(pool)))
     with path.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["id", "language", "type", "question", "gold_answer", "gold_sections",
-                    "gold_text_excerpt", "reviewer_ok (y/n)", "reviewer_note"])
+        w.writerow(
+            [
+                "id",
+                "language",
+                "type",
+                "question",
+                "gold_answer",
+                "gold_sections",
+                "gold_text_excerpt",
+                "reviewer_ok (y/n)",
+                "reviewer_note",
+            ]
+        )
         for q in sample:
             excerpt = " | ".join(
                 " ".join(c.text for c in store.chunks_for_section(*k.split("#", 1)))[:300]
-                for k in q.gold_sections)
-            w.writerow([q.id, q.language, q.type, q.question, q.gold_answer,
-                        ";".join(q.gold_sections), excerpt, "", ""])
+                for k in q.gold_sections
+            )
+            w.writerow(
+                [
+                    q.id,
+                    q.language,
+                    q.type,
+                    q.question,
+                    q.gold_answer,
+                    ";".join(q.gold_sections),
+                    excerpt,
+                    "",
+                    "",
+                ]
+            )
     return path
 
 
@@ -86,6 +114,7 @@ if __name__ == "__main__":
     ensure_corpus(st, settings)
     qs = load_questions()
     report = verify(st, qs)
-    print(json.dumps({k: v for k, v in report.items() if k != "cells"}, indent=2,
-                     ensure_ascii=False))
+    print(
+        json.dumps({k: v for k, v in report.items() if k != "cells"}, indent=2, ensure_ascii=False)
+    )
     sys.exit(1 if report["problems"] else 0)

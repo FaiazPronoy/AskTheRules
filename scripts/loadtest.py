@@ -51,15 +51,22 @@ async def one(client: httpx.AsyncClient, q: str) -> dict[str, Any]:
                 cached = True
             if '"type": "done"' in line or '"type":"done"' in line:
                 first = first or (time.perf_counter() - t0) * 1000
-    return {"status": status, "total_ms": (time.perf_counter() - t0) * 1000,
-            "first_ms": first, "cached": cached}
+    return {
+        "status": status,
+        "total_ms": (time.perf_counter() - t0) * 1000,
+        "first_ms": first,
+        "cached": cached,
+    }
 
 
-async def drive(base: str, questions: list[str], concurrency: int) -> tuple[list[dict[str, Any]], float]:
+async def drive(
+    base: str, questions: list[str], concurrency: int
+) -> tuple[list[dict[str, Any]], float]:
     sem = asyncio.Semaphore(concurrency)
     results: list[dict[str, Any]] = []
     limits = httpx.Limits(max_connections=concurrency)
     async with httpx.AsyncClient(base_url=base, timeout=60, limits=limits) as client:
+
         async def task(q: str) -> None:
             async with sem:
                 try:
@@ -87,9 +94,15 @@ def main() -> None:
     tmp = Path(tempfile.mkdtemp(prefix="asktherules-load-"))
     db = tmp / "load.db"
     shutil.copy(src, db)
-    settings = Settings(data_dir=tmp, db_path=db, llm="none", rate_per_minute_ip=10**6,
-                        rate_per_minute_user=10**6, admin_password="load-test-only",
-                        session_secret="l" * 32)
+    settings = Settings(
+        data_dir=tmp,
+        db_path=db,
+        llm="none",
+        rate_per_minute_ip=10**6,
+        rate_per_minute_user=10**6,
+        admin_password="load-test-only",
+        session_secret="l" * 32,
+    )
     app = create_app(settings, llm=None, start_worker=False)
     port = free_port()
     server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
@@ -118,12 +131,22 @@ def main() -> None:
 
     def lat(rs: list[dict[str, Any]], key: str) -> dict[str, float | None]:
         xs = [float(r[key]) for r in rs if r.get(key) is not None]
-        return {"p50": percentile(xs, 50), "p95": percentile(xs, 95), "max": max(xs) if xs else None}
+        return {
+            "p50": percentile(xs, 50),
+            "p95": percentile(xs, 95),
+            "max": max(xs) if xs else None,
+        }
 
     out = {
-        "meta": meta(seed=args.seed, suite="loadtest", provider="none (quote mode)", model=None,
-                     server="uvicorn, 1 process, 127.0.0.1", embedder=settings.embedder,
-                     note="Client and server on the same machine."),
+        "meta": meta(
+            seed=args.seed,
+            suite="loadtest",
+            provider="none (quote mode)",
+            model=None,
+            server="uvicorn, 1 process, 127.0.0.1",
+            embedder=settings.embedder,
+            note="Client and server on the same machine.",
+        ),
         "requests": args.requests,
         "concurrency": args.concurrency,
         "wall_s": round(wall, 2),
@@ -136,9 +159,11 @@ def main() -> None:
         "cached_total_ms": lat(hits, "total_ms"),
     }
     path = save(f"loadtest-c{args.concurrency}.json", out)
-    print(f"{len(ok)}/{len(results)} ok, {out['throughput_rps']} req/s, "
-          f"p95 total {out['total_ms']['p95']} ms, p95 uncached {out['uncached_total_ms']['p95']} ms, "
-          f"cache hits {out['cache_hit_rate']}")
+    print(
+        f"{len(ok)}/{len(results)} ok, {out['throughput_rps']} req/s, "
+        f"p95 total {out['total_ms']['p95']} ms, p95 uncached {out['uncached_total_ms']['p95']} ms, "
+        f"cache hits {out['cache_hit_rate']}"
+    )
     print(f"saved {path}")
 
 

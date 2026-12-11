@@ -35,13 +35,15 @@ def client(tmp_path: Path, demo_db: Path) -> Iterator[TestClient]:
 
 
 def engine(store: SQLiteStore, llm: Any) -> Engine:
-    cfg = EngineConfig(retrieval=RetrievalConfig(embedder="hashing", as_of=AS_OF),
-                       abstain_threshold=0.3)
+    cfg = EngineConfig(
+        retrieval=RetrievalConfig(embedder="hashing", as_of=AS_OF), abstain_threshold=0.3
+    )
     return Engine(store, cfg, llm)
 
 
-def test_question_with_a_url_never_fetches_it(client: TestClient,
-                                              monkeypatch: pytest.MonkeyPatch) -> None:
+def test_question_with_a_url_never_fetches_it(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
     calls: list[str] = []
 
     def no_network(*args: Any, **kwargs: Any) -> None:
@@ -118,8 +120,9 @@ def test_security_headers_are_set(client: TestClient) -> None:
 def test_login_is_rate_limited(tmp_path: Path, demo_db: Path) -> None:
     app = create_app(settings(tmp_path, demo_db), llm=None)
     with TestClient(app) as c:
-        codes = [c.post("/api/admin/login", json={"password": "guess"}).status_code
-                 for _ in range(7)]
+        codes = [
+            c.post("/api/admin/login", json={"password": "guess"}).status_code for _ in range(7)
+        ]
     assert codes[:5] == [401] * 5
     assert codes[-1] == 429
 

@@ -35,13 +35,21 @@ def load_questions(path: Path = QUESTIONS) -> list[Question]:
         if not line.strip():
             continue
         d = json.loads(line)
-        out.append(Question(
-            id=d["id"], group=d["group"], language=d["language"], type=d["type"],
-            question=d["question"], answerable=d["answerable"],
-            gold_sections=tuple(d["gold_sections"]),
-            facts=tuple(tuple(g) for g in d["facts"]), gold_answer=d["gold_answer"],
-            split=d["split"], hand_checked=bool(d.get("hand_checked")),
-        ))
+        out.append(
+            Question(
+                id=d["id"],
+                group=d["group"],
+                language=d["language"],
+                type=d["type"],
+                question=d["question"],
+                answerable=d["answerable"],
+                gold_sections=tuple(d["gold_sections"]),
+                facts=tuple(tuple(g) for g in d["facts"]),
+                gold_answer=d["gold_answer"],
+                split=d["split"],
+                hand_checked=bool(d.get("hand_checked")),
+            )
+        )
     return out
 
 

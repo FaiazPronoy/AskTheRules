@@ -116,7 +116,9 @@ class Worker:
             log.warning("marked %d unfinished ingestion job(s) as failed", n)
 
     def start(self) -> None:
-        self._thread = threading.Thread(target=self.run_forever, name="asktherules-worker", daemon=True)
+        self._thread = threading.Thread(
+            target=self.run_forever, name="asktherules-worker", daemon=True
+        )
         self._thread.start()
 
     def stop(self, timeout_s: float = 10.0) -> None:

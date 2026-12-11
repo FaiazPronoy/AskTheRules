@@ -122,7 +122,12 @@ def extractive_answer(
     for cand in scored[1:]:
         if len(chosen) >= max_sentences:
             break
-        if cand not in chosen and cand[2] != best[2] and cand[0] >= 0.85 * best[0] and cand[0] > 0.3:
+        if (
+            cand not in chosen
+            and cand[2] != best[2]
+            and cand[0] >= 0.85 * best[0]
+            and cand[0] > 0.3
+        ):
             chosen.append(cand)
 
     # Show the chosen sentences in reading order: by passage rank, then position in it.

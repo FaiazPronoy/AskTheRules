@@ -62,9 +62,7 @@ class Settings:
     llm_model: str | None = field(default_factory=lambda: os.environ.get("ATR_LLM_MODEL"))
     abstain_threshold: float = field(default_factory=lambda: _float("ATR_ABSTAIN", 0.3))
     redis_url: str | None = field(default_factory=lambda: os.environ.get("ATR_REDIS_URL"))
-    admin_password: str | None = field(
-        default_factory=lambda: os.environ.get("ATR_ADMIN_PASSWORD")
-    )
+    admin_password: str | None = field(default_factory=lambda: os.environ.get("ATR_ADMIN_PASSWORD"))
     session_secret: str = field(default_factory=lambda: os.environ.get("ATR_SESSION_SECRET", ""))
     daily_spend_usd: float = field(default_factory=lambda: _float("ATR_DAILY_SPEND_USD", 1.0))
     rate_per_minute_ip: int = field(default_factory=lambda: _int("ATR_RATE_IP", 30))

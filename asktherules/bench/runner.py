@@ -102,13 +102,16 @@ def score(results: list[QResult]) -> dict[str, Any]:
         tot += b
     changed = [r for r in ans if r.q.type == "changed"]
     changed_ok = [
-        r for r in changed
-        if r in correct and any(f"{c.doc_id}#{c.section_id}" == r.q.gold_sections[0]
-                                for c in r.answer.citations)
+        r
+        for r in changed
+        if r in correct
+        and any(f"{c.doc_id}#{c.section_id}" == r.q.gold_sections[0] for c in r.answer.citations)
     ]
     n_ans, n_una = len(ans) or 1, len(una) or 1
     out = {
-        "n": len(results), "answerable": len(ans), "unanswerable": len(una),
+        "n": len(results),
+        "answerable": len(ans),
+        "unanswerable": len(una),
         "retrieval": {
             "recall@5": round(statistics.mean(recall(r, 5) for r in ans), 3) if ans else None,
             "recall@10": round(statistics.mean(recall(r, 10) for r in ans), 3) if ans else None,
@@ -131,10 +134,14 @@ def score(results: list[QResult]) -> dict[str, Any]:
     firsts = [r.first_ms for r in results if r.first_ms]
     if totals:
         out["latency_ms"] = {
-            "first_sentence_p50": percentile(firsts, 50), "first_sentence_p95": percentile(firsts, 95),
-            "total_p50": percentile(totals, 50), "total_p95": percentile(totals, 95),
+            "first_sentence_p50": percentile(firsts, 50),
+            "first_sentence_p95": percentile(firsts, 95),
+            "total_p50": percentile(totals, 50),
+            "total_p95": percentile(totals, 95),
         }
-    out["cost_per_100_usd"] = round(100 * sum(r.cost_usd for r in results) / max(1, len(results)), 5)
+    out["cost_per_100_usd"] = round(
+        100 * sum(r.cost_usd for r in results) / max(1, len(results)), 5
+    )
     return out
 
 
@@ -157,8 +164,9 @@ class OfflineSuite:
             out.append((q, res, (time.perf_counter() - t) * 1000))
         return out
 
-    def answers(self, retrieved: list[tuple[Question, RetrievalResult, float]],
-                threshold: float) -> list[QResult]:
+    def answers(
+        self, retrieved: list[tuple[Question, RetrievalResult, float]], threshold: float
+    ) -> list[QResult]:
         idf = self.retriever.idf()
         cv = self.store.corpus_version()
         out = []
@@ -180,13 +188,19 @@ class OfflineSuite:
         test_results = self.answers(test, best)
         all_results = self.answers(retrieved, best)
         return {
-            "name": name, "config": cfg.label(), "threshold_from_dev": best,
+            "name": name,
+            "config": cfg.label(),
+            "threshold_from_dev": best,
             "dev_sweep": {str(k): round(v, 3) for k, v in sweep.items()},
             "test": score(test_results),
-            "test_by_language": {lang: score([r for r in test_results if r.q.language == lang])
-                                 for lang in ("en", "bn", "banglish", "mixed")},
-            "test_by_type": {t: score([r for r in test_results if r.q.type == t])
-                             for t in sorted({r.q.type for r in test_results})},
+            "test_by_language": {
+                lang: score([r for r in test_results if r.q.language == lang])
+                for lang in ("en", "bn", "banglish", "mixed")
+            },
+            "test_by_type": {
+                t: score([r for r in test_results if r.q.type == t])
+                for t in sorted({r.q.type for r in test_results})
+            },
             "all": score(all_results),
             "_results": all_results,
         }
@@ -215,8 +229,12 @@ def cache_replay(questions: list[Question], seed: int, requests: int = 1000) -> 
         if key in seen:
             hits += 1
         seen.add(key)
-    return {"requests": requests, "distinct_groups": len(groups), "zipf_s": 1.1,
-            "hit_rate": round(hits / requests, 3)}
+    return {
+        "requests": requests,
+        "distinct_groups": len(groups),
+        "zipf_s": 1.1,
+        "hit_rate": round(hits / requests, 3),
+    }
 
 
 def build_bench_store(path: Path, manifest: Path, embedders: list[str]) -> SQLiteStore:
@@ -227,8 +245,9 @@ def build_bench_store(path: Path, manifest: Path, embedders: list[str]) -> SQLit
     return store
 
 
-def run_offline(store: SQLiteStore, seed: int, embedders: list[str],
-                cross_encoder: bool) -> dict[str, Any]:
+def run_offline(
+    store: SQLiteStore, seed: int, embedders: list[str], cross_encoder: bool
+) -> dict[str, Any]:
     started_at_commit = git_commit()
     questions = load_questions()
     check = verify(store, questions)
@@ -256,36 +275,60 @@ def run_offline(store: SQLiteStore, seed: int, embedders: list[str],
         t = time.perf_counter()
         r = suite.run_config(name, cfg)
         r["seconds"] = round(time.perf_counter() - t, 1)
-        print(f"  {name:42} test correct {r['test']['answer']['correct_rate']:.3f}  "
-              f"abstain ok {r['test']['abstention']['correct_abstain_rate']:.3f}  "
-              f"r@5 {r['test']['retrieval']['recall@5']:.3f}  ({r['seconds']} s)", flush=True)
+        print(
+            f"  {name:42} test correct {r['test']['answer']['correct_rate']:.3f}  "
+            f"abstain ok {r['test']['abstention']['correct_abstain_rate']:.3f}  "
+            f"r@5 {r['test']['retrieval']['recall@5']:.3f}  ({r['seconds']} s)",
+            flush=True,
+        )
         runs.append(r)
     main = runs[0]
-    details = [{
-        "id": r.q.id, "language": r.q.language, "type": r.q.type, "split": r.q.split,
-        "question": r.q.question, "gold_answer": r.q.gold_answer,
-        "gold_sections": list(r.q.gold_sections), "top_sections": r.ranked_sections[:5],
-        "support": round(r.support, 3), "abstained": r.answer.abstained,
-        "answer": r.answer.text,
-        "citations": [f"{c.doc_id}#{c.section_id}" for c in r.answer.citations],
-        "correct": (not r.answer.abstained and facts_present(r.q.facts, r.answer.text))
-        if r.q.answerable else r.answer.abstained,
-        "total_ms": round(r.total_ms, 2),
-    } for r in main["_results"]]
+    details = [
+        {
+            "id": r.q.id,
+            "language": r.q.language,
+            "type": r.q.type,
+            "split": r.q.split,
+            "question": r.q.question,
+            "gold_answer": r.q.gold_answer,
+            "gold_sections": list(r.q.gold_sections),
+            "top_sections": r.ranked_sections[:5],
+            "support": round(r.support, 3),
+            "abstained": r.answer.abstained,
+            "answer": r.answer.text,
+            "citations": [f"{c.doc_id}#{c.section_id}" for c in r.answer.citations],
+            "correct": (not r.answer.abstained and facts_present(r.q.facts, r.answer.text))
+            if r.q.answerable
+            else r.answer.abstained,
+            "total_ms": round(r.total_ms, 2),
+        }
+        for r in main["_results"]
+    ]
     for r in runs:
         del r["_results"]
     review = write_review_sample(store, questions, seed)
     return {
-        "meta": meta(commit=started_at_commit, saved_at_commit=git_commit(),
-                     seed=seed, suite="offline", provider="none (extractive)", model=None,
-                     embedders=embedders, as_of=AS_OF, corpus_version=store.corpus_version(),
-                     question_set="bench/probench.jsonl", note=(
-                         "Questions written by Claude and machine-checked against the source; "
-                         "not yet hand-checked by a human. Thresholds tuned on dev, reported "
-                         "on test.")),
+        "meta": meta(
+            commit=started_at_commit,
+            saved_at_commit=git_commit(),
+            seed=seed,
+            suite="offline",
+            provider="none (extractive)",
+            model=None,
+            embedders=embedders,
+            as_of=AS_OF,
+            corpus_version=store.corpus_version(),
+            question_set="bench/probench.jsonl",
+            note=(
+                "Questions written by Claude and machine-checked against the source; "
+                "not yet hand-checked by a human. Thresholds tuned on dev, reported "
+                "on test."
+            ),
+        ),
         "verification": {k: v for k, v in check.items() if k != "cells"},
         "headline": {
-            "split": "test", "config": main["config"],
+            "split": "test",
+            "config": main["config"],
             **{k: main["test"][k] for k in ("retrieval", "answer", "abstention")},
             "latency_ms": main["test"].get("latency_ms"),
             "cost_per_100_usd": 0.0,
@@ -297,17 +340,28 @@ def run_offline(store: SQLiteStore, seed: int, embedders: list[str],
     }
 
 
-async def run_online(store: SQLiteStore, llm: LLM, embedder: str, threshold: float,
-                     split: str, limit: int | None, delay_s: float,
-                     claim_check: str = "full", rewrite: bool = True) -> dict[str, Any]:
+async def run_online(
+    store: SQLiteStore,
+    llm: LLM,
+    embedder: str,
+    threshold: float,
+    split: str,
+    limit: int | None,
+    delay_s: float,
+    claim_check: str = "full",
+    rewrite: bool = True,
+) -> dict[str, Any]:
     started_at_commit = git_commit()
     questions = [q for q in load_questions() if split == "all" or q.split == split]
     if limit:
         rng = random.Random(42)
         questions = sorted(rng.sample(questions, min(limit, len(questions))), key=lambda q: q.id)
-    cfg = EngineConfig(retrieval=RetrievalConfig(embedder=embedder, as_of=AS_OF, rewrite=rewrite),
-                       abstain_threshold=threshold, claim_check=claim_check,  # type: ignore[arg-type]
-                       llm_timeout_s=60)
+    cfg = EngineConfig(
+        retrieval=RetrievalConfig(embedder=embedder, as_of=AS_OF, rewrite=rewrite),
+        abstain_threshold=threshold,
+        claim_check=claim_check,  # type: ignore[arg-type]
+        llm_timeout_s=60,
+    )
     engine = Engine(store, cfg, llm)
     results: list[QResult] = []
     errors = 0
@@ -316,42 +370,90 @@ async def run_online(store: SQLiteStore, llm: LLM, embedder: str, threshold: flo
         ans, trace = await engine.answer(q.question)
         if trace.get("llm_error"):
             errors += 1
-        results.append(QResult(q, section_ranks(res), res.support, ans,
-                               trace.get("retrieval_ms", 0.0), trace.get("total_ms", 0.0),
-                               trace.get("first_sentence_ms", 0.0), trace.get("cost_usd", 0.0),
-                               trace))
-        print(f"  {i + 1}/{len(questions)} {q.id:28} {'abstain' if ans.abstained else ans.mode:10}"
-              f" {trace.get('total_ms', 0):8.0f} ms {trace.get('llm_error', '')[:60]}", flush=True)
+        results.append(
+            QResult(
+                q,
+                section_ranks(res),
+                res.support,
+                ans,
+                trace.get("retrieval_ms", 0.0),
+                trace.get("total_ms", 0.0),
+                trace.get("first_sentence_ms", 0.0),
+                trace.get("cost_usd", 0.0),
+                trace,
+            )
+        )
+        print(
+            f"  {i + 1}/{len(questions)} {q.id:28} {'abstain' if ans.abstained else ans.mode:10}"
+            f" {trace.get('total_ms', 0):8.0f} ms {trace.get('llm_error', '')[:60]}",
+            flush=True,
+        )
         await asyncio.sleep(delay_s)
     s = score(results)
     s["llm_errors"] = errors
     tokens_in = sum(r.trace.get("input_tokens", 0) for r in results)
     tokens_out = sum(r.trace.get("output_tokens", 0) for r in results)
-    details = [{
-        "id": r.q.id, "language": r.q.language, "type": r.q.type, "question": r.q.question,
-        "gold_answer": r.q.gold_answer, "abstained": r.answer.abstained, "mode": r.answer.mode,
-        "answer": r.answer.text,
-        "sentences": [{"text": x.text, "supported": x.supported} for x in r.answer.sentences],
-        "citations": [f"{c.doc_id}#{c.section_id}" for c in r.answer.citations],
-        "correct": (not r.answer.abstained and facts_present(r.q.facts, r.answer.text))
-        if r.q.answerable else r.answer.abstained,
-        "trace": {k: r.trace.get(k) for k in ("total_ms", "first_sentence_ms", "input_tokens",
-                                              "output_tokens", "llm_error", "dropped_sentences")},
-    } for r in results]
+    details = [
+        {
+            "id": r.q.id,
+            "language": r.q.language,
+            "type": r.q.type,
+            "question": r.q.question,
+            "gold_answer": r.q.gold_answer,
+            "abstained": r.answer.abstained,
+            "mode": r.answer.mode,
+            "answer": r.answer.text,
+            "sentences": [{"text": x.text, "supported": x.supported} for x in r.answer.sentences],
+            "citations": [f"{c.doc_id}#{c.section_id}" for c in r.answer.citations],
+            "correct": (not r.answer.abstained and facts_present(r.q.facts, r.answer.text))
+            if r.q.answerable
+            else r.answer.abstained,
+            "trace": {
+                k: r.trace.get(k)
+                for k in (
+                    "total_ms",
+                    "first_sentence_ms",
+                    "input_tokens",
+                    "output_tokens",
+                    "llm_error",
+                    "dropped_sentences",
+                )
+            },
+        }
+        for r in results
+    ]
     return {
-        "meta": meta(commit=started_at_commit, saved_at_commit=git_commit(),
-                     seed=42, suite="online", provider=llm.provider, model=llm.model,
-                     embedder=embedder, as_of=AS_OF, split=split, limit=limit,
-                     claim_check=claim_check, rewrite=rewrite, threshold=threshold,
-                     corpus_version=store.corpus_version()),
+        "meta": meta(
+            commit=started_at_commit,
+            saved_at_commit=git_commit(),
+            seed=42,
+            suite="online",
+            provider=llm.provider,
+            model=llm.model,
+            embedder=embedder,
+            as_of=AS_OF,
+            split=split,
+            limit=limit,
+            claim_check=claim_check,
+            rewrite=rewrite,
+            threshold=threshold,
+            corpus_version=store.corpus_version(),
+        ),
         "headline": {k: s[k] for k in ("retrieval", "answer", "abstention")}
-        | {"latency_ms": s.get("latency_ms"), "cost_per_100_usd": s["cost_per_100_usd"],
-           "llm_errors": errors},
+        | {
+            "latency_ms": s.get("latency_ms"),
+            "cost_per_100_usd": s["cost_per_100_usd"],
+            "llm_errors": errors,
+        },
         "tokens": {"input": tokens_in, "output": tokens_out},
-        "by_language": {lang: score([r for r in results if r.q.language == lang])
-                        for lang in ("en", "bn", "banglish", "mixed")},
-        "by_type": {t: score([r for r in results if r.q.type == t])
-                    for t in sorted({r.q.type for r in results})},
+        "by_language": {
+            lang: score([r for r in results if r.q.language == lang])
+            for lang in ("en", "bn", "banglish", "mixed")
+        },
+        "by_type": {
+            t: score([r for r in results if r.q.type == t])
+            for t in sorted({r.q.type for r in results})
+        },
         "questions": details,
     }
 
