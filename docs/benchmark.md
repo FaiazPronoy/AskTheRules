@@ -145,21 +145,21 @@ To rerun after the quota resets (the benchmark now waits and retries per-minute 
 ## Commit hashes in the evidence files
 
 On 11 Dec 2026 the git history was rewritten so that only the name AskTheRules appears in it
-(DECISIONS.md D13). File contents and dates are unchanged, but every commit got a new hash.
+(DECISIONS.md D13). Code, results and dates are unchanged, but every commit got a new hash.
 The evidence files and the tables above keep the hashes they recorded; this table gives the
 commit each one is now.
 
 | Recorded | Now | Used by |
 |---|---|---|
-| 0e43523 | db4cae8 | run 1 |
-| 9920963 | 4b594c5 | run 2 |
-| 9b90e3a | 6ec087a | run 3, start |
-| 0ce736f | c88b2ed | run 3 save, CI run |
-| 2fb01f5 | 645e760 | load tests |
-| 37df943 | 01393a1 | online runs |
-| 803caae | af44477 | online Flash run, save |
-| 56ccfa8 | 59be7e1 | history note |
-| abeedb1 | 2adeac5 | run 4 |
+| 0e43523 | e2d37b6 | run 1 |
+| 9920963 | bc84aab | run 2 |
+| 9b90e3a | e21023d | run 3, start |
+| 0ce736f | 0b657fa | run 3 save, CI run |
+| 2fb01f5 | 4a7e809 | load tests |
+| 37df943 | 7d287d4 | online runs |
+| 803caae | b6bbc23 | online Flash run, save |
+| 56ccfa8 | b0a0b36 | history note |
+| abeedb1 | ecb51fd | run 4 |
 
 ## Reading the results
 
