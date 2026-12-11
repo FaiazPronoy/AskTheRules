@@ -25,6 +25,8 @@ jobs:
         run: python scripts/check_dashes.py
       - name: Lint
         run: ruff check asktherules tests scripts bench
+      - name: Format
+        run: ruff format --check asktherules tests scripts bench
       - name: Types
         run: mypy asktherules
       - name: Tests
