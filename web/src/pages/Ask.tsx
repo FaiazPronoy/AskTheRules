@@ -206,6 +206,9 @@ export function AskPage() {
 
         {answer?.abstained ? (
           <div className="abstain answer" role="region" aria-label="No answer">
+            <span className="stamp" aria-hidden="true">
+              Not on file
+            </span>
             <h2>
               <CircleSlash size={22} aria-hidden="true" /> Not in the documents
             </h2>
@@ -253,6 +256,9 @@ export function AskPage() {
                         {n}
                       </button>
                     ))}
+                    {i === sentences.length - 1 && status && !answer && (
+                      <span className="caret" aria-hidden="true" />
+                    )}
                     {!s.supported && (
                       <span className="flag-note">The checker could not confirm this sentence from the source.</span>
                     )}

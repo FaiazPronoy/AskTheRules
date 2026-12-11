@@ -111,8 +111,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .text-link:hover { color: var(--rail-ink); }
 
-.page { padding: 40px 48px 64px; max-width: 1360px; animation: page-in 200ms var(--ease); }
-@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+.page { padding: 40px 48px 64px; max-width: 1360px; }
 h1 { font: 500 30px/1.2 var(--ui); letter-spacing: -0.015em; margin: 0 0 8px; }
 h2 { font: 600 20px/1.3 var(--ui); margin: 0 0 12px; }
 h3 { font: 600 15px/1.4 var(--ui); margin: 0 0 8px; }
@@ -174,8 +173,7 @@ label.field { display: grid; gap: 4px; font-size: 14px; font-weight: 500; color:
 .answer { margin-top: 24px; }
 .answer-body { font: 400 18px/1.7 var(--ui); }
 .answer-body:lang(bn), .answer-body [lang="bn"] { line-height: 1.8; }
-.answer-body p { margin: 0 0 12px; animation: fade 120ms ease-out; }
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.answer-body p { margin: 0 0 12px; }
 .answer-head { margin-bottom: 16px; }
 .cite {
   display: inline-flex; align-items: center; justify-content: center;
@@ -331,6 +329,95 @@ tr.clickable:hover td { background: var(--sunk); }
   .source-row { grid-template-columns: 28px minmax(0, 1fr); }
   .source-row .when { grid-column: 2; }
 }
+/* decoration: the catalogue cabinet behind the page, wood grain on the rail */
+:root {
+  --cabinet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='112'%3E%3Crect x='4.5' y='4.5' width='167' height='103' rx='2' fill='none' stroke='%23DFE0D9'/%3E%3Crect x='66.5' y='20.5' width='43' height='20' rx='1' fill='none' stroke='%23D9CCA6'/%3E%3Cpath d='M72 30.5h32M72 34.5h20' stroke='%23E3E4DD'/%3E%3Crect x='73' y='62' width='30' height='8' rx='4' fill='%23E6DAB8'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='232' height='180'%3E%3Cg fill='none' stroke='rgba(0,0,0,0.14)' stroke-width='1'%3E%3Cpath d='M0 18c50-6 90 8 140 2s70-4 92 0'/%3E%3Cpath d='M0 52c40 5 80-7 120-2s80 6 112-1'/%3E%3Cpath d='M0 88c30-4 70 9 110 3s90-7 122 1'/%3E%3Cpath d='M0 121c60 6 100-6 150-1s60 4 82-2'/%3E%3Cpath d='M0 156c45-5 85 7 130 1s70-5 102 2'/%3E%3Cpath d='M96 70c8-6 22-6 30 0s-22 8-30 0z'/%3E%3C/g%3E%3C/svg%3E");
+}
+[data-theme="dark"] {
+  --cabinet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='112'%3E%3Crect x='4.5' y='4.5' width='167' height='103' rx='2' fill='none' stroke='%23251F1A'/%3E%3Crect x='66.5' y='20.5' width='43' height='20' rx='1' fill='none' stroke='%233A2F1E'/%3E%3Cpath d='M72 30.5h32M72 34.5h20' stroke='%232A231D'/%3E%3Crect x='73' y='62' width='30' height='8' rx='4' fill='%233D3220'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='232' height='180'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.035)' stroke-width='1'%3E%3Cpath d='M0 18c50-6 90 8 140 2s70-4 92 0'/%3E%3Cpath d='M0 52c40 5 80-7 120-2s80 6 112-1'/%3E%3Cpath d='M0 88c30-4 70 9 110 3s90-7 122 1'/%3E%3Cpath d='M0 121c60 6 100-6 150-1s60 4 82-2'/%3E%3Cpath d='M0 156c45-5 85 7 130 1s70-5 102 2'/%3E%3Cpath d='M96 70c8-6 22-6 30 0s-22 8-30 0z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.shell { background-color: var(--ground); background-image: var(--cabinet); background-position: -4px -4px; }
+.rail { background-image: var(--grain); }
+@media (min-width: 1024px) { .rail { z-index: 2; } }
+/* text sits on clear card stock; the cabinet shows in the space around it */
+:where(.page > :not(.ask-grid), .ask-grid > *) {
+  background: var(--ground); box-shadow: 0 0 0 24px var(--ground);
+}
+/* blocks that start the column also cover the strip back to the rail */
+:where(.page > :not(.ask-grid), .ask-grid > :first-child) {
+  box-shadow: 0 0 0 24px var(--ground), -48px 0 0 24px var(--ground);
+}
+.page > :empty { box-shadow: none; }
+.page-foot { background: var(--ground); }
+.wordmark {
+  position: relative; justify-self: start; padding: 6px 14px;
+  border: 1px solid color-mix(in srgb, var(--brass) 75%, transparent); border-radius: 3px;
+  background: color-mix(in srgb, var(--brass) 12%, transparent);
+}
+.wordmark::before, .wordmark::after {
+  content: ""; position: absolute; top: 50%; width: 4px; height: 4px; margin-top: -2px;
+  border-radius: 50%; background: var(--brass);
+}
+.wordmark::before { left: 4px; }
+.wordmark::after { right: 4px; }
+
+/* brass corners on the answer card */
+.card.answer { position: relative; }
+.card.answer::before, .card.answer::after {
+  content: ""; position: absolute; top: -1px; width: 18px; height: 18px; pointer-events: none;
+  border-top: 2px solid var(--brass);
+}
+.card.answer::before { left: -1px; border-left: 2px solid var(--brass); border-top-left-radius: 8px; }
+.card.answer::after { right: -1px; border-right: 2px solid var(--brass); border-top-right-radius: 8px; }
+
+/* the "not on file" stamp on an abstention */
+.abstain { position: relative; }
+.abstain h2 { padding-right: 132px; }
+.stamp {
+  position: absolute; top: 18px; right: 20px; transform: rotate(-8deg);
+  font: 700 14px/1 var(--type); color: var(--abstain); letter-spacing: 0.02em;
+  padding: 7px 10px; border: 2px solid var(--abstain); border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--abstain-tint), inset 0 0 0 3px var(--abstain);
+  animation: stamp 320ms var(--ease) both; pointer-events: none;
+}
+@keyframes stamp {
+  0% { opacity: 0; transform: rotate(-14deg) scale(1.6); }
+  70% { opacity: 1; transform: rotate(-8deg) scale(0.94); }
+  100% { opacity: 1; transform: rotate(-8deg) scale(1); }
+}
+
+/* empty source card: a drawer opens and a card rises */
+.drawer-art { display: block; width: 168px; height: auto; margin: 0 0 16px; }
+.drawer-art .box { fill: var(--sunk); stroke: var(--rule-strong); }
+.drawer-art .front { fill: var(--sheet); stroke: var(--rule-strong); }
+.drawer-art .holder { fill: none; stroke: var(--brass); }
+.drawer-art .handle { fill: var(--brass); }
+.drawer-art .da-card { fill: var(--sheet); stroke: var(--rule-strong); animation: rise 900ms var(--ease) 300ms both; }
+.drawer-art .da-rule { fill: var(--card-rule); animation: rise 900ms var(--ease) 300ms both; }
+.drawer-art .drawer { animation: open 700ms var(--ease) both; }
+@keyframes open { from { transform: translateY(-14px); } to { transform: none; } }
+@keyframes rise { 0% { transform: translateY(26px); } 60% { transform: translateY(-6px); } 100% { transform: translateY(0); } }
+
+/* motion: pages slide like a drawer, sentences ink in, citations are stamped */
+.page { animation: drawer-in 260ms var(--ease); }
+@keyframes drawer-in { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+.answer-body p { animation: ink 260ms var(--ease) both; }
+@keyframes ink { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.cite { animation: stamp-cite 300ms var(--ease) 120ms both; }
+@keyframes stamp-cite { 0% { opacity: 0; transform: scale(1.5); } 65% { opacity: 1; transform: scale(0.92); } 100% { transform: scale(1); } }
+.caret {
+  display: inline-block; width: 0.55em; height: 1.05em; margin-left: 3px; vertical-align: -0.15em;
+  background: var(--accent); animation: blink 900ms steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (max-width: 767px) {
+  .stamp { position: static; display: inline-block; margin: 0 0 12px; }
+  .abstain h2 { padding-right: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

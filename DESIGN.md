@@ -45,7 +45,7 @@ The palette is kept apart from the owner's other projects (no navy, plum, clay, 
 
 - 4px grid: 4, 8, 12, 16, 20, 24, 32, 48.
 - Radius: 4 for tags and inputs, 8 for the answer card. The source card has square corners and a 3px red top rule.
-- One shadow, `--lift`, for the source card only.
+- One shadow, `--lift`, for the source card only. The flat ground-coloured spread around text blocks (see Decoration) is a mask, not a shadow.
 
 ## Components
 
@@ -65,9 +65,27 @@ The palette is kept apart from the owner's other projects (no navy, plum, clay, 
 - Desktop: rail, then the answer column (up to 680px) and the source card (360 to 440px, sticky).
 - Below 1024px the rail becomes a top bar and the source card opens as a full-height sheet with a 44px close button.
 
+## Decoration
+
+- Cabinet: the page background is a faint line drawing of catalogue drawers, each with a brass label holder and a pull (`--cabinet`, an SVG tile, one per theme). Text never sits on it: every block of the page, and each column of the Ask grid, has a ground fill with a 24px ground spread, so the drawers show only in the space around and below the content.
+- Rail: a faint wood grain over the oak (`--grain`). The wordmark sits on a brass name plate with two screw heads.
+- Answer card: brass corner pieces on its two top corners.
+- Abstention: a "Not on file" rubber stamp in the abstain colour, tilted 8 degrees, top right; on phones it sits above the heading.
+- Empty source card: a drawing of an open drawer with a card standing in it.
+- Still banned: glow, gradients, floating blobs, scroll-triggered fades.
+
 ## Motion
 
-Short and quiet: the card pull is 220ms, hovers 140ms, all on `cubic-bezier(0.22, 1, 0.36, 1)`. Reduced motion turns animation off.
+Short and quiet, on `cubic-bezier(0.22, 1, 0.36, 1)`:
+
+- Page change: slides in 10px from the left like a drawer, 260ms.
+- Answer sentences ink in (fade and 5px rise), 260ms; while the answer streams, a blinking block caret follows the last sentence.
+- Citation squares are stamped in (scale 1.5 to 1 with a small settle), 300ms.
+- The "Not on file" stamp lands with the same settle, 320ms.
+- The empty-state drawer opens and its card rises once, under a second.
+- Source card pull 220ms, hovers 140ms.
+
+Reduced motion turns every animation off.
 
 ## Voice
 

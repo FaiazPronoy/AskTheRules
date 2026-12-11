@@ -85,6 +85,16 @@ export function SourceViewer({
     return (
       <aside className="viewer" aria-label="Source viewer">
         <div className="viewer-empty">
+          <svg className="drawer-art" viewBox="0 0 168 104" aria-hidden="true" focusable="false">
+            <rect className="box" x="18.5" y="40.5" width="131" height="58" rx="2" />
+            <g className="drawer">
+              <rect className="da-card" x="40.5" y="18.5" width="87" height="44" rx="1" />
+              <rect className="da-rule" x="40" y="18" width="88" height="3" />
+              <rect className="front" x="10.5" y="52.5" width="147" height="46" rx="2" />
+              <rect className="holder" x="66.5" y="60.5" width="35" height="14" rx="1" />
+              <rect className="handle" x="70" y="82" width="28" height="7" rx="3.5" />
+            </g>
+          </svg>
           <b>No card pulled yet</b>
           {emptyText}
         </div>
