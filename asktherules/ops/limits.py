@@ -66,10 +66,21 @@ class SpendCap:
         self.r = client
         self._mem: dict[str, float] = {}
         self._lock = threading.Lock()
+        # Day of each open reservation, so one released after UTC midnight goes back to
+        # the day it was taken from instead of making the new day's total negative.
+        self._held: list[tuple[str, float]] = []
 
     @staticmethod
     def _day() -> str:
         return dt.datetime.now(dt.UTC).date().isoformat()
+
+    def _held_day(self, usd: float) -> str:
+        with self._lock:
+            for i, (day, amount) in enumerate(self._held):
+                if abs(amount - usd) < 1e-12:
+                    del self._held[i]
+                    return day
+        return self._day()
 
     def spent(self) -> float:
         key = f"asktherules:spend:{self._day()}"
@@ -83,26 +94,30 @@ class SpendCap:
 
     def reserve(self, usd: float) -> bool:
         """Hold usd of today's budget. False, holding nothing, if it would pass the cap."""
-        key = f"asktherules:spend:{self._day()}"
+        day = self._day()
+        key = f"asktherules:spend:{day}"
         if self.r is not None:
             total = float(self.r.incrbyfloat(key, usd))
             self.r.expire(key, 2 * 86400)
             if total > self.cap:
                 self.r.incrbyfloat(key, -usd)
                 return False
+            with self._lock:
+                self._held.append((day, usd))
             return True
         with self._lock:
             total = self._mem.get(key, 0.0) + usd
             if total > self.cap:
                 return False
             self._mem[key] = total
+            self._held.append((day, usd))
             return True
 
     def release(self, usd: float) -> None:
         """Give back a reservation (the real cost is recorded separately)."""
         if usd <= 0:
             return
-        key = f"asktherules:spend:{self._day()}"
+        key = f"asktherules:spend:{self._held_day(usd)}"
         if self.r is not None:
             self.r.incrbyfloat(key, -usd)
             return

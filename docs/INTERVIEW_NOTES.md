@@ -73,8 +73,8 @@ the model path is meant to fix them, and the online run measures whether it does
 One file holds documents, versions, FTS5, vectors, jobs and traces. Exact cosine over a few
 thousand chunks takes milliseconds. It makes the project runnable on Windows in minutes
 with no services. Cost: one writer, and the load test shows per-request trace writes cost
-tens of milliseconds. Postgres with pgvector was planned behind the same interface and is
-not built.
+tens of milliseconds. Postgres with pgvector was planned behind the same interface; the owner
+later chose to keep SQLite as the only store.
 
 ## 11. Rule-based scoring for ProBench instead of an LLM judge
 

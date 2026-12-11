@@ -8,8 +8,8 @@ University documents are copyrighted and the public demo and benchmark may only 
 ## D2. Local embedder: multilingual-e5-small (ONNX int8), hashing fallback
 Measured on 30 mixed-language questions (docs/research.md). bge-m3 was best (MRR 0.86 vs 0.78) but used 1.1 GB of RAM and 29 ms per query on a machine that often has under 2 GB free. e5-small runs without torch through onnxruntime. The hashing embedder needs no download and is the CI default.
 
-## D3. SQLite is the only store in v1; Postgres + pgvector deferred
-The no-Docker mode must work. FTS5 gives BM25; vectors are float32 blobs searched with numpy, which is exact and fast at demo scale. Update (8 Dec 2026): the Postgres + pgvector adapter was not built in v1. Every path, including the Docker Compose setup, uses SQLite on a volume. It is the first item for scale work, together with batched trace writes (see docs/operations.md).
+## D3. SQLite is the only store
+The no-Docker mode must work. FTS5 gives BM25; vectors are float32 blobs searched with numpy, which is exact and fast at demo scale. Update (8 Dec 2026): the Postgres + pgvector adapter was not built in v1. Every path, including the Docker Compose setup, uses SQLite on a volume. It is the first item for scale work, together with batched trace writes (see docs/operations.md). Update (11 Dec 2026): the owner agreed to keep SQLite as the only store for this project. The unused `postgres` install extra was removed, and the `Store` interface stays as the place a second store would plug in.
 
 ## D4. Redis is optional
 Cache, rate limit and queue have in-memory implementations and Redis implementations with the same interface. Tests run the Redis versions against fakeredis.

@@ -30,7 +30,6 @@ local-models = [
     "huggingface_hub>=0.25",
 ]
 redis = ["redis>=5.0"]
-postgres = ["psycopg[binary]>=3.2"]
 dev = [
     "pytest>=8.3",
     "pytest-asyncio>=0.24",
@@ -75,5 +74,5 @@ strict = true
 packages = ["asktherules"]
 
 [[tool.mypy.overrides]]
-module = ["onnxruntime.*", "tokenizers.*", "pypdf.*", "bs4.*", "fakeredis.*", "redis.*", "psycopg.*", "huggingface_hub.*", "fpdf.*"]
+module = ["onnxruntime.*", "tokenizers.*", "pypdf.*", "bs4.*", "fakeredis.*", "redis.*", "huggingface_hub.*", "fpdf.*"]
 ignore_missing_imports = true

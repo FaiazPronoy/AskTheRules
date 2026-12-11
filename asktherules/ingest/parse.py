@@ -39,9 +39,9 @@ def parse_document(data: bytes, filename: str) -> tuple[str, list[Block]]:
         return parse_pdf(data, Path(filename).stem)
     head = data[:2048].lower()
     if b"<html" in head or b"<!doctype html" in head or b"<h1" in head or b"<p" in head:
-        return parse_html(data.decode("utf-8", errors="replace"))
+        return parse_html(data.decode("utf-8-sig", errors="replace"))
     if filename.lower().endswith((".txt", ".md")):
-        return parse_text(data.decode("utf-8", errors="replace"), Path(filename).stem)
+        return parse_text(data.decode("utf-8-sig", errors="replace"), Path(filename).stem)
     raise ValueError("unsupported document type: only PDF, HTML, Markdown and text are accepted")
 
 

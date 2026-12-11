@@ -179,7 +179,7 @@ All optional, in `.env` (copied from `.env.example`).
 ## Tests
 
 ```powershell
-.venv\Scripts\python.exe -m pytest -q          # 79 tests
+.venv\Scripts\python.exe -m pytest -q          # 85 tests
 .venv\Scripts\python.exe scripts\check_dashes.py
 cd web; npm run build                            # type check and build
 ```
@@ -215,7 +215,7 @@ web/              the React interface
   fell back to quoting.
 - One process; throughput stays near 14 to 16 requests per second on this machine however
   many clients connect.
-- The Postgres + pgvector store is not built; SQLite is the only store.
+- SQLite is the only store, by decision; there is no Postgres + pgvector option.
 - The glossary is hand-written for this domain.
 
 ---

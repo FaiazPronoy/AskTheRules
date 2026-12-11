@@ -10,8 +10,8 @@
 | A question makes the server fetch a URL | Answering has no fetch path; only the CLI fetcher downloads, from a manifest | `test_question_with_a_url_never_fetches_it` |
 | Oversized or hostile uploads | Admin only; 10 MB cap; type sniffed from bytes (PDF, HTML, text, Markdown); id, date and amends validated; parse errors end as failed jobs | `tests/test_api.py::test_upload_is_type_checked_size_limited_and_ingested_by_worker` |
 | Path traversal | Document ids and bench names checked against strict patterns | `test_path_traversal_and_unknown_names_are_rejected` |
-| Password guessing | 5 login attempts per minute per IP; HMAC-signed, HttpOnly, SameSite=Strict session cookie, 8 hours | `test_login_is_rate_limited`, `test_admin_routes_need_login` |
-| Cost abuse | Per-IP and per-user rate limits; daily spend cap; cache | `tests/test_api.py`, `tests/test_ops.py` |
+| Password guessing | 5 login attempts per minute per IP; HMAC-signed, HttpOnly, SameSite=Strict session cookie, 8 hours; signing out ends every session issued before it | `test_login_is_rate_limited`, `test_admin_routes_need_login`, `test_sign_out_ends_copied_sessions` |
+| Cost abuse | Per-IP and per-user rate limits (a client without the user cookie is counted by IP); daily spend cap, with a reservation that spans UTC midnight returned to its own day; cache | `tests/test_api.py`, `tests/test_ops.py`, `test_release_after_midnight_returns_to_the_reserving_day` |
 | Browser attacks | CSP `default-src 'self'`, `frame-ancestors 'none'`, `nosniff`, `X-Frame-Options: DENY`; React escapes text | `test_security_headers_are_set` |
 | Exposed admin | `asktherules serve` refuses to bind beyond localhost without an admin password | CLI check |
 
@@ -23,7 +23,16 @@
 - If no admin password is set, a random one is generated at start and printed once to the
   local console.
 
+## What a trace keeps
+
+A trace holds timings, token counts, cost, mode, language, support score and the corpus
+version. It does not keep the question text or the answer, so the admin screen shows how a
+request went, not what a student asked.
+
 ## Known gaps
+
+- Sign-out revocation is kept in memory. After a restart with a fixed `ATR_SESSION_SECRET`,
+  a session cookie copied before the sign-out works again until its 8 hours run out.
 
 - The injection filter is pattern-based. A cleverly worded instruction can get past it; the
   citation and number checks limit the damage but cannot catch a supported-looking lie in a

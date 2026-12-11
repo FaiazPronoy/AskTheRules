@@ -31,7 +31,7 @@ def now_iso() -> str:
 
 
 class Store(Protocol):
-    """What the rest of AskTheRules needs from a store. SQLite and Postgres implement it."""
+    """What the rest of AskTheRules needs from a store. SQLiteStore is the only one."""
 
     def corpus_version(self) -> str: ...
     def upsert_document(
@@ -231,33 +231,41 @@ class SQLiteStore:
                     "INSERT INTO chunks_fts (chunk_id, tokens) VALUES (?, ?)",
                     (ch.id, " ".join(index_tokens(itext))),
                 )
-        self._write_document_row(meta, title, version)
+            # Same transaction: searches never see the new chunks without the new version.
+            self._document_row(c, meta, title, version)
+        self._meta_cache = None
         return version, True
 
     def _write_document_row(self, meta: DocumentMeta, title: str, version: int) -> None:
-        amends = json.dumps([{"doc": a.doc, "section": a.section} for a in meta.amends])
         with self._tx() as c:
-            c.execute(
-                """INSERT INTO documents VALUES (?,?,?,?,?,?,?,?,?,?)
-                   ON CONFLICT(id) DO UPDATE SET title=excluded.title, kind=excluded.kind,
-                   language=excluded.language, effective_date=excluded.effective_date,
-                   source=excluded.source, amends=excluded.amends,
-                   adversarial=excluded.adversarial, latest_version=excluded.latest_version,
-                   updated_at=excluded.updated_at""",
-                (
-                    meta.id,
-                    meta.title or title,
-                    meta.kind,
-                    meta.language,
-                    meta.effective_date,
-                    meta.source,
-                    amends,
-                    meta.adversarial,
-                    version,
-                    now_iso(),
-                ),
-            )
+            self._document_row(c, meta, title, version)
         self._meta_cache = None
+
+    @staticmethod
+    def _document_row(
+        c: sqlite3.Connection, meta: DocumentMeta, title: str, version: int
+    ) -> None:
+        amends = json.dumps([{"doc": a.doc, "section": a.section} for a in meta.amends])
+        c.execute(
+            """INSERT INTO documents VALUES (?,?,?,?,?,?,?,?,?,?)
+               ON CONFLICT(id) DO UPDATE SET title=excluded.title, kind=excluded.kind,
+               language=excluded.language, effective_date=excluded.effective_date,
+               source=excluded.source, amends=excluded.amends,
+               adversarial=excluded.adversarial, latest_version=excluded.latest_version,
+               updated_at=excluded.updated_at""",
+            (
+                meta.id,
+                meta.title or title,
+                meta.kind,
+                meta.language,
+                meta.effective_date,
+                meta.source,
+                amends,
+                meta.adversarial,
+                version,
+                now_iso(),
+            ),
+        )
 
     # vectors --------------------------------------------------------------
     def set_vectors(

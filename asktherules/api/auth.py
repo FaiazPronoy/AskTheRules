@@ -17,6 +17,12 @@ class Auth:
     def __init__(self, password: str, secret: str) -> None:
         self._password = password
         self._secret = (secret or secrets.token_hex(32)).encode()
+        # Tokens issued before this time are refused (set on sign out). Kept in memory:
+        # after a restart with a fixed ATR_SESSION_SECRET, older tokens work until they expire.
+        self._not_before = 0.0
+
+    def revoke_all(self) -> None:
+        self._not_before = time.time()
 
     def check_password(self, attempt: str) -> bool:
         return hmac.compare_digest(
@@ -26,7 +32,9 @@ class Auth:
 
     def issue(self) -> str:
         payload = base64.urlsafe_b64encode(
-            json.dumps({"sub": "admin", "exp": int(time.time()) + SESSION_SECONDS}).encode()
+            json.dumps(
+                {"sub": "admin", "iat": time.time(), "exp": int(time.time()) + SESSION_SECONDS}
+            ).encode()
         ).decode()
         sig = hmac.new(self._secret, payload.encode(), hashlib.sha256).hexdigest()
         return f"{payload}.{sig}"
@@ -42,4 +50,8 @@ class Auth:
             data = json.loads(base64.urlsafe_b64decode(payload.encode()))
         except (ValueError, json.JSONDecodeError):
             return False
-        return bool(data.get("sub") == "admin" and int(data.get("exp", 0)) > time.time())
+        return bool(
+            data.get("sub") == "admin"
+            and int(data.get("exp", 0)) > time.time()
+            and float(data.get("iat", 0)) > self._not_before
+        )

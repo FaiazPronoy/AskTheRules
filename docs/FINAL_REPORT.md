@@ -10,11 +10,13 @@ Branch `main` (only branch), local only. Nothing was pushed, deployed or publish
 2. **The online runs were cut short by free-tier Gemini quotas.** See the online section below
    for how many answers fell back to quoting. The benchmark now retries per-minute limits;
    a clean rerun needs a fresh daily quota (or a paid key).
-3. **Postgres + pgvector was not built.** SQLite is the only store, also inside Docker.
+3. **SQLite is the only store.** Postgres + pgvector was not built; on 11 Dec 2026 the owner agreed to keep it that way (DECISIONS.md D3).
 4. **Docker Compose was written and validated (`docker compose config`) but not built or run.**
-5. **The admin dashboard after login was not checked in the browser.** Reading the generated
-   admin password was blocked in this session, so only the login page and its error state
-   were checked by hand. Upload, jobs, delete and traces are covered by API tests.
+5. **The admin dashboard was checked in the browser only on 11 Dec 2026**, on a fresh clone
+   with a test password in its `.env`: sign in, upload, the ingestion job, an answer from the
+   new document, the trace row and delete all worked. The same clone installed from the
+   README steps and passed the CI commands. The trace table's Question column was always
+   empty (traces keep no question text), so it was removed.
 6. **The BRACU corpus was not fetched.** Only URLs are listed; fetching and any use of the
    text wait for the owner.
 7. **Throughput does not scale with clients** (one process). p95 at 20 clients is 2.6 s.
@@ -85,7 +87,7 @@ unless stated.
 | Cache replay, Zipf traffic | 78.2% hit rate | `cache_replay` in run 4 |
 | Load, 1 client | 15.6 req/s, p95 80 ms | `evidence/loadtest-c1.json` |
 | Load, 20 clients | 13.4 req/s, p95 2,615 ms | `evidence/loadtest-c20.json` |
-| Tests | 79 passed; ruff and mypy strict clean; web build passes | local run, same commands as CI |
+| Tests | 85 passed; ruff and mypy strict clean; web build passes | local run, same commands as CI |
 
 All benchmark questions are model-written and not yet hand-checked.
 
@@ -98,4 +100,4 @@ All benchmark questions are model-written and not yet hand-checked.
 3. Licence: pick one, or keep all rights reserved.
 4. Push to a new GitHub repository? (No remote is set.)
 5. Fetch the BRACU pages for a private, unpublished test run?
-6. Build the Postgres adapter, or keep SQLite only and say so?
+6. Postgres: decided on 11 Dec 2026, SQLite stays the only store.

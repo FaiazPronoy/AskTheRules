@@ -36,6 +36,8 @@ log = logging.getLogger("asktherules.api")
 DOC_ID = re.compile(r"^[a-z0-9][a-z0-9-]{2,63}$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 USER_COOKIE = "asktherules_uid"
+# A file that opens with a tag or comment and has one of these early on is HTML.
+_HTML_TAG = re.compile(rb"<(html|head|body|meta|title|div|table|h[1-6]|p)[\s>/]")
 
 
 class AskBody(BaseModel):
@@ -192,11 +194,21 @@ def create_app(
 
     @app.post("/api/ask")
     async def ask(body: AskBody, request: Request) -> StreamingResponse:
-        uid = request.cookies.get(USER_COOKIE) or uuid.uuid4().hex
-        limit(f"ip:{client_ip(request)}", st.settings.rate_per_minute_ip)
+        cookie_uid = request.cookies.get(USER_COOKIE)
+        uid = cookie_uid or uuid.uuid4().hex
+        ip = client_ip(request)
+        limit(f"ip:{ip}", st.settings.rate_per_minute_ip)
         limit(f"user:{uid}", st.settings.rate_per_minute_user)
+        if not cookie_uid:
+            # A client that never keeps the cookie gets a new id each time; count it by IP too.
+            limit(f"user-ip:{ip}", st.settings.rate_per_minute_user)
         engine = st.extractive if body.mode == "extractive" or st.engine.llm is None else st.engine
-        label = engine.cfg.retrieval.label() + f" llm={getattr(engine.llm, 'model', 'none')}"
+        cfg = engine.cfg
+        label = (
+            cfg.retrieval.label()
+            + f" llm={getattr(engine.llm, 'model', 'none')}"
+            + f" abstain={cfg.abstain_threshold} floor={cfg.generate_floor} check={cfg.claim_check}"
+        )
         key = cache_key(body.question, st.store.corpus_version(), label)
 
         async def stream() -> AsyncIterator[bytes]:
@@ -321,7 +333,10 @@ def create_app(
         return {"ok": True}
 
     @app.post("/api/admin/logout")
-    async def logout(response: Response) -> dict[str, bool]:
+    async def logout(request: Request, response: Response) -> dict[str, bool]:
+        if st.auth.verify(request.cookies.get(COOKIE)):
+            # One admin account: signing out ends every session issued before now.
+            st.auth.revoke_all()
         response.delete_cookie(COOKIE, path="/api")
         return {"ok": True}
 
@@ -414,8 +429,10 @@ def _sse(ev: dict[str, Any]) -> bytes:
 def _sniff(data: bytes) -> str | None:
     if data[:5] == b"%PDF-":
         return ".pdf"
-    head = data[:2048].lstrip().lower()
-    if head.startswith((b"<!doctype html", b"<html", b"<h1", b"<p")):
+    head = data[:2048].removeprefix(b"\xef\xbb\xbf").lstrip().lower()
+    if head.startswith((b"<!doctype html", b"<html", b"<h1", b"<p")) or (
+        head.startswith(b"<") and _HTML_TAG.search(head)
+    ):
         return ".html"
     try:
         text = data.decode("utf-8")

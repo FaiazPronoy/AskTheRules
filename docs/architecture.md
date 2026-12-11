@@ -66,5 +66,5 @@ flowchart LR
 
 SQLite holds everything: documents, versions, blocks (for the viewer), chunks, an FTS5
 index, float32 vectors, jobs and traces. Exact cosine over numpy is fast enough for
-thousands of chunks. A Postgres and pgvector adapter was planned behind the same interface
-but is not built in v1 (see DECISIONS.md, D3).
+thousands of chunks. A Postgres and pgvector adapter was planned behind the same interface;
+SQLite stays the only store by decision (see DECISIONS.md, D3).

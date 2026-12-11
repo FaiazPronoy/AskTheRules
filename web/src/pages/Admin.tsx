@@ -227,7 +227,6 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             <thead>
               <tr>
                 <th>Time</th>
-                <th>Question</th>
                 <th>Result</th>
                 <th className="num">First sentence</th>
                 <th className="num">Total</th>
@@ -237,7 +236,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             <tbody>
               {traces.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="muted">
+                  <td colSpan={5} className="muted">
                     No requests yet.
                   </td>
                 </tr>
@@ -245,7 +244,6 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
               {traces.slice(0, 50).map((t) => (
                 <tr key={String(t.id)}>
                   <td className="mono small">{String(t.created_at ?? "").slice(11, 19)}</td>
-                  <td>{String(t.question ?? "")}</td>
                   <td className="small">
                     {t.abstained ? "abstained" : String(t.mode ?? "")}
                     {t.cache_hit ? ", cached" : ""}
