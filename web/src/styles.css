@@ -96,7 +96,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .wordmark { display: flex; align-items: baseline; gap: 8px; padding: 0 8px; min-height: 44px; align-items: center; color: var(--rail-ink); text-decoration: none; }
 .wordmark b { font: 600 21px/1 var(--ui); letter-spacing: -0.01em; }
-.wordmark span { font: 500 16px/1 "Noto Serif Bengali", serif; color: var(--rail-ink-2); }
 .nav { display: grid; gap: 4px; }
 .nav a {
   display: flex; align-items: center; min-height: 40px; padding: 0 12px;
