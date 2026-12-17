@@ -159,6 +159,7 @@ Without a key, answers are quoted sentences with citations. For written answers,
 | `asktherules ingest` | reads the demo documents into `data/asktherules.db` |
 | `asktherules serve` | the API and web app on port 8766 |
 | `asktherules bench --suite offline` | ProBench in quote mode, results written to `evidence/` |
+| `asktherules review` | a local page to hand-check `bench/review_sample.csv`: Y or N per question, saved at once |
 | `docker compose up -d` | the API, a worker and Redis |
 
 ## Settings
@@ -180,7 +181,7 @@ All optional, in `.env` (copied from `.env.example`).
 ## Tests
 
 ```powershell
-.venv\Scripts\python.exe -m pytest -q          # 86 tests
+.venv\Scripts\python.exe -m pytest -q          # 90 tests
 .venv\Scripts\python.exe scripts\check_dashes.py
 cd web; npm run build                            # type check and build
 ```
@@ -223,5 +224,5 @@ web/              the React interface
 
 ## Licence
 
-No licence has been chosen yet. See [LICENSE-PENDING.md](LICENSE-PENDING.md). All rights
-reserved until then.
+MIT, see [LICENSE](LICENSE). Models, fonts and libraries keep their own licences, listed in
+[docs/licences.md](docs/licences.md).

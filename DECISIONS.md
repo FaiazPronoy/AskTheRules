@@ -29,8 +29,8 @@ ProBench has a dev split (used to tune the abstention threshold and the fusion w
 ## D9. Using the owner's existing Gemini key for M9
 The owner has a free Gemini key already used in the Dhal project. With the owner's blanket permission for this session, AskTheRules reads it from its own gitignored .env. Free tier only: no billing account is created and the daily spend cap stays at zero cost on the free tier.
 
-## D10. No public licence yet
-The owner chooses the licence. LICENSE-PENDING.md says so.
+## D10. MIT licence
+On 17 Dec 2026 the owner chose the MIT licence for the code, the Demo University corpus and the ProBench questions (LICENSE, copyright Faiaz Abrar Zaman Pronoy). MIT lets anyone reuse the work, commercially too, as long as the copyright notice stays. Third-party models, fonts and libraries keep their own licences (docs/licences.md); the BRACU pages are not covered and are not in the repository.
 
 ## D11. Default abstain threshold 0.3
 The offline dev sweep picked 0.3 in all three runs, so the server and the online bench use 0.3 unless ATR_ABSTAIN says otherwise. Earlier the code defaulted to 0.5, which abstained more than the tuned setting.
@@ -40,3 +40,6 @@ Runs 1, 2 and 3 of the offline suite are all saved in evidence/. Each change bet
 
 ## D13. One name everywhere: AskTheRules
 On 10 Dec 2026 the owner chose the name AskTheRules and asked that the earlier working name appear nowhere. The package, the CLI and the settings use it (`asktherules`, `ATR_*`), and so does the text of the Demo University documents. The benchmark keeps the name ProBench. Changing the corpus text changed the corpus version, so the offline suite was run again (see docs/benchmark.md). On 11 Dec 2026 the git history was rewritten the same way and every commit signed again; docs/benchmark.md maps the commit hashes recorded in `evidence/` to the new ones. Later the same day the owner also dropped the Bangla word that stood beside the wordmark, from the files, the screenshots and the history.
+
+## D14. Free services only
+On 17 Dec 2026 the owner decided that AskTheRules uses only free services: the free Gemini tier, GitHub's free plan and CI, and local models. No paid key, billing account or paid plan is used, including the Gemini API credit that comes with the owner's Google AI Pro plan, because claiming it needs a billing account. The cost of this choice: an online run stops at the free daily quota (93 of 100 questions on 17 Dec), so full online runs take more than one day.

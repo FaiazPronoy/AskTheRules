@@ -1,7 +1,7 @@
 {
   "corpus": "demo",
   "description": "Documents of Demo University, a fictional institution. Written for AskTheRules so the demo and ProBench can be shared without copyrighted text. Rules are modelled on common private university rules in Bangladesh, not copied from any university.",
-  "licence": "Written by the AskTheRules project. Licence pending the owner's decision, see LICENSE-PENDING.md.",
+  "licence": "Written by the AskTheRules project. MIT licence, see LICENSE.",
   "documents": [
     {"id": "handbook-2025", "title": "Student Handbook 2025", "file": "docs/student-handbook-2025.html", "kind": "policy", "language": "en", "effective_date": "2025-01-01"},
     {"id": "grading-2024", "title": "Grading Policy", "file": "docs/grading-policy-2024.pdf", "kind": "policy", "language": "en", "effective_date": "2024-06-01"},

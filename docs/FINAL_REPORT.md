@@ -20,7 +20,8 @@ Branch `main` (only branch), local only. Nothing was pushed, deployed or publish
 6. **The BRACU corpus was not fetched.** Only URLs are listed; fetching and any use of the
    text wait for the owner.
 7. **Throughput does not scale with clients** (one process). p95 at 20 clients is 2.6 s.
-8. No licence chosen and no remote repository. Under the owner's blanket permission for this
+8. MIT licence since 17 Dec 2026 (DECISIONS.md D10); the owner asked the same day to push to
+   GitHub. Under the owner's blanket permission for this
    session, `build/v1` was fast-forwarded into `main` and deleted locally, so `main` is the only
    branch. On 10 Dec 2026 the owner approved merging the card catalogue redesign and its
    review fixes; `redesign` was fast-forwarded into `main` and deleted. Nothing was pushed;
@@ -89,18 +90,17 @@ unless stated.
 | Cache replay, Zipf traffic | 78.2% hit rate | `cache_replay` in run 4 |
 | Load, 1 client | 15.6 req/s, p95 80 ms | `evidence/loadtest-c1.json` |
 | Load, 20 clients | 13.4 req/s, p95 2,615 ms | `evidence/loadtest-c20.json` |
-| Tests | 86 passed; ruff and mypy strict clean; web build passes | local run, same commands as CI |
+| Tests | 90 passed; ruff and mypy strict clean; web build passes | local run, same commands as CI |
 
 All benchmark questions are model-written and not yet hand-checked.
 
 ## Decisions and keys needed from the owner
 
-1. Hand-check `bench/review_sample.csv` (mark each answer right or wrong), or tell me to
-   drop the "hand-checked subset" claim.
-2. Gemini: the free key reached 93 of 100 questions on 17 Dec. For a full run, and to
-   measure Gemini 3.5 Flash, allow a paid key with a spend cap. The key from Dhal is in
-   `AskTheRules/.env` (ignored by git).
-3. Licence: pick one, or keep all rights reserved.
-4. Push to a new GitHub repository? (No remote is set.)
+1. Hand-check `bench/review_sample.csv`: run `asktherules review` and press Y or N for each
+   of the 100 questions. The owner agreed to do this on 17 Dec 2026.
+2. Gemini: free tier only (DECISIONS.md D14). The free key reached 93 of 100 questions on
+   17 Dec; a full run or a Gemini 3.5 Flash run needs another day's quota.
+3. Licence: MIT, chosen 17 Dec 2026.
+4. GitHub: pushed on the owner's instruction, 17 Dec 2026.
 5. Fetch the BRACU pages for a private, unpublished test run?
 6. Postgres: decided on 11 Dec 2026, SQLite stays the only store.

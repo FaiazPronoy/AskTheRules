@@ -1,6 +1,6 @@
 # Licences and sources
 
-AskTheRules itself has no public licence yet. See LICENSE-PENDING.md; the owner decides.
+AskTheRules itself is under the MIT licence (LICENSE). The licences below belong to the parts it uses.
 
 ## Documents
 
