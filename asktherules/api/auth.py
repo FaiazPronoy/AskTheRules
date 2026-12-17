@@ -17,12 +17,14 @@ class Auth:
     def __init__(self, password: str, secret: str) -> None:
         self._password = password
         self._secret = (secret or secrets.token_hex(32)).encode()
-        # Tokens issued before this time are refused (set on sign out). Kept in memory:
-        # after a restart with a fixed ATR_SESSION_SECRET, older tokens work until they expire.
-        self._not_before = 0.0
+        # Each sign-out starts a new generation; tokens of older generations are refused.
+        # A counter, not a time: the clock can stay on one value across a sign-out and the
+        # sign-in after it. Kept in memory: after a restart with a fixed ATR_SESSION_SECRET,
+        # tokens of generation 0 work again until they expire.
+        self._generation = 0
 
     def revoke_all(self) -> None:
-        self._not_before = time.time()
+        self._generation += 1
 
     def check_password(self, attempt: str) -> bool:
         return hmac.compare_digest(
@@ -33,7 +35,12 @@ class Auth:
     def issue(self) -> str:
         payload = base64.urlsafe_b64encode(
             json.dumps(
-                {"sub": "admin", "iat": time.time(), "exp": int(time.time()) + SESSION_SECONDS}
+                {
+                    "sub": "admin",
+                    "iat": time.time(),
+                    "gen": self._generation,
+                    "exp": int(time.time()) + SESSION_SECONDS,
+                }
             ).encode()
         ).decode()
         sig = hmac.new(self._secret, payload.encode(), hashlib.sha256).hexdigest()
@@ -53,5 +60,5 @@ class Auth:
         return bool(
             data.get("sub") == "admin"
             and int(data.get("exp", 0)) > time.time()
-            and float(data.get("iat", 0)) > self._not_before
+            and data.get("gen", 0) == self._generation
         )

@@ -45,9 +45,13 @@ def test_question_with_a_url_never_fetches_it(
     client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     calls: list[str] = []
+    real_send = httpx.Client.send
 
-    def no_network(*args: Any, **kwargs: Any) -> None:
-        calls.append(str(args[:2]))
+    def no_network(self: Any, request: httpx.Request, *args: Any, **kwargs: Any) -> Any:
+        # Without httpx2 the test client is itself an httpx.Client; let its calls through.
+        if isinstance(self, TestClient) and request.url.host == "testserver":
+            return real_send(self, request, *args, **kwargs)
+        calls.append(str(request.url))
         raise AssertionError("no outbound request may be made while answering")
 
     monkeypatch.setattr(httpx.Client, "send", no_network)

@@ -90,7 +90,7 @@ unless stated.
 | Cache replay, Zipf traffic | 78.2% hit rate | `cache_replay` in run 4 |
 | Load, 1 client | 15.6 req/s, p95 80 ms | `evidence/loadtest-c1.json` |
 | Load, 20 clients | 13.4 req/s, p95 2,615 ms | `evidence/loadtest-c20.json` |
-| Tests | 90 passed; ruff and mypy strict clean; web build passes | local run, same commands as CI |
+| Tests | 91 passed; ruff and mypy strict clean; web build passes | local run, same commands as CI |
 
 All benchmark questions are model-written and not yet hand-checked.
 

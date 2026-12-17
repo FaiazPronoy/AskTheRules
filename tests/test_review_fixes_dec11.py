@@ -60,6 +60,9 @@ def test_sign_out_ends_copied_sessions(tmp_path: Path, demo_db: Path) -> None:
         assert c.post("/api/admin/logout").status_code == 200
         c.cookies.set("asktherules_admin", copied, path="/api")
         assert c.get("/api/admin/jobs").status_code == 401
+        # A fresh sign-in, as a browser would make it. Without httpx2 the test client keeps
+        # the hand-set copy beside the new cookie (different domain), so drop it first.
+        c.cookies.clear()
         assert c.post("/api/admin/login", json={"password": PASSWORD}).status_code == 200
         assert c.get("/api/admin/jobs").status_code == 200
 
@@ -95,3 +98,16 @@ def test_clients_without_the_cookie_are_still_counted_per_user(
             c.cookies.clear()
             codes.append(c.post("/api/ask", json={"question": f"attendance {i}"}).status_code)
     assert codes == [200, 200, 429]
+
+
+def test_sign_in_in_the_same_clock_tick_as_sign_out_works(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Windows' clock moves in steps of a few ms; a sign-in right after a sign-out used to get
+    # a token with iat equal to the revocation time, which was refused.
+    from asktherules.api import auth as auth_mod
+
+    monkeypatch.setattr(auth_mod.time, "time", lambda: 1_800_000_000.0)
+    a = auth_mod.Auth("pw", "secret")
+    old = a.issue()
+    a.revoke_all()
+    assert not a.verify(old)
+    assert a.verify(a.issue())

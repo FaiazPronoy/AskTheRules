@@ -181,7 +181,7 @@ All optional, in `.env` (copied from `.env.example`).
 ## Tests
 
 ```powershell
-.venv\Scripts\python.exe -m pytest -q          # 90 tests
+.venv\Scripts\python.exe -m pytest -q          # 91 tests
 .venv\Scripts\python.exe scripts\check_dashes.py
 cd web; npm run build                            # type check and build
 ```
