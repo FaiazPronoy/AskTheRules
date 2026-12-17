@@ -7,9 +7,9 @@ Branch `main` (only branch), local only. Nothing was pushed, deployed or publish
 1. **No human has checked ProBench.** All 308 questions were written by a model and checked
    by a script. `bench/review_sample.csv` has 100 test questions (25 per language) waiting
    for the owner's marks. Until then, every benchmark number is "on model-written questions".
-2. **The online runs were cut short by free-tier Gemini quotas.** See the online section below
-   for how many answers fell back to quoting. The benchmark now retries per-minute limits;
-   a clean rerun needs a fresh daily quota (or a paid key).
+2. **The online runs were cut short by free-tier Gemini quotas.** The 17 Dec Flash Lite rerun
+   reached the model on 93 of 100 questions; the last 7 were quoted. A full run needs a
+   paid key, and Gemini 3.5 Flash is not re-measured.
 3. **SQLite is the only store.** Postgres + pgvector was not built; on 11 Dec 2026 the owner agreed to keep it that way (DECISIONS.md D3).
 4. **Docker Compose was written and validated (`docker compose config`) but not built or run.**
 5. **The admin dashboard was checked in the browser only on 11 Dec 2026**, on a fresh clone
@@ -82,12 +82,14 @@ unless stated.
 | Offline: query rewrite off | correct 39.4%, top-5 recall 89.4% | run 4 |
 | Offline: cross-encoder instead of lexical rerank | correct 59.4%, 462 s against 30 s for the main configuration | run 4 |
 | Offline: comparison and multi-part questions | 0% correct (quote mode cannot combine facts) | run 4 |
-| Online, Gemini 3.5 Flash Lite, 100 test questions | 54 quota errors (quoted instead); of 25 model answers, 23 correct | `evidence/probench-online-gemini-gemini-3-5-flash-lite.json` |
+| Online, Gemini 3.5 Flash Lite, 100 test questions, 17 Dec | 7 quota errors (quoted instead); of 55 model answers, 46 correct; 6 wrong abstentions | `evidence/probench-online-gemini-gemini-3-5-flash-lite-rerun.json` |
+| Online, Flash Lite, 17 Dec first attempt | 81 HTTP 400 errors from my thinking-budget bug; fixed in 3839604 | `evidence/probench-online-gemini-gemini-3-5-flash-lite-rerun-http400.json` |
+| Online, Gemini 3.5 Flash Lite, 8 Dec | 54 quota errors (quoted instead); of 25 model answers, 23 correct | `evidence/probench-online-gemini-gemini-3-5-flash-lite.json` |
 | Online, Gemini 3.5 Flash | 64 quota errors; thinking used the whole token budget, 16 empty answers became abstentions; fixed, not yet re-measured | `evidence/probench-online-gemini-gemini-3-5-flash.json` |
 | Cache replay, Zipf traffic | 78.2% hit rate | `cache_replay` in run 4 |
 | Load, 1 client | 15.6 req/s, p95 80 ms | `evidence/loadtest-c1.json` |
 | Load, 20 clients | 13.4 req/s, p95 2,615 ms | `evidence/loadtest-c20.json` |
-| Tests | 85 passed; ruff and mypy strict clean; web build passes | local run, same commands as CI |
+| Tests | 86 passed; ruff and mypy strict clean; web build passes | local run, same commands as CI |
 
 All benchmark questions are model-written and not yet hand-checked.
 
@@ -95,8 +97,9 @@ All benchmark questions are model-written and not yet hand-checked.
 
 1. Hand-check `bench/review_sample.csv` (mark each answer right or wrong), or tell me to
    drop the "hand-checked subset" claim.
-2. Gemini: rerun the online benchmark after the daily quota resets, or allow a paid key with a
-   spend cap. The key from Dhal is in `AskTheRules/.env` (ignored by git).
+2. Gemini: the free key reached 93 of 100 questions on 17 Dec. For a full run, and to
+   measure Gemini 3.5 Flash, allow a paid key with a spend cap. The key from Dhal is in
+   `AskTheRules/.env` (ignored by git).
 3. Licence: pick one, or keep all rights reserved.
 4. Push to a new GitHub repository? (No remote is set.)
 5. Fetch the BRACU pages for a private, unpublished test run?

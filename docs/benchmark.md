@@ -56,7 +56,9 @@ Four offline runs, all kept:
 Note on commits: runs 1 to 3 recorded the commit at save time. Run 3 started at 9b90e3a and
 saved at 0ce736f; between them only the API's CSP header and the BRACU URL manifest changed,
 neither used by the benchmark. The runner now records both commits; run 4 started at abeedb1.
-The online runs below were made on 8 Dec against the corpus of run 3.
+The online rows are in file name order: the 17 Dec failed attempt, the 17 Dec rerun, then the
+8 Dec Flash Lite and Flash runs. The 17 Dec rows ran against the current corpus
+(5ad22714a627); the 8 Dec rows against the corpus of run 3 (6e12c71c1c12).
 
 ### Offline suite (quote mode, no model), test split
 
@@ -103,6 +105,8 @@ Cache replay: 1000 requests over 77 question groups, Zipf s = 1.1: hit rate 78.2
 
 | Model | n | Recall@5 | Correct | Supported sentences | Citation precision | Current rule | Abstain when needed | Abstain wrongly | First sentence p50 / p95 | Model errors | Cost per 100 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| [gemini-3.5-flash-lite](../evidence/probench-online-gemini-gemini-3-5-flash-lite-rerun-http400.json) | 100 | 97.2% | 55.6% | 100.0% | 76.1% | 85.7% | 57.1% | 16.7% | 676.22 / 1224.02 ms | 81 | $0.0 |
+| [gemini-3.5-flash-lite](../evidence/probench-online-gemini-gemini-3-5-flash-lite-rerun.json) | 100 | 97.2% | 70.8% | 100.0% | 95.8% | 71.4% | 78.6% | 22.2% | 1634.3 / 5003.66 ms | 7 | $0.00796 |
 | [gemini-3.5-flash-lite](../evidence/probench-online-gemini-gemini-3-5-flash-lite.json) | 100 | 98.6% | 69.4% | 100.0% | 87.6% | 85.7% | 57.1% | 19.4% | 542.81 / 9760.97 ms | 54 | $0.00288 |
 | [gemini-3.5-flash](../evidence/probench-online-gemini-gemini-3-5-flash.json) | 100 | 98.6% | 38.9% | 100.0% | 71.9% | 0.0% | 57.1% | 37.5% | 463.26 / 26402.9 ms | 64 | $0.00402 |
 
@@ -110,12 +114,34 @@ Where each question ended up (model errors fall back to quote mode):
 
 | Model | Model error, quoted instead | Abstained before the model (low support) | Model answered | Model answered correctly | Model said ABSTAIN on an answerable question |
 |---|---|---|---|---|---|
+| gemini-3.5-flash-lite | 81 | 19 | 0 | 0 | 0 |
+| gemini-3.5-flash-lite | 7 | 19 | 55 | 46 | 6 |
 | gemini-3.5-flash-lite | 54 | 19 | 25 | 23 | 2 |
 | gemini-3.5-flash | 64 | 19 | 1 | 1 | 16 |
 
 ### What the online runs do and do not show
 
-Both runs used the owner's free-tier Gemini key on 8 Dec 2026, 100 test questions each (the
+**17 Dec 2026 rerun (Flash Lite, after the quota reset).** Same command, sample, seed,
+threshold and spacing as the 8 Dec runs, on the free-tier key.
+
+- **The first attempt failed on my bug, not on quota.** 81 of 100 questions got HTTP 400
+  "invalid argument" and fell back to quote mode (row with the `-http400` file). A direct
+  request showed the cause: Flash Lite rejects `thinkingBudget: 0`, which the b0a0b36 fix
+  sent to every non-Pro model. Flash Lite does not think by default (0 thought tokens with
+  no setting), so it now gets no thinking setting; Flash still gets budget 0, which it
+  accepts. Fixed in commit 3839604 with a unit test; the failed run is kept as evidence.
+- **The second attempt reached the model on 93 of 100 questions.** The daily quota ran out
+  on the last 7 (HTTP 429), which were quoted instead. 19 abstained before the model.
+  The model answered 55 and 46 of those were correct by the rule-based scorer; it said
+  ABSTAIN on 6 answerable questions. The headline row still mixes in the 7 quoted answers.
+- The 17 Dec and 8 Dec rows ran on different corpus versions, so they are not a like for
+  like comparison.
+- Cost per 100 is the list-price estimate for the tokens used (64,634 in, 3,735 out); on the
+  free tier nothing was billed.
+- Gemini 3.5 Flash was not rerun; its fix (thinking budget 0, accepted by Flash) is still
+  not measured on the benchmark.
+
+**8 Dec 2026 runs.** Both runs used the owner's free-tier Gemini key on 8 Dec 2026, 100 test questions each (the
 same sample, seed 42), 4 s between questions, abstain threshold 0.3.
 
 - **Quotas cut both runs short.** 54 (Flash Lite) and 64 (Flash) of 100 questions got HTTP
@@ -135,7 +161,7 @@ same sample, seed 42), 4 s between questions, abstain threshold 0.3.
   extractive answer order existed. Sentence order does not change scores.
 - Latency p95 includes the time the API took to refuse.
 
-To rerun after the quota resets (the benchmark now waits and retries per-minute limits):
+To rerun (the benchmark waits and retries per-minute limits; on 17 Dec the free key ran out after 93 questions):
 
 ```powershell
 .venv\Scripts\asktherules.exe bench --suite online --provider gemini --model gemini-3.5-flash-lite --split test --limit 100 --threshold 0.3 --tag rerun

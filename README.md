@@ -123,9 +123,10 @@ Headline, quote mode (no model), test split, 212 questions
 | Abstains when it should not | 14.4% | 41.9% | 14.4% |
 | Quoted sentences found in their source | 100.0% | 100.0% | 100.0% |
 
-Written answers (Gemini, free tier): quota errors sent 54 to 64 of 100 questions back to
-quote mode, so there is no clean model score yet. Where Gemini 3.5 Flash Lite was reached it
-answered 25 questions, 23 correctly. Details and the bug the Flash run exposed are in
+Written answers (Gemini 3.5 Flash Lite, free tier, 100 test questions, 17 Dec 2026): the
+model was reached on 93; it answered 55, 46 correctly by the rule-based scorer, and wrongly
+abstained on 6. The free daily quota ran out on the last 7, which were quoted instead, so
+this is still not a clean model score. Details, and two bugs the online runs exposed, are in
 [docs/benchmark.md](docs/benchmark.md).
 
 Load ([scripts/loadtest.py](scripts/loadtest.py), this machine, one process, quote mode):
@@ -179,7 +180,7 @@ All optional, in `.env` (copied from `.env.example`).
 ## Tests
 
 ```powershell
-.venv\Scripts\python.exe -m pytest -q          # 85 tests
+.venv\Scripts\python.exe -m pytest -q          # 86 tests
 .venv\Scripts\python.exe scripts\check_dashes.py
 cd web; npm run build                            # type check and build
 ```
@@ -211,8 +212,8 @@ web/              the React interface
   (0% correct on test) and gives weak answers to some Bangla questions.
 - Abstention is only moderately reliable offline: on test it abstains on about 60% of
   unanswerable questions and wrongly abstains on about 14% of answerable ones, 38% for Bangla.
-- Free-tier Gemini quotas cut the online runs short; see benchmark.md for how many answers
-  fell back to quoting.
+- Free-tier Gemini quotas cut the online runs short (7 of 100 quoted on 17 Dec); Gemini
+  3.5 Flash has not been measured since its token budget fix.
 - One process; throughput stays near 14 to 16 requests per second on this machine however
   many clients connect.
 - SQLite is the only store, by decision; there is no Postgres + pgvector option.
