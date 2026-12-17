@@ -254,3 +254,34 @@ def fetch(
 
 if __name__ == "__main__":
     app()
+
+
+@app.command()
+def review(
+    port: Annotated[int, typer.Option(help="Port on 127.0.0.1")] = 8770,
+    open_browser: Annotated[
+        bool, typer.Option("--open/--no-open", help="Open a browser tab")
+    ] = True,
+) -> None:
+    """Hand-check bench/review_sample.csv in the browser: Y or N per question, saved at once."""
+    _utf8()
+    import webbrowser
+
+    from asktherules.bench.review import serve as review_serve
+    from asktherules.service import ensure_corpus, open_store
+
+    settings = get_settings()
+    store = open_store(settings)
+    ensure_corpus(store, settings)
+    server = review_serve(ROOT / "bench" / "review_sample.csv", store, port)
+    url = f"http://127.0.0.1:{port}/"
+    typer.echo(f"Review page on {url}  (marks save to bench/review_sample.csv; Ctrl+C to stop)")
+    if open_browser:
+        webbrowser.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+        store.close()

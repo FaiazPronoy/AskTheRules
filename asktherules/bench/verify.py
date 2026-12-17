@@ -60,7 +60,13 @@ def write_review_sample(
     n: int = 100,
 ) -> Path:
     """A stratified sample for a human to check: 25 per language from the test split.
-    It quotes at most 300 characters of the gold passage, from the fictional corpus."""
+    It quotes at most 300 characters of the gold passage, from the fictional corpus.
+    Marks and notes already in the file are kept, so a bench run never erases a review."""
+    kept: dict[str, tuple[str, str]] = {}
+    if path.exists():
+        with path.open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                kept[row["id"]] = (row.get("reviewer_ok (y/n)", ""), row.get("reviewer_note", ""))
     rng = random.Random(seed)
     sample: list[Question] = []
     for lang in ("en", "bn", "banglish", "mixed"):
@@ -95,8 +101,7 @@ def write_review_sample(
                     q.gold_answer,
                     ";".join(q.gold_sections),
                     excerpt,
-                    "",
-                    "",
+                    *kept.get(q.id, ("", "")),
                 ]
             )
     return path

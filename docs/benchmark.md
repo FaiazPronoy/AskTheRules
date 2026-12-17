@@ -12,7 +12,9 @@
   required fact of an answerable question must appear in its gold section, and every
   unanswerable question must have no section that states its facts. 0 problems.
 - **Not hand-checked yet.** `bench/review_sample.csv` lists 100 test questions (25 per
-  language) for a human to mark.
+  language) for a human to mark. `asktherules review` opens a local page that shows one
+  question at a time with its expected answer and the whole gold passage; Y or N saves the
+  mark to the CSV at once, and a later bench run keeps the marks.
 
 ## Scoring
 

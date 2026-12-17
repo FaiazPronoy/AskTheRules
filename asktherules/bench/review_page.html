@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review ProBench, AskTheRules</title>
+<style>
+  :root {
+    --ground: #F3F4F0; --sheet: #FFFFFE; --sunk: #E9EAE4; --ink: #1E1F24; --ink-2: #4A4C52;
+    --ink-3: #64666B; --rule: #D9DAD3; --rule-strong: #B6B8AF; --accent: #5A3A22;
+    --accent-ink: #FFFFFF; --card-rule: #C8323C; --hit: #F4ECD8; --abstain: #7A4A12;
+    --abstain-tint: #F6EDDD; --danger: #A3262A; --ok: #2F6B3A;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #15120F; --sheet: #1F1A16; --sunk: #2A231D; --ink: #EEE8E0; --ink-2: #C2B9AD;
+      --ink-3: #A39A8E; --rule: #362E27; --rule-strong: #4C4238; --accent: #C9A24E;
+      --accent-ink: #1B140E; --card-rule: #D9575E; --hit: #33291B; --abstain: #E0A861;
+      --abstain-tint: #2B2116; --danger: #F08A85; --ok: #7CC48A;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font: 16px/1.55 "Libre Franklin", "Segoe UI", "Noto Sans Bengali", "Nirmala UI", system-ui, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; }
+  .progress { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .bar { height: 4px; background: var(--sunk); margin: 12px 0 24px; }
+  .bar i { display: block; height: 100%; background: var(--accent); width: 0; }
+  .card { background: var(--sheet); border-top: 3px solid var(--card-rule); padding: 24px; }
+  .meta { font: 13px/1.4 "Courier Prime", Consolas, monospace; color: var(--ink-3); margin: 0 0 8px; }
+  .question { font-size: 22px; line-height: 1.4; margin: 0 0 20px; font-weight: 600; }
+  .label { font-size: 13px; color: var(--ink-3); margin: 0 0 4px; font-weight: 600; }
+  .expected { margin: 0 0 20px; font-size: 18px; }
+  .unanswerable .expected { color: var(--abstain); background: var(--abstain-tint); padding: 8px 12px; }
+  .passage { background: var(--hit); padding: 12px 16px; margin: 0 0 12px;
+    font-family: "Source Serif 4", Georgia, "Noto Serif Bengali", serif; }
+  .passage b { display: block; font: 600 13px/1.4 "Libre Franklin", system-ui, sans-serif; color: var(--ink-2); margin-bottom: 4px; }
+  .ask { margin: 20px 0 12px; color: var(--ink-2); }
+  .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+  button {
+    min-height: 44px; min-width: 44px; padding: 10px 20px; font: inherit; font-weight: 600;
+    border: 1px solid var(--rule-strong); background: var(--sheet); color: var(--ink); cursor: pointer;
+  }
+  button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.yes { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  button.chosen { box-shadow: inset 0 0 0 3px var(--ink); }
+  button:disabled { opacity: .6; cursor: progress; }
+  kbd { font: 12px "Courier Prime", Consolas, monospace; border: 1px solid currentColor; padding: 0 4px; margin-left: 6px; opacity: .8; }
+  textarea { width: 100%; min-height: 64px; margin-top: 12px; padding: 8px; font: inherit;
+    border: 1px solid var(--rule-strong); background: var(--sheet); color: var(--ink); }
+  .status { min-height: 24px; margin-top: 8px; font-size: 14px; color: var(--ink-3); }
+  .status.error { color: var(--danger); }
+  .nav { display: flex; justify-content: space-between; margin-top: 16px; gap: 12px; }
+  .done { text-align: center; padding: 48px 24px; }
+  .spin { display: inline-block; width: 12px; height: 12px; border: 2px solid currentColor; border-right-color: transparent;
+    border-radius: 50%; animation: spin .7s linear infinite; vertical-align: -1px; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Review ProBench</h1>
+    <span class="progress" id="progress" aria-live="polite">Loading</span>
+  </header>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <section id="view" class="card"><p><span class="spin"></span>Loading questions</p></section>
+</main>
+<script>
+  const view = document.getElementById("view");
+  let items = [], at = 0, busy = false;
+
+  function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+  function counts() {
+    const y = items.filter(i => i.ok === "y").length, n = items.filter(i => i.ok === "n").length;
+    document.getElementById("progress").textContent =
+      `${y + n} of ${items.length} marked, ${y} yes, ${n} no`;
+    document.getElementById("bar").style.width = `${(100 * (y + n)) / items.length}%`;
+    return y + n;
+  }
+  function nextOpen(from) {
+    for (let k = 1; k <= items.length; k++) { const j = (from + k) % items.length; if (!items[j].ok) return j; }
+    return -1;
+  }
+
+  function render() {
+    const marked = counts();
+    const it = items[at];
+    const un = it.type === "unanswerable";
+    view.className = "card" + (un ? " unanswerable" : "");
+    view.innerHTML = `
+      <p class="meta">${at + 1} / ${items.length}  ${esc(it.id)}  ${esc(it.language)}  ${esc(it.type)}</p>
+      <p class="question" lang="${it.language === "bn" ? "bn" : "en"}">${esc(it.question)}</p>
+      <p class="label">Expected answer</p>
+      <p class="expected">${esc(it.gold_answer)}</p>
+      ${it.passages.map(p => `<div class="passage"><b>${esc(p.key)}, ${esc(p.title)}</b>${esc(p.text)}</div>`).join("")}
+      <p class="ask">${un
+        ? "Is this question really about something the demo documents do not cover?"
+        : "Does the passage say the expected answer, and does it answer the question?"}</p>
+      <div class="buttons">
+        <button class="yes ${it.ok === "y" ? "chosen" : ""}" data-mark="y">Yes<kbd>Y</kbd></button>
+        <button class="${it.ok === "n" ? "chosen" : ""}" data-mark="n">No<kbd>N</kbd></button>
+      </div>
+      <label class="label" for="note" style="display:block;margin-top:16px">Note, if No (optional)</label>
+      <textarea id="note" placeholder="What is wrong?">${esc(it.note || "")}</textarea>
+      <div class="status" id="status" role="status"></div>
+      <div class="nav">
+        <button data-go="-1">Back<kbd>&larr;</kbd></button>
+        <button data-go="1">Next<kbd>&rarr;</kbd></button>
+      </div>`;
+    if (marked === items.length) {
+      document.getElementById("status").textContent = "All marked. You can close this tab; the CSV is saved.";
+    }
+  }
+
+  async function mark(ok) {
+    if (busy) return;
+    busy = true;
+    const it = items[at], note = document.getElementById("note").value;
+    const status = document.getElementById("status");
+    view.querySelectorAll("button").forEach(b => (b.disabled = true));
+    status.className = "status"; status.innerHTML = '<span class="spin"></span>Saving';
+    try {
+      const r = await fetch("/api/mark", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: it.id, ok, note }),
+      });
+      if (!r.ok) throw new Error((await r.json()).error || r.statusText);
+      it.ok = ok; it.note = note.trim();
+      const n = nextOpen(at);
+      if (n >= 0) at = n;
+      busy = false; render();
+    } catch (e) {
+      busy = false;
+      view.querySelectorAll("button").forEach(b => (b.disabled = false));
+      status.className = "status error";
+      status.textContent = `Not saved: ${e.message}. Is the review server still running?`;
+    }
+  }
+
+  view.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.mark) mark(b.dataset.mark);
+    if (b.dataset.go) { at = (at + items.length + Number(b.dataset.go)) % items.length; render(); }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.target.tagName === "TEXTAREA" || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === "y" || k === "n") { e.preventDefault(); mark(k); }
+    else if (e.key === "ArrowRight") { at = (at + 1) % items.length; render(); }
+    else if (e.key === "ArrowLeft") { at = (at + items.length - 1) % items.length; render(); }
+  });
+
+  fetch("/api/items").then(r => r.json()).then(data => {
+    items = data;
+    if (!items.length) { view.innerHTML = '<p class="done">The review sample is empty. Run the offline bench first.</p>'; return; }
+    const first = items.findIndex(i => !i.ok);
+    at = first >= 0 ? first : 0;
+    render();
+  }).catch(e => {
+    view.innerHTML = `<p class="status error">Could not load the questions: ${esc(e.message)}</p>`;
+  });
+</script>
+</body>
+</html>
