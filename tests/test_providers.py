@@ -64,3 +64,12 @@ def test_flash_models_get_no_thinking_budget_and_pro_gets_room() -> None:
     pro = GeminiLLM(model="gemini-pro-latest", api_key="unused")._body("s", "u", 400)
     assert "thinkingConfig" not in pro["generationConfig"]
     assert pro["generationConfig"]["maxOutputTokens"] > 400
+
+
+def test_lite_models_get_no_thinking_config() -> None:
+    # Measured 17 Dec 2026: Flash Lite does not think by default and answers HTTP 400
+    # "invalid argument" when sent thinkingBudget 0, so it must get no thinkingConfig.
+    for model in ("gemini-3.5-flash-lite", "gemini-flash-lite-latest"):
+        body = GeminiLLM(model=model, api_key="unused")._body("s", "u", 400)
+        assert "thinkingConfig" not in body["generationConfig"]
+        assert body["generationConfig"]["maxOutputTokens"] == 400

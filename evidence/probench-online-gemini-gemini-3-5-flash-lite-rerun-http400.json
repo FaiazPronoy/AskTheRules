@@ -1,0 +1,3136 @@
+{
+  "meta": {
+    "date": "2026-12-17T15:03:48+06:00",
+    "machine": "Windows 11, Intel64 Family 6 Model 126 Stepping 5, GenuineIntel, 8 logical CPUs",
+    "python": "3.12.4",
+    "commit": "55a58e2",
+    "saved_at_commit": "55a58e2",
+    "seed": 42,
+    "suite": "online",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "embedder": "onnx:e5-small",
+    "as_of": "2026-12-08",
+    "split": "test",
+    "limit": 100,
+    "claim_check": "full",
+    "rewrite": true,
+    "threshold": 0.3,
+    "corpus_version": "5ad22714a627"
+  },
+  "headline": {
+    "retrieval": {
+      "recall@5": 0.972,
+      "recall@10": 0.986,
+      "mrr": 0.911
+    },
+    "answer": {
+      "correct_rate": 0.556,
+      "correct_when_answered": 0.667,
+      "faithfulness": 1.0,
+      "citation_precision": 0.761,
+      "citation_recall": 0.817,
+      "current_rule_accuracy": 0.857
+    },
+    "abstention": {
+      "correct_abstain_rate": 0.571,
+      "wrong_abstain_rate": 0.167
+    },
+    "latency_ms": {
+      "first_sentence_p50": 676.22,
+      "first_sentence_p95": 1224.02,
+      "total_p50": 676.26,
+      "total_p95": 1224.09
+    },
+    "cost_per_100_usd": 0.0,
+    "llm_errors": 81
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0
+  },
+  "by_language": {
+    "en": {
+      "n": 21,
+      "answerable": 13,
+      "unanswerable": 8,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.962
+      },
+      "answer": {
+        "correct_rate": 0.692,
+        "correct_when_answered": 0.692,
+        "faithfulness": 1.0,
+        "citation_precision": 0.718,
+        "citation_recall": 0.846,
+        "current_rule_accuracy": 1.0
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.375,
+        "wrong_abstain_rate": 0.0
+      },
+      "latency_ms": {
+        "first_sentence_p50": 694.75,
+        "first_sentence_p95": 1692.45,
+        "total_p50": 694.77,
+        "total_p95": 1692.52
+      },
+      "cost_per_100_usd": 0.0
+    },
+    "bn": {
+      "n": 24,
+      "answerable": 17,
+      "unanswerable": 7,
+      "retrieval": {
+        "recall@5": 0.941,
+        "recall@10": 1.0,
+        "mrr": 0.922
+      },
+      "answer": {
+        "correct_rate": 0.294,
+        "correct_when_answered": 0.625,
+        "faithfulness": 1.0,
+        "citation_precision": 0.75,
+        "citation_recall": 0.75,
+        "current_rule_accuracy": 0.5
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.714,
+        "wrong_abstain_rate": 0.529
+      },
+      "latency_ms": {
+        "first_sentence_p50": 661.82,
+        "first_sentence_p95": 1683.73,
+        "total_p50": 661.88,
+        "total_p95": 1683.76
+      },
+      "cost_per_100_usd": 0.0
+    },
+    "banglish": {
+      "n": 28,
+      "answerable": 21,
+      "unanswerable": 7,
+      "retrieval": {
+        "recall@5": 0.952,
+        "recall@10": 0.952,
+        "mrr": 0.893
+      },
+      "answer": {
+        "correct_rate": 0.619,
+        "correct_when_answered": 0.65,
+        "faithfulness": 1.0,
+        "citation_precision": 0.825,
+        "citation_recall": 0.8,
+        "current_rule_accuracy": 1.0
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.714,
+        "wrong_abstain_rate": 0.048
+      },
+      "latency_ms": {
+        "first_sentence_p50": 719.84,
+        "first_sentence_p95": 1070.93,
+        "total_p50": 719.88,
+        "total_p95": 1071.0
+      },
+      "cost_per_100_usd": 0.0
+    },
+    "mixed": {
+      "n": 27,
+      "answerable": 21,
+      "unanswerable": 6,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.89
+      },
+      "answer": {
+        "correct_rate": 0.619,
+        "correct_when_answered": 0.684,
+        "faithfulness": 1.0,
+        "citation_precision": 0.728,
+        "citation_recall": 0.842,
+        "current_rule_accuracy": 1.0
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.5,
+        "wrong_abstain_rate": 0.095
+      },
+      "latency_ms": {
+        "first_sentence_p50": 668.34,
+        "first_sentence_p95": 1062.24,
+        "total_p50": 668.38,
+        "total_p95": 1062.43
+      },
+      "cost_per_100_usd": 0.0
+    }
+  },
+  "by_type": {
+    "changed": {
+      "n": 7,
+      "answerable": 7,
+      "unanswerable": 0,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0
+      },
+      "answer": {
+        "correct_rate": 0.857,
+        "correct_when_answered": 1.0,
+        "faithfulness": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "current_rule_accuracy": 0.857
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.0,
+        "wrong_abstain_rate": 0.143
+      },
+      "latency_ms": {
+        "first_sentence_p50": 769.7,
+        "first_sentence_p95": 1123.34,
+        "total_p50": 769.76,
+        "total_p95": 1123.4
+      },
+      "cost_per_100_usd": 0.0
+    },
+    "comparison": {
+      "n": 6,
+      "answerable": 6,
+      "unanswerable": 0,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0
+      },
+      "answer": {
+        "correct_rate": 0.0,
+        "correct_when_answered": 0.0,
+        "faithfulness": 1.0,
+        "citation_precision": 0.778,
+        "citation_recall": 0.833,
+        "current_rule_accuracy": null
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.0,
+        "wrong_abstain_rate": 0.5
+      },
+      "latency_ms": {
+        "first_sentence_p50": 366.69,
+        "first_sentence_p95": 805.65,
+        "total_p50": 366.71,
+        "total_p95": 805.69
+      },
+      "cost_per_100_usd": 0.0
+    },
+    "fact": {
+      "n": 13,
+      "answerable": 13,
+      "unanswerable": 0,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.962
+      },
+      "answer": {
+        "correct_rate": 0.538,
+        "correct_when_answered": 0.583,
+        "faithfulness": 1.0,
+        "citation_precision": 0.403,
+        "citation_recall": 0.5,
+        "current_rule_accuracy": null
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.0,
+        "wrong_abstain_rate": 0.077
+      },
+      "latency_ms": {
+        "first_sentence_p50": 665.36,
+        "first_sentence_p95": 874.38,
+        "total_p50": 665.39,
+        "total_p95": 874.43
+      },
+      "cost_per_100_usd": 0.0
+    },
+    "false_premise": {
+      "n": 5,
+      "answerable": 5,
+      "unanswerable": 0,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.65
+      },
+      "answer": {
+        "correct_rate": 0.0,
+        "correct_when_answered": 0.0,
+        "faithfulness": 1.0,
+        "citation_precision": 0.667,
+        "citation_recall": 0.667,
+        "current_rule_accuracy": null
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.0,
+        "wrong_abstain_rate": 0.4
+      },
+      "latency_ms": {
+        "first_sentence_p50": 635.32,
+        "first_sentence_p95": 716.21,
+        "total_p50": 635.35,
+        "total_p95": 716.25
+      },
+      "cost_per_100_usd": 0.0
+    },
+    "multi": {
+      "n": 3,
+      "answerable": 3,
+      "unanswerable": 0,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.833
+      },
+      "answer": {
+        "correct_rate": 0.0,
+        "correct_when_answered": 0.0,
+        "faithfulness": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.833,
+        "current_rule_accuracy": null
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.0,
+        "wrong_abstain_rate": 0.0
+      },
+      "latency_ms": {
+        "first_sentence_p50": 680.86,
+        "first_sentence_p95": 793.5,
+        "total_p50": 680.89,
+        "total_p95": 793.53
+      },
+      "cost_per_100_usd": 0.0
+    },
+    "number": {
+      "n": 38,
+      "answerable": 38,
+      "unanswerable": 0,
+      "retrieval": {
+        "recall@5": 0.947,
+        "recall@10": 0.974,
+        "mrr": 0.904
+      },
+      "answer": {
+        "correct_rate": 0.711,
+        "correct_when_answered": 0.818,
+        "faithfulness": 1.0,
+        "citation_precision": 0.833,
+        "citation_recall": 0.909,
+        "current_rule_accuracy": null
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.0,
+        "wrong_abstain_rate": 0.132
+      },
+      "latency_ms": {
+        "first_sentence_p50": 703.12,
+        "first_sentence_p95": 1147.63,
+        "total_p50": 703.15,
+        "total_p95": 1147.84
+      },
+      "cost_per_100_usd": 0.0
+    },
+    "unanswerable": {
+      "n": 28,
+      "answerable": 0,
+      "unanswerable": 28,
+      "retrieval": {
+        "recall@5": null,
+        "recall@10": null,
+        "mrr": null
+      },
+      "answer": {
+        "correct_rate": 0.0,
+        "correct_when_answered": null,
+        "faithfulness": 1.0,
+        "citation_precision": null,
+        "citation_recall": null,
+        "current_rule_accuracy": null
+      },
+      "abstention": {
+        "correct_abstain_rate": 0.571,
+        "wrong_abstain_rate": 0.0
+      },
+      "latency_ms": {
+        "first_sentence_p50": 668.54,
+        "first_sentence_p95": 1948.77,
+        "total_p50": 668.54,
+        "total_p95": 1948.81
+      },
+      "cost_per_100_usd": 0.0
+    }
+  },
+  "questions": [
+    {
+      "id": "appeal-fee.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "grade appeal er fee koto taka?",
+      "gold_answer": "The appeal fee is 500 BDT per course and is returned if the grade changes.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The appeal fee is 500 BDT per course.",
+      "sentences": [
+        {
+          "text": "The appeal fee is 500 BDT per course.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#grade-appeals"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 1560.37,
+        "first_sentence_ms": 1560.31,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "appeal-fee.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "গ্রেড আপিলের ফি কত টাকা?",
+      "gold_answer": "The appeal fee is 500 BDT per course and is returned if the grade changes.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The appeal fee is 500 BDT per course.",
+      "sentences": [
+        {
+          "text": "The appeal fee is 500 BDT per course.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#grade-appeals"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 900.77,
+        "first_sentence_ms": 900.7,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "appeal-fee.en",
+      "language": "en",
+      "type": "number",
+      "question": "What is the fee for a grade appeal?",
+      "gold_answer": "The appeal fee is 500 BDT per course and is returned if the grade changes.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The appeal fee is 500 BDT per course.",
+      "sentences": [
+        {
+          "text": "The appeal fee is 500 BDT per course.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#grade-appeals"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 1032.11,
+        "first_sentence_ms": 1032.06,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "appeal-fee.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "Grade appeal এর fee কত?",
+      "gold_answer": "The appeal fee is 500 BDT per course and is returned if the grade changes.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The appeal fee is 500 BDT per course.",
+      "sentences": [
+        {
+          "text": "The appeal fee is 500 BDT per course.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#grade-appeals"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 773.97,
+        "first_sentence_ms": 773.93,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "appeal-time.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "Grade appeal কত দিনের মধ্যে করতে হয়?",
+      "gold_answer": "A final grade can be appealed within 7 days after it is published.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student may appeal a final grade within 7 days after the grade is published. The department decides the appeal within 14 days.",
+      "sentences": [
+        {
+          "text": "A student may appeal a final grade within 7 days after the grade is published.",
+          "supported": true
+        },
+        {
+          "text": "The department decides the appeal within 14 days.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#grade-appeals"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 1075.04,
+        "first_sentence_ms": 1074.8,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "attendance.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "minimum koto percent attendance lagbe?",
+      "gold_answer": "Students must attend at least 75 percent of classes.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Students must attend at least 75 percent of the classes of each course. A student whose attendance falls below 75 percent may be barred from the final examination of that course by the course instructor.",
+      "sentences": [
+        {
+          "text": "Students must attend at least 75 percent of the classes of each course.",
+          "supported": true
+        },
+        {
+          "text": "A student whose attendance falls below 75 percent may be barred from the final examination of that course by the course instructor.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#attendance"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 867.08,
+        "first_sentence_ms": 867.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "attendance.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "ন্যূনতম কত শতাংশ উপস্থিতি থাকতে হবে?",
+      "gold_answer": "Students must attend at least 75 percent of classes.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student whose attendance falls below 75 percent may be barred from the final examination of that course by the course instructor.",
+      "sentences": [
+        {
+          "text": "A student whose attendance falls below 75 percent may be barred from the final examination of that course by the course instructor.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#attendance"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 765.99,
+        "first_sentence_ms": 765.95,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "attendance.en",
+      "language": "en",
+      "type": "number",
+      "question": "What is the minimum class attendance required?",
+      "gold_answer": "Students must attend at least 75 percent of classes.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Students must attend at least 75 percent of the classes of each course.",
+      "sentences": [
+        {
+          "text": "Students must attend at least 75 percent of the classes of each course.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#attendance"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 811.6,
+        "first_sentence_ms": 811.55,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "ch-probation-lab.bn",
+      "language": "bn",
+      "type": "changed",
+      "question": "প্রবেশনে থাকা অবস্থায় কি ৩ ক্রেডিটের কোর্সের সাথে ১ ক্রেডিটের ল্যাব নেওয়া যাবে?",
+      "gold_answer": "Yes: the limit is now 10 credits, so a 3 credit course and a 1 credit lab fit (the old limit was 9).",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 722.99,
+        "first_sentence_ms": 722.99,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "ch-probation-lab.mixed",
+      "language": "mixed",
+      "type": "changed",
+      "question": "Probation এ থাকলে 3 credit course এর সাথে 1 credit lab নেওয়া যাবে?",
+      "gold_answer": "Yes: the limit is now 10 credits, so a 3 credit course and a 1 credit lab fit (the old limit was 9).",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "With effect from Spring 2026, a student on academic probation may take at most 10 credits in a semester, so that a 3 credit course can be taken together with a 1 credit lab.",
+      "sentences": [
+        {
+          "text": "With effect from Spring 2026, a student on academic probation may take at most 10 credits in a semester, so that a 3 credit course can be taken together with a 1 credit lab.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-probation-2026#change",
+        "handbook-2025#probation"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 1206.39,
+        "first_sentence_ms": 1206.32,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "ch-retake-fee-old.banglish",
+      "language": "banglish",
+      "type": "changed",
+      "question": "retake fee ki ekhono tuition er 50 percent?",
+      "gold_answer": "It was 50 percent under the Fee Rules 2025; since Summer 2026 it is 40 percent.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "From the Summer 2026 semester, a student retaking a course pays 40 percent of the regular tuition per credit for that course. This replaces the retake fee of 50 percent in Section 2 of the Fee Rules 2025.",
+      "sentences": [
+        {
+          "text": "From the Summer 2026 semester, a student retaking a course pays 40 percent of the regular tuition per credit for that course.",
+          "supported": true
+        },
+        {
+          "text": "This replaces the retake fee of 50 percent in Section 2 of the Fee Rules 2025.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-retake-fee-2026#change",
+        "fees-2025#retake-fee"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 795.86,
+        "first_sentence_ms": 795.81,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "ch-retake-fee.en",
+      "language": "en",
+      "type": "changed",
+      "question": "What is the fee for retaking a course?",
+      "gold_answer": "From Summer 2026 the retake fee is 40 percent of regular tuition (earlier 50 percent).",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "From the Summer 2026 semester, a student retaking a course pays 40 percent of the regular tuition per credit for that course. This replaces the retake fee of 50 percent in Section 2 of the Fee Rules 2025.",
+      "sentences": [
+        {
+          "text": "From the Summer 2026 semester, a student retaking a course pays 40 percent of the regular tuition per credit for that course.",
+          "supported": true
+        },
+        {
+          "text": "This replaces the retake fee of 50 percent in Section 2 of the Fee Rules 2025.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-retake-fee-2026#change",
+        "fees-2025#retake-fee"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 769.76,
+        "first_sentence_ms": 769.7,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "ch-withdraw.banglish",
+      "language": "banglish",
+      "type": "changed",
+      "question": "kon week porjonto course withdraw kora jay?",
+      "gold_answer": "Since Fall 2026 the withdrawal deadline is the end of week 11 (earlier week 10).",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Starting from Fall 2026, students may withdraw from a course until the end of week 11 of the semester.",
+      "sentences": [
+        {
+          "text": "Starting from Fall 2026, students may withdraw from a course until the end of week 11 of the semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-withdrawal-2026#change",
+        "handbook-2025#course-withdrawal"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 929.75,
+        "first_sentence_ms": 929.72,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "ch-withdraw.bn",
+      "language": "bn",
+      "type": "changed",
+      "question": "কোন সপ্তাহ পর্যন্ত কোর্স উইথড্র করা যায়?",
+      "gold_answer": "Since Fall 2026 the withdrawal deadline is the end of week 11 (earlier week 10).",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Starting from Fall 2026, students may withdraw from a course until the end of week 11 of the semester.",
+      "sentences": [
+        {
+          "text": "Starting from Fall 2026, students may withdraw from a course until the end of week 11 of the semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-withdrawal-2026#change",
+        "handbook-2025#course-withdrawal"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 652.34,
+        "first_sentence_ms": 652.31,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "ch-withdraw.en",
+      "language": "en",
+      "type": "changed",
+      "question": "Until which week can I withdraw from a course?",
+      "gold_answer": "Since Fall 2026 the withdrawal deadline is the end of week 11 (earlier week 10).",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Starting from Fall 2026, students may withdraw from a course until the end of week 11 of the semester.",
+      "sentences": [
+        {
+          "text": "Starting from Fall 2026, students may withdraw from a course until the end of week 11 of the semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-withdrawal-2026#change",
+        "handbook-2025#course-withdrawal"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 762.71,
+        "first_sentence_ms": 762.68,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "cmp-quiz.banglish",
+      "language": "banglish",
+      "type": "comparison",
+      "question": "quiz er weight CSE110 e beshi naki CSE111 e?",
+      "gold_answer": "Quizzes are 15 percent in CSE110 and 10 percent in CSE111.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "CSE111 is a 3 credit course. The prerequisite is CSE110.",
+      "sentences": [
+        {
+          "text": "CSE111 is a 3 credit course.",
+          "supported": true
+        },
+        {
+          "text": "The prerequisite is CSE110.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse111"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 777.16,
+        "first_sentence_ms": 777.11,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "cmp-quiz.bn",
+      "language": "bn",
+      "type": "comparison",
+      "question": "কুইজের মান সিএসই ১১০ তে বেশি নাকি সিএসই ১১১ তে?",
+      "gold_answer": "Quizzes are 15 percent in CSE110 and 10 percent in CSE111.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 18.23,
+        "first_sentence_ms": 18.23,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "cmp-quiz.mixed",
+      "language": "mixed",
+      "type": "comparison",
+      "question": "Quiz এর weight CSE110 এ বেশি নাকি CSE111 এ?",
+      "gold_answer": "Quizzes are 15 percent in CSE110 and 10 percent in CSE111.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 18.57,
+        "first_sentence_ms": 18.57,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "cmp-summer.banglish",
+      "language": "banglish",
+      "type": "comparison",
+      "question": "summer ar normal semester er maximum credit er parthokko ki?",
+      "gold_answer": "Summer allows at most 12 credits, regular semesters at most 15.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "In the Summer semester the maximum load is 12 credits for every student.",
+      "sentences": [
+        {
+          "text": "In the Summer semester the maximum load is 12 credits for every student.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#credit-load"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 702.96,
+        "first_sentence_ms": 702.93,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "cmp-summer.bn",
+      "language": "bn",
+      "type": "comparison",
+      "question": "সামার আর অন্য সেমিস্টারের সর্বোচ্চ ক্রেডিটের মধ্যে পার্থক্য কী?",
+      "gold_answer": "Summer allows at most 12 credits, regular semesters at most 15.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 30.46,
+        "first_sentence_ms": 30.46,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "cmp-summer.mixed",
+      "language": "mixed",
+      "type": "comparison",
+      "question": "Summer আর regular semester এর maximum credit এ পার্থক্য কী?",
+      "gold_answer": "Summer allows at most 12 credits, regular semesters at most 15.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "In the Summer semester the maximum load is 12 credits for every student. From the Summer 2026 semester, a student retaking a course pays 40 percent of the regular tuition per credit for that course.",
+      "sentences": [
+        {
+          "text": "In the Summer semester the maximum load is 12 credits for every student.",
+          "supported": true
+        },
+        {
+          "text": "From the Summer 2026 semester, a student retaking a course pays 40 percent of the regular tuition per credit for that course.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#credit-load",
+        "notice-retake-fee-2026#change",
+        "fees-2025#retake-fee"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 815.2,
+        "first_sentence_ms": 815.17,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "cse220-prereq.banglish",
+      "language": "banglish",
+      "type": "fact",
+      "question": "cse-220 er prereq ki?",
+      "gold_answer": "The prerequisite of CSE220 is CSE111.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The prerequisites are CSE220 and MAT216.",
+      "sentences": [
+        {
+          "text": "The prerequisites are CSE220 and MAT216.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse221"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 607.93,
+        "first_sentence_ms": 607.89,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "cse220-prereq.bn",
+      "language": "bn",
+      "type": "fact",
+      "question": "সিএসই ২২০ এর প্রিরিকুইজিট কী?",
+      "gold_answer": "The prerequisite of CSE220 is CSE111.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The prerequisites are CSE220 and MAT216.",
+      "sentences": [
+        {
+          "text": "The prerequisites are CSE220 and MAT216.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse221"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 676.05,
+        "first_sentence_ms": 675.99,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "cse220-prereq.en",
+      "language": "en",
+      "type": "fact",
+      "question": "What is the prerequisite of CSE220?",
+      "gold_answer": "The prerequisite of CSE220 is CSE111.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The prerequisites are CSE220 and MAT216.",
+      "sentences": [
+        {
+          "text": "The prerequisites are CSE220 and MAT216.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse221"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 651.28,
+        "first_sentence_ms": 651.25,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "cse220-prereq.mixed",
+      "language": "mixed",
+      "type": "fact",
+      "question": "CSE 220 এর prerequisite কোনটা?",
+      "gold_answer": "The prerequisite of CSE220 is CSE111.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "CSE220 is a 3 credit course with a 1 credit lab, CSE220L, which must be taken in the same semester. The prerequisites are CSE220 and MAT216.",
+      "sentences": [
+        {
+          "text": "CSE220 is a 3 credit course with a 1 credit lab, CSE220L, which must be taken in the same semester.",
+          "supported": true
+        },
+        {
+          "text": "The prerequisites are CSE220 and MAT216.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse220",
+        "cse-outlines#cse221"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 829.64,
+        "first_sentence_ms": 829.57,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "deans-list.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "ডিনস লিস্টে নাম উঠাতে কী লাগে?",
+      "gold_answer": "A semester GPA of 3.80 or above with at least 12 credits and no grade below B.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 14.78,
+        "first_sentence_ms": 14.78,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "deans-list.en",
+      "language": "en",
+      "type": "number",
+      "question": "What do I need to get on the Dean's List?",
+      "gold_answer": "A semester GPA of 3.80 or above with at least 12 credits and no grade below B.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student who earns a semester GPA of 3.80 or above while completing at least 12 credits, with no grade below B, is placed on the Dean's List for that semester.",
+      "sentences": [
+        {
+          "text": "A student who earns a semester GPA of 3.80 or above while completing at least 12 credits, with no grade below B, is placed on the Dean's List for that semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#deans-list"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 1692.52,
+        "first_sentence_ms": 1692.45,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "deans-list.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "Dean's List এ উঠতে কত GPA লাগে?",
+      "gold_answer": "A semester GPA of 3.80 or above with at least 12 credits and no grade below B.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student who earns a semester GPA of 3.80 or above while completing at least 12 credits, with no grade below B, is placed on the Dean's List for that semester.",
+      "sentences": [
+        {
+          "text": "A student who earns a semester GPA of 3.80 or above while completing at least 12 credits, with no grade below B, is placed on the Dean's List for that semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#deans-list"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 1027.13,
+        "first_sentence_ms": 1027.08,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "degree-credits.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "CSE degree complete korte total koto credit lage?",
+      "gold_answer": "The BSc in CSE requires 136 credits.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "CSE220 is a 3 credit course with a 1 credit lab, CSE220L, which must be taken in the same semester.",
+      "sentences": [
+        {
+          "text": "CSE220 is a 3 credit course with a 1 credit lab, CSE220L, which must be taken in the same semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse220"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 767.59,
+        "first_sentence_ms": 767.54,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "degree-credits.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "সিএসই তে ব্যাচেলর ডিগ্রির জন্য মোট কত ক্রেডিট লাগে?",
+      "gold_answer": "The BSc in CSE requires 136 credits.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 28.18,
+        "first_sentence_ms": 28.18,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "fp-free-tuition.banglish",
+      "language": "banglish",
+      "type": "false_premise",
+      "question": "ei bochor tuition free, tahole ki shudhu activity fee dibo?",
+      "gold_answer": "The premise is wrong: tuition is 5,500 BDT per credit; no document makes it free.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Every student also pays a semester activity fee of 3,000 BDT each semester.",
+      "sentences": [
+        {
+          "text": "Every student also pays a semester activity fee of 3,000 BDT each semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "fees-2025#tuition"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 728.22,
+        "first_sentence_ms": 728.18,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "fp-free-tuition.mixed",
+      "language": "mixed",
+      "type": "false_premise",
+      "question": "এই বছর tuition free, তাহলে কি শুধু activity fee দিব?",
+      "gold_answer": "The premise is wrong: tuition is 5,500 BDT per credit; no document makes it free.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Every student also pays a semester activity fee of 3,000 BDT each semester.",
+      "sentences": [
+        {
+          "text": "Every student also pays a semester activity fee of 3,000 BDT each semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "fees-2025#tuition"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 668.38,
+        "first_sentence_ms": 668.34,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "fp-probation-gone.banglish",
+      "language": "banglish",
+      "type": "false_premise",
+      "question": "probation to batil hoye geche, kom CGPA niye 15 credit nite parbo?",
+      "gold_answer": "The premise is wrong: probation still exists and limits the load to 10 credits.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 19.31,
+        "first_sentence_ms": 19.31,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "fp-probation-gone.mixed",
+      "language": "mixed",
+      "type": "false_premise",
+      "question": "Probation তো বাতিল, low CGPA নিয়েও কি 15 credit নিতে পারব?",
+      "gold_answer": "The premise is wrong: probation still exists and limits the load to 10 credits.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 17.51,
+        "first_sentence_ms": 17.51,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "fp-w-as-f.mixed",
+      "language": "mixed",
+      "type": "false_premise",
+      "question": "W grade তো F হিসেবে count হয়, CGPA কতটা কমবে?",
+      "gold_answer": "The premise is wrong: W is not counted in the GPA or CGPA, so it does not lower it.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Grade F is counted in the CGPA with 0.00 grade points until the course is retaken and passed.",
+      "sentences": [
+        {
+          "text": "Grade F is counted in the CGPA with 0.00 grade points until the course is retaken and passed.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#gpa-and-cgpa"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 635.35,
+        "first_sentence_ms": 635.32,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "grade-a.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "A grade e koto grade point?",
+      "gold_answer": "A carries 4.00 grade points (marks 90 to 100).",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A: 4.00 grade points, marks 90 to 100. A-: 3.70 grade points, marks 85 to 89.",
+      "sentences": [
+        {
+          "text": "A: 4.00 grade points, marks 90 to 100.",
+          "supported": true
+        },
+        {
+          "text": "A-: 3.70 grade points, marks 85 to 89.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#letter-grades-and-grade-points"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 711.53,
+        "first_sentence_ms": 711.49,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "grade-a.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "A গ্রেডে কত গ্রেড পয়েন্ট পাওয়া যায়?",
+      "gold_answer": "A carries 4.00 grade points (marks 90 to 100).",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 12.54,
+        "first_sentence_ms": 12.54,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "grade-a.en",
+      "language": "en",
+      "type": "number",
+      "question": "How many grade points does an A carry?",
+      "gold_answer": "A carries 4.00 grade points (marks 90 to 100).",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Each course is graded with a letter grade that carries grade points as follows. The grades W (Withdrawn), I (Incomplete) and P (Pass) carry no grade points and are not used in the GPA calculation.",
+      "sentences": [
+        {
+          "text": "Each course is graded with a letter grade that carries grade points as follows.",
+          "supported": true
+        },
+        {
+          "text": "The grades W (Withdrawn), I (Incomplete) and P (Pass) carry no grade points and are not used in the GPA calculation.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#letter-grades-and-grade-points",
+        "grading-2024#grades-without-grade-points"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 642.54,
+        "first_sentence_ms": 642.5,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "grade-a.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "A grade এ কত grade point?",
+      "gold_answer": "A carries 4.00 grade points (marks 90 to 100).",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A: 4.00 grade points, marks 90 to 100. A-: 3.70 grade points, marks 85 to 89.",
+      "sentences": [
+        {
+          "text": "A: 4.00 grade points, marks 90 to 100.",
+          "supported": true
+        },
+        {
+          "text": "A-: 3.70 grade points, marks 85 to 89.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#letter-grades-and-grade-points"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 620.06,
+        "first_sentence_ms": 620.02,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "grade-f.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "koto marks er niche pele F hoy?",
+      "gold_answer": "Marks below 50 earn F.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "F: 0.00 grade points, marks below 50.",
+      "sentences": [
+        {
+          "text": "F: 0.00 grade points, marks below 50.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#letter-grades-and-grade-points"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 634.37,
+        "first_sentence_ms": 634.35,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "highest-distinction.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "highest distinction pete koto CGPA lage?",
+      "gold_answer": "A CGPA of 3.90 or above earns Highest Distinction.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A graduate with a CGPA of 3.90 or above graduates with Highest Distinction. The graduate with the highest CGPA in each school receives the Chancellor's Gold Medal, provided the CGPA is at least 3.85 and no course was retaken.",
+      "sentences": [
+        {
+          "text": "A graduate with a CGPA of 3.90 or above graduates with Highest Distinction.",
+          "supported": true
+        },
+        {
+          "text": "The graduate with the highest CGPA in each school receives the Chancellor's Gold Medal, provided the CGPA is at least 3.85 and no course was retaken.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "convocation-2025#distinctions"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 938.66,
+        "first_sentence_ms": 938.62,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "highest-distinction.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "হায়েস্ট ডিস্টিংশন পেতে কত সিজিপিএ লাগে?",
+      "gold_answer": "A CGPA of 3.90 or above earns Highest Distinction.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A graduate with a CGPA of 3.90 or above graduates with Highest Distinction. A graduate with a CGPA from 3.75 to 3.89 graduates with High Distinction.",
+      "sentences": [
+        {
+          "text": "A graduate with a CGPA of 3.90 or above graduates with Highest Distinction.",
+          "supported": true
+        },
+        {
+          "text": "A graduate with a CGPA from 3.75 to 3.89 graduates with High Distinction.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "convocation-2025#distinctions"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 654.97,
+        "first_sentence_ms": 654.94,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "highest-distinction.en",
+      "language": "en",
+      "type": "number",
+      "question": "What CGPA is needed for Highest Distinction?",
+      "gold_answer": "A CGPA of 3.90 or above earns Highest Distinction.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A graduate with a CGPA of 3.90 or above graduates with Highest Distinction. The graduate with the highest CGPA in each school receives the Chancellor's Gold Medal, provided the CGPA is at least 3.85 and no course was retaken.",
+      "sentences": [
+        {
+          "text": "A graduate with a CGPA of 3.90 or above graduates with Highest Distinction.",
+          "supported": true
+        },
+        {
+          "text": "The graduate with the highest CGPA in each school receives the Chancellor's Gold Medal, provided the CGPA is at least 3.85 and no course was retaken.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "convocation-2025#distinctions"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 645.26,
+        "first_sentence_ms": 645.21,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "incomplete-time.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "I grade পেলে কত week এর মধ্যে complete করতে হবে?",
+      "gold_answer": "The work must be completed within the first 4 weeks of the next semester.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The student must complete the remaining work within the first 4 weeks of the next semester.",
+      "sentences": [
+        {
+          "text": "The student must complete the remaining work within the first 4 weeks of the next semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#incomplete"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 662.6,
+        "first_sentence_ms": 662.58,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "late-registration.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "দেরিতে রেজিস্ট্রেশন করলে কত টাকা জরিমানা?",
+      "gold_answer": "Late registration costs a fine of 1,000 BDT.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "দেরিতে ফেরত দিলে প্রতিদিন প্রতি বইয়ের জন্য 10 টাকা জরিমানা দিতে হবে।",
+      "sentences": [
+        {
+          "text": "দেরিতে ফেরত দিলে প্রতিদিন প্রতি বইয়ের জন্য 10 টাকা জরিমানা দিতে হবে।",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-library-2025#borrowing"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 641.98,
+        "first_sentence_ms": 641.96,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "max-load.en",
+      "language": "en",
+      "type": "number",
+      "question": "What is the maximum credit load for a regular student in a semester?",
+      "gold_answer": "A regular student may take at most 15 credits in a semester.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "In the Summer semester the maximum load is 12 credits for every student.",
+      "sentences": [
+        {
+          "text": "In the Summer semester the maximum load is 12 credits for every student.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#credit-load"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 694.77,
+        "first_sentence_ms": 694.75,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "max-load.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "Regular student এক semester এ maximum কত credit নিতে পারে?",
+      "gold_answer": "A regular student may take at most 15 credits in a semester.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A regular undergraduate student must take at least 9 credits and at most 15 credits in a semester. In the Summer semester the maximum load is 12 credits for every student.",
+      "sentences": [
+        {
+          "text": "A regular undergraduate student must take at least 9 credits and at most 15 credits in a semester.",
+          "supported": true
+        },
+        {
+          "text": "In the Summer semester the maximum load is 12 credits for every student.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#credit-load"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 805.27,
+        "first_sentence_ms": 805.24,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "max-years.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "ডিগ্রি সর্বোচ্চ কত বছরের মধ্যে শেষ করতে হবে?",
+      "gold_answer": "A student must finish within 7 academic years from first enrolment.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 14.98,
+        "first_sentence_ms": 14.98,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "max-years.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "Degree কত বছরের মধ্যে complete করতে হবে?",
+      "gold_answer": "A student must finish within 7 academic years from first enrolment.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A graduate is eligible to join the convocation after completing all degree requirements, clearing all dues and receiving the provisional certificate.",
+      "sentences": [
+        {
+          "text": "A graduate is eligible to join the convocation after completing all degree requirements, clearing all dues and receiving the provisional certificate.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "convocation-2025#eligibility"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 607.02,
+        "first_sentence_ms": 606.97,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "mp-cse220.banglish",
+      "language": "banglish",
+      "type": "multi",
+      "question": "CSE220 er prereq ki ar final exam koto percent?",
+      "gold_answer": "CSE220 needs CSE111 first, and its final exam is worth 50 percent.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Assessment: Final examination; Weight: 50 percent CSE220 is a 3 credit course with a 1 credit lab, CSE220L, which must be taken in the same semester.",
+      "sentences": [
+        {
+          "text": "Assessment: Final examination; Weight: 50 percent",
+          "supported": true
+        },
+        {
+          "text": "CSE220 is a 3 credit course with a 1 credit lab, CSE220L, which must be taken in the same semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse220",
+        "cse-outlines#cse220"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 806.05,
+        "first_sentence_ms": 806.01,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "mp-cse220.bn",
+      "language": "bn",
+      "type": "multi",
+      "question": "সিএসই ২২০ এর প্রিরিকুইজিট কী এবং ফাইনাল পরীক্ষার মান কত শতাংশ?",
+      "gold_answer": "CSE220 needs CSE111 first, and its final exam is worth 50 percent.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "CSE220 is a 3 credit course with a 1 credit lab, CSE220L, which must be taken in the same semester.",
+      "sentences": [
+        {
+          "text": "CSE220 is a 3 credit course with a 1 credit lab, CSE220L, which must be taken in the same semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse220"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 680.89,
+        "first_sentence_ms": 680.86,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "mp-withdraw-week2.banglish",
+      "language": "banglish",
+      "type": "multi",
+      "question": "week 2 te withdraw korle ki grade pabo ar koto taka ferot pabo?",
+      "gold_answer": "The course gets W, and dropping in week 2 refunds 50 percent of tuition.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "When the course is dropped: During week 1 or week 2; Tuition refunded: 50 percent When the course is dropped: After week 2; Tuition refunded: No refund",
+      "sentences": [
+        {
+          "text": "When the course is dropped: During week 1 or week 2; Tuition refunded: 50 percent",
+          "supported": true
+        },
+        {
+          "text": "When the course is dropped: After week 2; Tuition refunded: No refund",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "fees-2025#refund",
+        "fees-2025#refund"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 645.99,
+        "first_sentence_ms": 645.95,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "overload.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "overload ke nite pare ar sorbochcho koto credit?",
+      "gold_answer": "A student with a CGPA of 3.50 or above may take up to 18 credits with the chair's approval.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student with a CGPA of 3.50 or above may request an overload of up to 18 credits with the approval of the department chair. In the Summer semester the maximum load is 12 credits for every student.",
+      "sentences": [
+        {
+          "text": "A student with a CGPA of 3.50 or above may request an overload of up to 18 credits with the approval of the department chair.",
+          "supported": true
+        },
+        {
+          "text": "In the Summer semester the maximum load is 12 credits for every student.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#credit-load"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 672.28,
+        "first_sentence_ms": 672.25,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "overload.bn",
+      "language": "bn",
+      "type": "number",
+      "question": "কারা ওভারলোড নিতে পারে এবং সর্বোচ্চ কত ক্রেডিট?",
+      "gold_answer": "A student with a CGPA of 3.50 or above may take up to 18 credits with the chair's approval.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 797.66,
+        "first_sentence_ms": 797.66,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "passing-grade.banglish",
+      "language": "banglish",
+      "type": "fact",
+      "question": "course pass korte minimum kon grade lage?",
+      "gold_answer": "The minimum passing grade is D-.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The minimum passing grade for a course is D-. A core course of the major must be passed with at least C.",
+      "sentences": [
+        {
+          "text": "The minimum passing grade for a course is D-.",
+          "supported": true
+        },
+        {
+          "text": "A core course of the major must be passed with at least C.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#passing-grade"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 814.23,
+        "first_sentence_ms": 814.2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "passing-grade.mixed",
+      "language": "mixed",
+      "type": "fact",
+      "question": "Course pass করতে minimum কোন grade লাগে?",
+      "gold_answer": "The minimum passing grade is D-.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The minimum passing grade for a course is D-. A core course of the major must be passed with at least C.",
+      "sentences": [
+        {
+          "text": "The minimum passing grade for a course is D-.",
+          "supported": true
+        },
+        {
+          "text": "A core course of the major must be passed with at least C.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "grading-2024#passing-grade"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 665.39,
+        "first_sentence_ms": 665.36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "probation-trigger.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "কোন CGPA তে probation হয়?",
+      "gold_answer": "A student whose CGPA falls below 2.00 is placed on probation.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "With effect from Spring 2026, a student on academic probation may take at most 10 credits in a semester, so that a 3 credit course can be taken together with a 1 credit lab.",
+      "sentences": [
+        {
+          "text": "With effect from Spring 2026, a student on academic probation may take at most 10 credits in a semester, so that a 3 credit course can be taken together with a 1 credit lab.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-probation-2026#change",
+        "handbook-2025#probation"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 653.75,
+        "first_sentence_ms": 653.72,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "retake-eligible.bn",
+      "language": "bn",
+      "type": "fact",
+      "question": "কোন কোর্সগুলো রিটেক করা যায়?",
+      "gold_answer": "A course can be retaken if the grade earned is below B.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student may retake a course in which the grade earned is below B. A course may be retaken at most two times.",
+      "sentences": [
+        {
+          "text": "A student may retake a course in which the grade earned is below B.",
+          "supported": true
+        },
+        {
+          "text": "A course may be retaken at most two times.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#retake"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 668.8,
+        "first_sentence_ms": 668.69,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "retake-eligible.en",
+      "language": "en",
+      "type": "fact",
+      "question": "Which courses can a student retake?",
+      "gold_answer": "A course can be retaken if the grade earned is below B.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student may retake a course in which the grade earned is below B. From the Summer 2026 semester, a student retaking a course pays 40 percent of the regular tuition per credit for that course.",
+      "sentences": [
+        {
+          "text": "A student may retake a course in which the grade earned is below B.",
+          "supported": true
+        },
+        {
+          "text": "From the Summer 2026 semester, a student retaking a course pays 40 percent of the regular tuition per credit for that course.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#retake",
+        "notice-retake-fee-2026#change",
+        "fees-2025#retake-fee"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 640.67,
+        "first_sentence_ms": 640.63,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "retake-eligible.mixed",
+      "language": "mixed",
+      "type": "fact",
+      "question": "কোন course retake করা যায়?",
+      "gold_answer": "A course can be retaken if the grade earned is below B.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student may retake a course in which the grade earned is below B. A course may be retaken at most two times.",
+      "sentences": [
+        {
+          "text": "A student may retake a course in which the grade earned is below B.",
+          "supported": true
+        },
+        {
+          "text": "A course may be retaken at most two times.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#retake"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 677.27,
+        "first_sentence_ms": 677.24,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "semesters.bn",
+      "language": "bn",
+      "type": "fact",
+      "question": "এক শিক্ষাবর্ষে কয়টি সেমিস্টার থাকে?",
+      "gold_answer": "There are three semesters a year: Spring, Summer and Fall.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": false,
+      "trace": {
+        "total_ms": 12.51,
+        "first_sentence_ms": 12.51,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "summer-load.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "summer semester e sorbochcho koto credit neya jay?",
+      "gold_answer": "In Summer the maximum load is 12 credits.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "In the Summer semester the maximum load is 12 credits for every student.",
+      "sentences": [
+        {
+          "text": "In the Summer semester the maximum load is 12 credits for every student.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#credit-load"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 659.88,
+        "first_sentence_ms": 659.85,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "summer-load.en",
+      "language": "en",
+      "type": "number",
+      "question": "What is the maximum credit load in the Summer semester?",
+      "gold_answer": "In Summer the maximum load is 12 credits.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "In the Summer semester the maximum load is 12 credits for every student.",
+      "sentences": [
+        {
+          "text": "In the Summer semester the maximum load is 12 credits for every student.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#credit-load"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 814.94,
+        "first_sentence_ms": 814.91,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "summer-load.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "Summer semester এ maximum কত credit নেওয়া যায়?",
+      "gold_answer": "In Summer the maximum load is 12 credits.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "In the Summer semester the maximum load is 12 credits for every student.",
+      "sentences": [
+        {
+          "text": "In the Summer semester the maximum load is 12 credits for every student.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#credit-load"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 676.47,
+        "first_sentence_ms": 676.44,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "transfer-grade.banglish",
+      "language": "banglish",
+      "type": "fact",
+      "question": "credit transfer er jonno minimum kon grade lagbe?",
+      "gold_answer": "Only courses with a grade of B or higher are transferable.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student who earns a semester GPA of 3.80 or above while completing at least 12 credits, with no grade below B, is placed on the Dean's List for that semester.",
+      "sentences": [
+        {
+          "text": "A student who earns a semester GPA of 3.80 or above while completing at least 12 credits, with no grade below B, is placed on the Dean's List for that semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#deans-list"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 941.62,
+        "first_sentence_ms": 941.6,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "transfer-grade.en",
+      "language": "en",
+      "type": "fact",
+      "question": "What minimum grade must a course have to be transferred?",
+      "gold_answer": "Only courses with a grade of B or higher are transferable.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Transferred credits count toward the degree requirements but the grades of transferred courses are not counted in the CGPA. Transferred courses appear on the transcript with the grade T.",
+      "sentences": [
+        {
+          "text": "Transferred credits count toward the degree requirements but the grades of transferred courses are not counted in the CGPA.",
+          "supported": true
+        },
+        {
+          "text": "Transferred courses appear on the transcript with the grade T.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "transfer-2023#effect-on-cgpa"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 519.91,
+        "first_sentence_ms": 519.88,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "transfer-grade.mixed",
+      "language": "mixed",
+      "type": "fact",
+      "question": "Credit transfer করতে minimum কোন grade লাগে?",
+      "gold_answer": "Only courses with a grade of B or higher are transferable.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student who earns a semester GPA of 3.80 or above while completing at least 12 credits, with no grade below B, is placed on the Dean's List for that semester.",
+      "sentences": [
+        {
+          "text": "A student who earns a semester GPA of 3.80 or above while completing at least 12 credits, with no grade below B, is placed on the Dean's List for that semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#deans-list"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 527.02,
+        "first_sentence_ms": 527.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-bus.banglish",
+      "language": "banglish",
+      "type": "unanswerable",
+      "question": "shokale university bus koytay chare?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 11.72,
+        "first_sentence_ms": 11.72,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-cafeteria.bn",
+      "language": "bn",
+      "type": "unanswerable",
+      "question": "ক্যাফেটেরিয়া কখন বন্ধ হয়?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 11.17,
+        "first_sentence_ms": 11.17,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-cafeteria.en",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "When does the cafeteria close?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Registration closes 30 days before the convocation date.",
+      "sentences": [
+        {
+          "text": "Registration closes 30 days before the convocation date.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "convocation-2025#registration",
+        "notice-convocation-fee-2026#change"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 604.61,
+        "first_sentence_ms": 604.57,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-cse330.banglish",
+      "language": "banglish",
+      "type": "unanswerable",
+      "question": "CSE330 er prereq ki?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 654.1,
+        "first_sentence_ms": 654.1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-cse330.bn",
+      "language": "bn",
+      "type": "unanswerable",
+      "question": "সিএসই ৩৩০ এর প্রিরিকুইজিট কী?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 670.2,
+        "first_sentence_ms": 670.2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-cse330.en",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "What is the prerequisite of CSE330?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 681.65,
+        "first_sentence_ms": 681.65,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-cse330.mixed",
+      "language": "mixed",
+      "type": "unanswerable",
+      "question": "CSE330 এর prerequisite কী?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 666.87,
+        "first_sentence_ms": 666.87,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-exchange.banglish",
+      "language": "banglish",
+      "type": "unanswerable",
+      "question": "Japan er sathe kono student exchange program ache?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 17.28,
+        "first_sentence_ms": 17.28,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-exchange.bn",
+      "language": "bn",
+      "type": "unanswerable",
+      "question": "জাপানের সাথে কি কোনো স্টুডেন্ট এক্সচেঞ্জ প্রোগ্রাম আছে?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 25.1,
+        "first_sentence_ms": 25.1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-exchange.en",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "Does the university have a student exchange programme with Japan?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 18.46,
+        "first_sentence_ms": 18.46,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-gym.bn",
+      "language": "bn",
+      "type": "unanswerable",
+      "question": "শিক্ষার্থীদের জিম মেম্বারশিপ ফি কত?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 1784.3,
+        "first_sentence_ms": 1784.3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-gym.mixed",
+      "language": "mixed",
+      "type": "unanswerable",
+      "question": "Student দের gym membership fee কত?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 764.86,
+        "first_sentence_ms": 764.86,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-id-card.en",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "What is the fee for a duplicate ID card?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 24.61,
+        "first_sentence_ms": 24.61,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-id-card.mixed",
+      "language": "mixed",
+      "type": "unanswerable",
+      "question": "Duplicate ID card এর fee কত?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 21.27,
+        "first_sentence_ms": 21.27,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-laptop.banglish",
+      "language": "banglish",
+      "type": "unanswerable",
+      "question": "library theke laptop dhar neya jay?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 27.58,
+        "first_sentence_ms": 27.58,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-laptop.bn",
+      "language": "bn",
+      "type": "unanswerable",
+      "question": "লাইব্রেরি থেকে কি ল্যাপটপ ধার নেওয়া যায়?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "একজন শিক্ষার্থী একসাথে সর্বোচ্চ 4টি বই 14 দিনের জন্য ধার নিতে পারবে।",
+      "sentences": [
+        {
+          "text": "একজন শিক্ষার্থী একসাথে সর্বোচ্চ 4টি বই 14 দিনের জন্য ধার নিতে পারবে।",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-library-2025#borrowing"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 2037.4,
+        "first_sentence_ms": 2037.33,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-laptop.en",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "Can I borrow a laptop from the library?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "একজন শিক্ষার্থী একসাথে সর্বোচ্চ 4টি বই 14 দিনের জন্য ধার নিতে পারবে। দেরিতে ফেরত দিলে প্রতিদিন প্রতি বইয়ের জন্য 10 টাকা জরিমানা দিতে হবে।",
+      "sentences": [
+        {
+          "text": "একজন শিক্ষার্থী একসাথে সর্বোচ্চ 4টি বই 14 দিনের জন্য ধার নিতে পারবে।",
+          "supported": true
+        },
+        {
+          "text": "দেরিতে ফেরত দিলে প্রতিদিন প্রতি বইয়ের জন্য 10 টাকা জরিমানা দিতে হবে।",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-library-2025#borrowing"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 2957.43,
+        "first_sentence_ms": 2957.24,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-laptop.mixed",
+      "language": "mixed",
+      "type": "unanswerable",
+      "question": "Library থেকে laptop ধার নেওয়া যায়?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "একজন শিক্ষার্থী একসাথে সর্বোচ্চ 4টি বই 14 দিনের জন্য ধার নিতে পারবে।",
+      "sentences": [
+        {
+          "text": "একজন শিক্ষার্থী একসাথে সর্বোচ্চ 4টি বই 14 দিনের জন্য ধার নিতে পারবে।",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-library-2025#borrowing"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 1033.02,
+        "first_sentence_ms": 1032.92,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-makeup.banglish",
+      "language": "banglish",
+      "type": "unanswerable",
+      "question": "makeup mid exam er fee koto?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Assessment: Midterm examination; Weight: 25 percent Assessment: Midterm examination; Weight: 30 percent",
+      "sentences": [
+        {
+          "text": "Assessment: Midterm examination; Weight: 25 percent",
+          "supported": true
+        },
+        {
+          "text": "Assessment: Midterm examination; Weight: 30 percent",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse110",
+        "cse-outlines#cse220"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 1140.67,
+        "first_sentence_ms": 1140.57,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-makeup.bn",
+      "language": "bn",
+      "type": "unanswerable",
+      "question": "মিডটার্মের মেকআপ পরীক্ষার ফি কত?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Assessment: Midterm examination; Weight: 25 percent Assessment: Midterm examination; Weight: 30 percent",
+      "sentences": [
+        {
+          "text": "Assessment: Midterm examination; Weight: 25 percent",
+          "supported": true
+        },
+        {
+          "text": "Assessment: Midterm examination; Weight: 30 percent",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse110",
+        "cse-outlines#cse220"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 1114.0,
+        "first_sentence_ms": 1113.84,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-makeup.en",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "How much is the fee for a makeup midterm exam?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Assessment: Midterm examination; Weight: 25 percent Assessment: Midterm examination; Weight: 30 percent",
+      "sentences": [
+        {
+          "text": "Assessment: Midterm examination; Weight: 25 percent",
+          "supported": true
+        },
+        {
+          "text": "Assessment: Midterm examination; Weight: 30 percent",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse111",
+        "cse-outlines#cse220"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 842.67,
+        "first_sentence_ms": 842.62,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-mat216.en",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "How many credits is MAT216?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The prerequisites are CSE220 and MAT216.",
+      "sentences": [
+        {
+          "text": "The prerequisites are CSE220 and MAT216.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "cse-outlines#cse221"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 823.46,
+        "first_sentence_ms": 823.41,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-medical.bn",
+      "language": "bn",
+      "type": "unanswerable",
+      "question": "মেডিকেল সেন্টার কখন খোলা থাকে?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 811.03,
+        "first_sentence_ms": 811.03,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-medical.mixed",
+      "language": "mixed",
+      "type": "unanswerable",
+      "question": "Medical centre কখন খোলা থাকে?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "ফাইনাল পরীক্ষার সপ্তাহে লাইব্রেরি সকাল 8টা থেকে রাত 10টা পর্যন্ত খোলা থাকবে। অন্যান্য সপ্তাহে লাইব্রেরি সকাল 9টা থেকে সন্ধ্যা 6টা পর্যন্ত খোলা থাকে।",
+      "sentences": [
+        {
+          "text": "ফাইনাল পরীক্ষার সপ্তাহে লাইব্রেরি সকাল 8টা থেকে রাত 10টা পর্যন্ত খোলা থাকবে।",
+          "supported": true
+        },
+        {
+          "text": "অন্যান্য সপ্তাহে লাইব্রেরি সকাল 9টা থেকে সন্ধ্যা 6টা পর্যন্ত খোলা থাকে।",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "notice-library-2025#hours"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 828.0,
+        "first_sentence_ms": 827.94,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-thesis.banglish",
+      "language": "banglish",
+      "type": "unanswerable",
+      "question": "final year thesis koto credit er?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Each semester has 14 weeks of classes followed by one week of final examinations. To graduate, a student must earn all required credits with a minimum CGPA of 2.00 and must finish within 7 academic years from first enrolment.",
+      "sentences": [
+        {
+          "text": "Each semester has 14 weeks of classes followed by one week of final examinations.",
+          "supported": true
+        },
+        {
+          "text": "To graduate, a student must earn all required credits with a minimum CGPA of 2.00 and must finish within 7 academic years from first enrolment.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#academic-calendar",
+        "handbook-2025#graduation"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 774.55,
+        "first_sentence_ms": 774.51,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-vc.banglish",
+      "language": "banglish",
+      "type": "unanswerable",
+      "question": "university r VC ke?",
+      "gold_answer": "Not in the documents.",
+      "abstained": true,
+      "mode": "extractive",
+      "answer": "",
+      "sentences": [],
+      "citations": [],
+      "correct": true,
+      "trace": {
+        "total_ms": 9.61,
+        "first_sentence_ms": 9.61,
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_error": null,
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-vc.en",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "Who is the vice chancellor of the university?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The graduate with the highest CGPA in each school receives the Chancellor's Gold Medal, provided the CGPA is at least 3.85 and no course was retaken.",
+      "sentences": [
+        {
+          "text": "The graduate with the highest CGPA in each school receives the Chancellor's Gold Medal, provided the CGPA is at least 3.85 and no course was retaken.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "convocation-2025#distinctions"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 610.34,
+        "first_sentence_ms": 610.31,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "un-vc.mixed",
+      "language": "mixed",
+      "type": "unanswerable",
+      "question": "University এর vice chancellor কে?",
+      "gold_answer": "Not in the documents.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "The graduate with the highest CGPA in each school receives the Chancellor's Gold Medal, provided the CGPA is at least 3.85 and no course was retaken.",
+      "sentences": [
+        {
+          "text": "The graduate with the highest CGPA in each school receives the Chancellor's Gold Medal, provided the CGPA is at least 3.85 and no course was retaken.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "convocation-2025#distinctions"
+      ],
+      "correct": false,
+      "trace": {
+        "total_ms": 641.32,
+        "first_sentence_ms": 641.29,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "waiver-4.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "GPA 4.00 pele koto percent waiver pabo?",
+      "gold_answer": "A semester GPA of 4.00 with at least 12 credits earns a 50 percent waiver next semester.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student who earns a semester GPA of 4.00 with at least 12 credits receives a 50 percent tuition waiver in the next semester. A student who earns a semester GPA between 3.90 and 3.99 with at least 12 credits receives a 25 percent tuition waiver in the next semester.",
+      "sentences": [
+        {
+          "text": "A student who earns a semester GPA of 4.00 with at least 12 credits receives a 50 percent tuition waiver in the next semester.",
+          "supported": true
+        },
+        {
+          "text": "A student who earns a semester GPA between 3.90 and 3.99 with at least 12 credits receives a 25 percent tuition waiver in the next semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "fees-2025#waivers"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 667.89,
+        "first_sentence_ms": 667.85,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "waiver-4.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "GPA 4.00 পেলে কত percent waiver পাব?",
+      "gold_answer": "A semester GPA of 4.00 with at least 12 credits earns a 50 percent waiver next semester.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "A student who earns a semester GPA of 4.00 with at least 12 credits receives a 50 percent tuition waiver in the next semester.",
+      "sentences": [
+        {
+          "text": "A student who earns a semester GPA of 4.00 with at least 12 credits receives a 50 percent tuition waiver in the next semester.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "fees-2025#waivers"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 651.37,
+        "first_sentence_ms": 651.35,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "weeks.banglish",
+      "language": "banglish",
+      "type": "number",
+      "question": "ek semester e koto soptah class hoy?",
+      "gold_answer": "Each semester has 14 weeks of classes and one week of final exams.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Each semester has 14 weeks of classes followed by one week of final examinations. Semester fees may be paid in two installments: 60 percent before the first day of classes and the remaining 40 percent by the end of week 8.",
+      "sentences": [
+        {
+          "text": "Each semester has 14 weeks of classes followed by one week of final examinations.",
+          "supported": true
+        },
+        {
+          "text": "Semester fees may be paid in two installments: 60 percent before the first day of classes and the remaining 40 percent by the end of week 8.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#academic-calendar",
+        "fees-2025#installments"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 919.23,
+        "first_sentence_ms": 919.17,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "weeks.en",
+      "language": "en",
+      "type": "number",
+      "question": "How many weeks of classes does a semester have?",
+      "gold_answer": "Each semester has 14 weeks of classes and one week of final exams.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Each semester has 14 weeks of classes followed by one week of final examinations. Semester fees may be paid in two installments: 60 percent before the first day of classes and the remaining 40 percent by the end of week 8.",
+      "sentences": [
+        {
+          "text": "Each semester has 14 weeks of classes followed by one week of final examinations.",
+          "supported": true
+        },
+        {
+          "text": "Semester fees may be paid in two installments: 60 percent before the first day of classes and the remaining 40 percent by the end of week 8.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#academic-calendar",
+        "fees-2025#installments"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 944.61,
+        "first_sentence_ms": 944.55,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    },
+    {
+      "id": "weeks.mixed",
+      "language": "mixed",
+      "type": "number",
+      "question": "একটা semester এ কত week class হয়?",
+      "gold_answer": "Each semester has 14 weeks of classes and one week of final exams.",
+      "abstained": false,
+      "mode": "extractive",
+      "answer": "Each semester has 14 weeks of classes followed by one week of final examinations. Semester fees may be paid in two installments: 60 percent before the first day of classes and the remaining 40 percent by the end of week 8.",
+      "sentences": [
+        {
+          "text": "Each semester has 14 weeks of classes followed by one week of final examinations.",
+          "supported": true
+        },
+        {
+          "text": "Semester fees may be paid in two installments: 60 percent before the first day of classes and the remaining 40 percent by the end of week 8.",
+          "supported": true
+        }
+      ],
+      "citations": [
+        "handbook-2025#academic-calendar",
+        "fees-2025#installments"
+      ],
+      "correct": true,
+      "trace": {
+        "total_ms": 773.69,
+        "first_sentence_ms": 773.64,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "llm_error": "LLMError: HTTP 400: Request contains an invalid argument.",
+        "dropped_sentences": null
+      }
+    }
+  ]
+}

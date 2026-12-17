@@ -155,9 +155,11 @@ class GeminiLLM:
         # Thinking tokens count against maxOutputTokens. With a 400-token cap a thinking
         # model can spend it all and return an empty answer, so Flash models get no
         # thinking budget. Pro models cannot turn thinking off; they get room for it.
+        # Flash Lite does not think by default and rejects thinkingBudget 0 with
+        # HTTP 400 (measured 17 Dec 2026), so it gets no thinkingConfig at all.
         if "pro" in self.model:
             cfg["maxOutputTokens"] = max_tokens + 2048
-        else:
+        elif "lite" not in self.model:
             cfg["thinkingConfig"] = {"thinkingBudget": 0}
         if extra:
             cfg.update(extra)
